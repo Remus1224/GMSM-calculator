@@ -1,0 +1,14 @@
+/* Native 1280 × 720 coordinates scale with the existing scene and fullscreen. */
+#surface { position:relative; }
+.pray-event-notice {
+    position:absolute; z-index:20; left:284px; top:140px; width:365px;
+    box-sizing:border-box; padding:12px 16px; border:1px solid #efb496; border-radius:15px;
+    background:linear-gradient(180deg,#ffc4a3 0%,#ffe7d8 52%,#fffaff 100%);
+    color:#a65f50; text-align:center; box-shadow:0 3px 12px #0003;
+    font-family:"Microsoft JhengHei",sans-serif;
+}
+.pray-event-notice[hidden] { display:none; }
+.pray-event-notice h2 { margin:0 0 12px; font-size:20px; font-weight:600; line-height:1.4; color:#783c3b; }
+.pray-event-notice p { margin:0; font-size:16px; line-height:1.4; }
+.pray-event-notice button { position:absolute; top:2px; right:6px; padding:0 3px; border:0; background:transparent; color:#ad6049; font:24px/1 sans-serif; cursor:pointer; }
+.pray-event-notice button:focus-visible { outline:2px solid #783c3b; }

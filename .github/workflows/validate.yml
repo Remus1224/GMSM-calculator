@@ -63,6 +63,7 @@ jobs:
           find Crystal-Treasure-Box -type f \( -name "*.js" -o -name "*.mjs" \) -print0 | while IFS= read -r -d "" file; do
             node --check "$file"
           done
+          node --check hexa-stat/script.js
           node --check script.js
           node --check craft-effects.js
           node --check 1204/script.js
@@ -74,6 +75,8 @@ jobs:
           node --check game-info/script.js
           node --check game-info/dom-export.js
           node --check .github/scripts/verify-formal-paths.cjs
+          node --check light-sanctum-pray/event-controls.js
+          node --check light-sanctum-pray/runtime/event-rates.js
           node --check light-sanctum-pray/script.js
           node --check light-sanctum-pray/sound-toggle.js
           node --check light-sanctum-pray/runtime/click-audio.js
@@ -84,8 +87,10 @@ jobs:
           node --check light-sanctum-pray/runtime/pray-confirm-popup/confirm-bypass-popup.js
           node --check light-sanctum-pray/runtime/pray-confirm-popup/player.js
 
+      - name: Verify prayer activity rates and bridge
+        run: node .github/scripts/verify-pray-event.cjs
       - name: Verify dedicated HEXA entry
-        run: node .github/scripts/build-hexa-entry.cjs --check
+        run: node .github/scripts/verify-hexa-standalone.cjs
       - name: Verify formal entry paths and preserved prayer runtime
         run: node .github/scripts/verify-formal-paths.cjs
       - name: Verify Crystal Treasure Box entry

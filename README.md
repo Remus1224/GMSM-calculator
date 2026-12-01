@@ -112,4 +112,4 @@ This is an unofficial, non-commercial community project. It is not affiliated wi
 
 Game names, trademarks, artwork, icons, images, and other third-party materials remain the property of their respective rights holders.
 
-HEXA 獨立入口沿用主站內容與共通程式。修改主站 `index.html` 後執行 `node .github/scripts/build-hexa-entry.cjs` 同步入口；可加 `--check` 驗證是否同步。
+HEXA 獨立頁位於 `hexa-stat/`，頁面、樣式及模擬程式各自維護，不再由首頁複製產生。共通樣式與基礎機率／費用（`assets/js/hexa-rules.js`）仍共用；執行 `node .github/scripts/verify-hexa-standalone.cjs` 驗證拆分與功能。

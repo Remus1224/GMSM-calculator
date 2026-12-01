@@ -1,6 +1,6 @@
 /* Explicit outer boundaries. Game controls and modals never enter this adapter. */
 (() => {
- const ids=['transcend','craft','acc-enhance','emb-enhance','will','hexa-visual'];
+ const ids=['transcend','craft','acc-enhance','emb-enhance','will'];
  const watchedButtons=new WeakSet();
  function decorateTab(id) {
   if(!ids.includes(id))return false;
@@ -44,7 +44,6 @@
      new MutationObserver(()=>{if(!button.querySelector(':scope > .liquid_glass-cover'))refresh();}).observe(button,{childList:true});
     }
    });
-   panel.querySelectorAll('#v-event-info').forEach(button=>G.decorateAction(button));
    G.bindWebsiteInteractions(panel);
   });
   return true;
