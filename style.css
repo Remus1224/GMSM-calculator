@@ -133,7 +133,6 @@ body {
 
  .container:has(#tab-transcend.active),
 .container:has(#tab-craft.active),
-.container:has(#tab-hexa-visual.active),
 .container:has(#tab-acc-enhance.active) { max-width: 900px; }
 
 h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5px; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
@@ -225,43 +224,6 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 /* ========================================== */
 /* 🛡️ 4. HEXA 屬性模擬器 (1:1 復刻防護網)         */
 /* ========================================== */
-#tab-hexa-visual .visual-container { width: 100%; max-width: 720px; margin: 0 auto; background-color: #171b2f !important; padding: 25px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; color: white !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: none !important; }
-#tab-hexa-visual .visual-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
-#tab-hexa-visual .v-fragment-text { font-size: 15px; color: #a1c4fd !important; font-weight: bold; display: flex; align-items: center; }
-#tab-hexa-visual .frag-icon { width: 18px; height: 18px; object-fit: contain; margin-right: 6px; filter: none !important;}
-#tab-hexa-visual .v-top-controls { display: flex; gap: 8px; }
-#tab-hexa-visual .v-btn-top { background-color: #34495e !important; color: white !important; border: none !important; padding: 6px 12px; font-size: 13px; border-radius: 4px; transition: 0.2s; font-weight: bold; }
-#tab-hexa-visual .v-btn-top:hover { background-color: #4b6584 !important; }
-#tab-hexa-visual .v-btn-top.muted-active { background-color: #7f8c8d !important; color: #bdc3c7 !important; border-color: transparent !important; }
-#tab-hexa-visual .v-core-title { font-size: 16px; font-weight: bold; color: #dbe4f0 !important; margin-bottom: 15px; padding-left: 5px; }
-
-#tab-hexa-visual .visual-box { background: linear-gradient(180deg, #2b3e75 0%, #1e2a55 100%) !important; border: 1.5px solid #5a7ec2 !important; border-radius: 8px; padding: 15px 20px; display: flex; align-items: center; gap: 15px; box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.3) !important; margin-bottom: 15px; backdrop-filter: none !important;}
-#tab-hexa-visual .hexa-img { width: 55px; height: 55px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)) !important; }
-#tab-hexa-visual .v-content { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
-#tab-hexa-visual .v-header-row { display: flex; justify-content: space-between; align-items: flex-end; }
-#tab-hexa-visual .v-title-main { color: #d094ff !important; font-weight: bold; font-size: 15px; }
-#tab-hexa-visual .v-title-sub { color: #8cb6ff !important; font-weight: bold; font-size: 15px; }
-#tab-hexa-visual .v-stat-name { font-size: 16px; font-weight: bold; color: #ffffff !important; letter-spacing: 1px; margin-top: 2px;}
-#tab-hexa-visual .v-prob { color: #b3c2d1 !important; font-size: 14px; }
-#tab-hexa-visual .v-bar { display: flex; width: 100%; height: 14px; background-color: #050a15 !important; border: 2px solid #0a1128 !important; border-radius: 2px; gap: 2px; padding: 1px; }
-#tab-hexa-visual .v-segment { flex: 1; background-color: #0b132b !important; transition: all 0.05s ease-in-out; border-radius: 0 !important; }
-#tab-hexa-visual .v-segment.active-main { background: linear-gradient(180deg, #e499ff 0%, #b854d4 100%) !important; box-shadow: 0 0 8px #d094ff !important; border-top: 1px solid #ffccff !important; }
-#tab-hexa-visual .v-segment.active-sub { background: linear-gradient(180deg, #66eeff 0%, #15a0d3 100%) !important; box-shadow: 0 0 8px #66eeff !important; border-top: 1px solid #b3ffff !important; }
-
-#tab-hexa-visual .visual-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 25px; padding: 15px; background: rgba(255,255,255,0.05) !important; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1) !important; gap: 15px;}
-#tab-hexa-visual .v-control-group { display: flex; align-items: center; gap: 12px; }
-#tab-hexa-visual .v-reset-tracker { font-size: 14px; color: #bdc3c7 !important; font-weight: normal !important;}
-#tab-hexa-visual .v-btn { background: linear-gradient(135deg, #e67e22, #d35400) !important; color: white !important; border: none !important; padding: 12px 25px; font-size: 16px; font-weight: bold; border-radius: 6px; transition: transform 0.1s, filter 0.2s; box-shadow: none !important; }
-#tab-hexa-visual .v-btn:hover { filter: brightness(1.2) !important; transform: none !important;}
-#tab-hexa-visual .v-btn:active { transform: scale(0.95) !important; }
-#tab-hexa-visual .v-btn-10x { background: linear-gradient(135deg, #8e44ad, #6c3483) !important; color: white !important; border: none !important; padding: 12px 20px; font-size: 16px; font-weight: bold; border-radius: 6px; transition: transform 0.1s, filter 0.2s; box-shadow: none !important; }
-#tab-hexa-visual .v-btn-10x:hover { filter: brightness(1.2) !important; transform: none !important;}
-#tab-hexa-visual .v-btn-10x:active { transform: scale(0.95) !important; }
-#tab-hexa-visual .v-btn-reset { background-color: #7f8c8d !important; color: white !important; border: none !important; padding: 12px 25px; font-size: 16px; font-weight: bold; border-radius: 6px; transition: transform 0.1s, filter 0.2s, background 0.3s; box-shadow: none !important; }
-#tab-hexa-visual .v-btn-reset:active { transform: scale(0.95) !important; }
-#tab-hexa-visual .v-btn-reset.highlight { background: linear-gradient(135deg, #e67e22, #d35400) !important; box-shadow: 0 0 10px rgba(230, 126, 34, 0.5) !important; border-color: transparent !important;}
-#tab-hexa-visual .v-btn-reset.highlight:hover { filter: brightness(1.2) !important; transform: none !important;}
-
 /* ========================================== */
 /* 5. 鐵匠鋪共用UI (Transcend & Craft)           */
 /* ========================================== */
@@ -1203,19 +1165,6 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .setting-row label { font-size: 13px !important; }
     .checkbox-label { font-size: 13px !important; letter-spacing: -0.5px !important; }
 
-    #tab-hexa-visual .visual-container { padding: 15px 12px !important; }
-    #tab-hexa-visual .visual-header-top { flex-direction: row !important; align-items: center !important; padding-bottom: 10px !important; }
-    #tab-hexa-visual .v-fragment-text { font-size: 12px !important; white-space: nowrap !important; }
-    #tab-hexa-visual .v-btn-top { padding: 6px 7px !important; font-size: 11px !important; }
-    #tab-hexa-visual .visual-box { padding: 10px 8px !important; gap: 8px !important; border-radius: 12px !important; }
-    #tab-hexa-visual .hexa-img { width: 38px !important; height: 38px !important; }
-    #tab-hexa-visual .v-header-row { flex-direction: row !important; justify-content: space-between !important; align-items: flex-end !important; flex-wrap: nowrap !important; }
-    #tab-hexa-visual .v-title-main, #tab-hexa-visual .v-title-sub { font-size: 12px !important; margin-bottom: 2px !important; }
-    #tab-hexa-visual .v-stat-name { font-size: 12px !important; letter-spacing: 0 !important; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #tab-hexa-visual .v-prob { font-size: 11px !important; white-space: nowrap !important; margin-left: 5px !important;}
-    #tab-hexa-visual .visual-controls { flex-direction: column !important; align-items: stretch !important; padding: 15px 12px !important; gap: 15px !important; border-radius: 12px !important;}
-    #tab-hexa-visual .v-control-group { width: 100% !important; justify-content: space-between !important; }
-    #tab-hexa-visual .v-btn-10x, #tab-hexa-visual .v-btn { flex: 1 !important; padding: 12px 10px !important; font-size: 15px !important; text-align: center !important; border-radius: 8px !important;}
 
     /* 飾品強化 */
     .acc-stat-wrapper { font-size: 11px !important; }
@@ -1327,45 +1276,3 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 /* ========================================== */
 /* 布告欄：最新摘要、更新時間軸與網站說明 */
 /* ========================================== */
-
-/* HEXA activity: the statistic owns its intrinsic width; the notice centers in the remainder. */
-#tab-hexa-visual .visual-container { position:relative; }
-#tab-hexa-visual .v-fragment-text { font-size:16px !important; line-height:1.4; white-space:nowrap !important; flex-wrap:nowrap; }
-#tab-hexa-visual .v-event-notice { position:relative; box-sizing:border-box; margin:18px auto 0; padding:8px 7px; width:100%; max-width:460px; border:1px solid #efb496; border-radius:13px; background:linear-gradient(180deg,#ffc4a3 0%,#ffe7d8 52%,#fffaff 100%); color:#a65f50; text-align:center; box-shadow:0 3px 12px #0003; }
-#tab-hexa-visual .v-event-notice[hidden] { display:none; }
-#tab-hexa-visual .v-event-notice h3 { margin:0; padding:0 12px; color:#783c3b; font-size:14px; line-height:1.4; }
-#tab-hexa-visual .v-event-divider { width:40px; height:2px; margin:4px auto 6px; background:#d9a38d; }
-#tab-hexa-visual .v-event-notice p { margin:0; color:#a65f50; font-size:12px; font-weight:600; line-height:1.5; }
-#tab-hexa-visual .v-event-close { position:absolute; top:1px; right:5px; border:0; padding:0 2px; background:transparent; color:#ad6049; font-size:24px; line-height:1; cursor:pointer; }
-#tab-hexa-visual .v-event-close:focus-visible { outline:2px solid #783c3b; outline-offset:2px; }
-#tab-hexa-visual .v-event-settings { margin-top:20px; }
-.glass-theme #tab-hexa-visual .v-event-settings .site-toggle-control,
-.glass-theme #tab-hexa-visual #v-event-info.site-operation { box-sizing:border-box; height:36px !important; min-height:36px !important; }
-.glass-theme #tab-hexa-visual .v-event-settings .site-toggle-control > .liquid-surface-content { height:100%; min-height:0; padding:4px 10px; }
-.glass-theme #tab-hexa-visual #v-event-info.site-operation { padding:4px 12px !important; }
-@media (min-width:601px) {
-    #tab-hexa-visual .visual-container { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:16px; }
-    #tab-hexa-visual .visual-container > * { grid-column:1 / -1; min-width:0; }
-    #tab-hexa-visual .visual-header-top { grid-column:1; grid-row:1; display:block; margin-bottom:20px; padding-bottom:15px; border-bottom:0 !important; }
-    #tab-hexa-visual .v-core-title { grid-column:1; grid-row:2; }
-    #tab-hexa-visual .v-event-notice { grid-column:2; grid-row:1 / 3; align-self:start; justify-self:center; position:relative; left:auto; right:auto; top:auto; transform:none; width:100%; max-width:320px; margin:0 0 8px; }
-    #tab-hexa-visual .v-event-notice h3 { font-size:clamp(11px,1.5vw,14px); }
-    #tab-hexa-visual .v-event-notice p { font-size:clamp(9px,1.25vw,11px); overflow-wrap:anywhere; }
-}
-
-/* Warm orange probability labels match the supplied in-game event reference. */
-#tab-hexa-visual:has(#v-event-enabled:checked) .v-prob {
-    color:#e4ac7e !important;
-}
-
-/* Mobile trial: retain every word and scale the notice into the existing top gap. */
-@media (max-width:600px) {
-    #tab-hexa-visual .visual-container > .v-event-notice {
-        position:absolute; top:49px; right:12px; left:auto; width:calc(100% - 158px); max-width:200px;
-        margin:0; padding:5px 4px; border-radius:8px;
-    }
-    #tab-hexa-visual .v-event-notice h3 { padding:0 8px; font-size:8px; line-height:1.4; white-space:nowrap; }
-    #tab-hexa-visual .v-event-notice p { font-size:7px; line-height:1.45; white-space:nowrap; }
-    #tab-hexa-visual .v-event-divider { width:25px; height:1px; margin:3px auto; }
-    #tab-hexa-visual .v-event-close { top:1px; right:3px; font-size:14px; }
-}

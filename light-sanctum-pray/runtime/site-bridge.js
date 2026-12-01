@@ -160,6 +160,16 @@
             return;
         }
 
+        if (data.type === 'set-event') {
+            window.GMSMPrayEvent?.setEnabled(data.enabled === true);
+            post({ channel: CHANNEL, version: VERSION, type: 'ack', command: 'set-event', ok: Boolean(window.GMSMPrayEvent) });
+            return;
+        }
+        if (data.type === 'toggle-event-notice') {
+            window.GMSMPrayEvent?.toggleNotice();
+            return;
+        }
+
         if (data.type === 'set-level') {
             const ok = setLevel(data.level);
             post({ channel: CHANNEL, version: VERSION, type: 'ack', command: 'set-level', ok });

@@ -24,7 +24,7 @@ function attribute(tag, name) {
   return tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2];
 }
 
-for (const entry of ['index.html', '1204/index.html', 'light-sanctum-pray/index.html', 'game-info/index.html']) {
+for (const entry of ['index.html', '1204/index.html', 'light-sanctum-pray/index.html', 'game-info/index.html', 'hexa-stat/index.html']) {
   const html = fs.readFileSync(path.join(root, entry), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   const sharedReferences = new Set();
   for (const [tag] of html.matchAll(/<(?:script|link|iframe)\b[^>]*>/gi)) {
@@ -50,7 +50,7 @@ for (const entry of ['index.html', '1204/index.html', 'light-sanctum-pray/index.
       .map(match => match[0]).find(tag => attribute(tag, 'id') === 'simulator-frame');
     // The approved UI synchronization preserves the formal runtime; update this
     // contract explicitly when a future runtime release is approved.
-    assert.equal(attribute(iframe ?? '', 'src'), 'runtime/index.html?v=20260926-preset-r1',
+    assert.equal(attribute(iframe ?? '', 'src'), 'runtime/index.html?v=20261201-event1',
       'Formal prayer runtime reference changed');
   }
   console.log(`PASS ${entry}: shared modules and formal references`);

@@ -87,7 +87,6 @@ function clearSim() {
 }
 
 let lazyTableGenerated = false;
-let visualInitialized = false;
 let progInitialized = false;
 let ignoreInitialized = false;
 let hyperStatInitialized = false;
@@ -146,12 +145,12 @@ const calculatorPersistenceConfig = {
     }
 };
 const restoredCalculatorTabs = new Set();
-const latestNoticeVersion = '2026-11-25';
+const latestNoticeVersion = '2026-12-02';
 const noticeReadStorageKey = 'gmsm-notice-last-read';
 const menuToolBadgeConfig = {
     'hexa-visual': {
         elementId: 'menu-badge-hexa-visual',
-        version: '2026-12-01'
+        version: '2026-12-02'
     },
     'Crystal-Treasure-Box': {elementId:'menu-badge-Crystal-Treasure-Box',version:'2026-11-25'},
     'pet-food-calculator': {
@@ -192,7 +191,7 @@ const menuToolBadgeConfig = {
     },
     'light-sanctum-pray': {
         elementId: 'menu-badge-light-sanctum-pray',
-        version: '2026-09-25'
+        version: '2026-12-02'
     }
 };
 const menuToolBadgeStoragePrefix = 'gmsm-menu-badge-seen-v1:';
@@ -462,7 +461,7 @@ function scrollToPageTop() {
 
 function switchTab(tabId) {
     // Legacy deep links also enter the canonical standalone route.
-    if (tabId === 'hexa-visual' && document.documentElement.dataset.initialTab !== 'hexa-visual') {
+    if (tabId === 'hexa-visual') {
         markMenuToolBadgeAsRead(tabId);
         const entry = new URL('hexa-stat/', document.baseURI);
         if (entry.protocol === 'file:') entry.pathname += 'index.html';
@@ -503,10 +502,6 @@ function switchTab(tabId) {
     if (tabId === 'hexa-lazy' && !lazyTableGenerated) {
         setTimeout(generateLazyTable, 50);
         lazyTableGenerated = true;
-    }
-    if (tabId === 'hexa-visual' && !visualInitialized) {
-        initVisualBars();
-        visualInitialized = true;
     }
     if (tabId === 'transcend') {
         tr_updateUI();
@@ -3248,250 +3243,6 @@ function tr_action_reset() {
 
 /* ========================================== */
 /* 5. HEXA 屬性模擬器 (Visual Simulator)         */
-/* ========================================== */
-function getHexaProb(level) {
-    if (level <= 2) return 0.35;
-    if (level <= 5) return 0.20;
-    if (level == 6) return 0.20;
-    if (level == 7) return 0.15;
-    if (level == 8) return 0.10;
-    if (level == 9) return 0.05;
-    return 0.0;
-}
-
-// Event rates are scoped to the visual simulator.
-function getVisualHexaProb(level) {
-    const enabled = document.getElementById('v-event-enabled')?.checked === true;
-    return getHexaProb(level) * (enabled && level >= 5 && level < 10 ? 1.2 : 1);
-}
-
-function toggleVisualHexaEvent() {
-    setVisualHexaEventNotice(document.getElementById('v-event-enabled').checked);
-    updateVisualUI();
-}
-
-function setVisualHexaEventNotice(show) {
-    const enabled = document.getElementById('v-event-enabled').checked;
-    const visible = enabled && show;
-    document.getElementById('v-event-notice').hidden = !visible;
-    document.getElementById('v-event-info').setAttribute('aria-expanded', String(visible));
-}
-
-function toggleVisualHexaEventNotice() {
-    setVisualHexaEventNotice(document.getElementById('v-event-notice').hidden);
-}
-
-function getHexaCost(level) {
-    if (level <= 2) return 10;
-    if (level <= 5) return 20;
-    if (level == 6) return 30;
-    if (level == 7) return 30;
-    if (level == 8) return 30;
-    if (level == 9) return 50;
-    return 50;
-}
-
-let vA = 0;
-let vB = 0;
-let vC = 0;
-let vClicks = 0;
-let totalFragmentsUsed = 0;
-let isMuted = false;
-let resetCountTracker = 0;
-const enhanceSound = createDeferredAudio('assets/audio/HexaCoreEnforcement.mp3');
-
-function initVisualBars() {
-    ['a', 'b', 'c'].forEach(type => {
-        const container = document.getElementById('vbar-' + type);
-        if (!container) return;
-        container.innerHTML = '';
-        for (let i = 0; i < 10; i++) {
-            let segment = document.createElement('div');
-            segment.className = 'v-segment';
-            container.appendChild(segment);
-        }
-    });
-    updateVisualUI();
-}
-
-function formatProb(p) {
-    let pct = p * 100;
-    return Number.isInteger(pct) ? pct + '%' : pct.toFixed(1) + '%';
-}
-
-function updateVisualUI() {
-    let levels = { 'a': vA, 'b': vB, 'c': vC };
-
-    ['a', 'b', 'c'].forEach(type => {
-        const container = document.getElementById('vbar-' + type);
-        if (!container) return;
-        const segments = container.children;
-        const activeClass = (type === 'a') ? 'active-main' : 'active-sub';
-
-        for (let i = 0; i < 10; i++) {
-            if (i < levels[type]) {
-                segments[i].classList.add(activeClass);
-            } else {
-                segments[i].classList.remove(activeClass);
-            }
-        }
-    });
-
-    let probA = getVisualHexaProb(vA);
-    let probB = 0;
-    let probC = 0;
-
-    if (vA === 10) probA = 0;
-
-    let remProb = 1.0 - probA;
-    if (vB === 10 && vC === 10) {
-        probB = 0;
-        probC = 0;
-    } else if (vB === 10) {
-        probB = 0;
-        probC = remProb;
-    } else if (vC === 10) {
-        probC = 0;
-        probB = remProb;
-    } else {
-        probB = remProb / 2;
-        probC = remProb / 2;
-    }
-
-    document.getElementById('vprob-a').innerText = '強化機率：' + (vA < 10 ? formatProb(probA) : 'MAX');
-    document.getElementById('vprob-b').innerText = '強化機率：' + (vB < 10 ? formatProb(probB) : 'MAX');
-    document.getElementById('vprob-c').innerText = '強化機率：' + (vC < 10 ? formatProb(probC) : 'MAX');
-
-    document.getElementById('v-clicks').innerText = vClicks;
-
-    let resetBtn = document.getElementById('btn-reset-v');
-    if (vClicks >= 10) {
-        resetBtn.classList.add('highlight');
-        resetBtn.disabled = false;
-        resetBtn.style.opacity = '1';
-        resetBtn.style.cursor = 'pointer';
-    } else {
-        resetBtn.classList.remove('highlight');
-        resetBtn.disabled = true;
-        resetBtn.style.opacity = '0.5';
-        resetBtn.style.cursor = 'not-allowed';
-    }
-
-    let enhance10xBtn = document.getElementById('btn-enhance-10x');
-    let enhance1Btn = document.getElementById('btn-enhance-1');
-    
-    if (vClicks >= 20) {
-        enhance10xBtn.style.opacity = '0.5';
-        enhance10xBtn.style.cursor = 'not-allowed';
-        enhance1Btn.style.opacity = '0.5';
-        enhance1Btn.style.cursor = 'not-allowed';
-    } else {
-        enhance10xBtn.style.opacity = '1';
-        enhance10xBtn.style.cursor = 'pointer';
-        enhance1Btn.style.opacity = '1';
-        enhance1Btn.style.cursor = 'pointer';
-    }
-}
-
-function toggleMute() {
-    isMuted = !isMuted;
-    const muteBtn = document.getElementById('btn-mute-v');
-    const caption = muteBtn.querySelector('.liquid-surface-content') || muteBtn;
-    caption.textContent = isMuted ? '🔇 音效：關閉' : '🔊 音效：開啟';
-    muteBtn.classList.toggle('muted', isMuted);
-    muteBtn.setAttribute('aria-pressed', String(isMuted));
-    if (typeof gtag === 'function') {
-        gtag('event', 'toggle_sound', {
-            'simulator': 'hexa-visual',
-            'sound_status': isMuted ? 'off' : 'on'
-        });
-    }
-}
-
-function clickVisualEnhance() {
-    if (vClicks >= 20) return;
-
-    if (!isMuted) {
-        enhanceSound.currentTime = 0;
-        enhanceSound.play().catch(error => { console.log("音效撥放失敗：", error); });
-    }
-
-    let cost = getHexaCost(vA);
-    totalFragmentsUsed += cost;
-    document.getElementById('v-fragments').innerText = totalFragmentsUsed;
-
-    let probA = getVisualHexaProb(vA);
-
-    if (vA < 10 && Math.random() < probA) {
-        vA++;
-    } else {
-        if (vB < 10 && vC < 10) {
-            if (Math.random() < 0.5) vB++; else vC++;
-        } else if (vB < 10) {
-            vB++;
-        } else if (vC < 10) {
-            vC++;
-        }
-    }
-    vClicks++;
-    updateVisualUI();
-}
-
-function clickVisualEnhance10x() {
-    if (vClicks >= 20) return;
-    let rolls = Math.min(10, 20 - vClicks);
-
-    if (!isMuted) {
-        enhanceSound.currentTime = 0;
-        enhanceSound.play().catch(error => { console.log("音效撥放失敗：", error); });
-    }
-
-    for (let i = 0; i < rolls; i++) {
-        let cost = getHexaCost(vA);
-        totalFragmentsUsed += cost;
-        let probA = getVisualHexaProb(vA);
-
-        if (vA < 10 && Math.random() < probA) {
-            vA++;
-        } else {
-            if (vB < 10 && vC < 10) {
-                if (Math.random() < 0.5) vB++; else vC++;
-            } else if (vB < 10) {
-                vB++;
-            } else if (vC < 10) {
-                vC++;
-            }
-        }
-        vClicks++;
-    }
-
-    document.getElementById('v-fragments').innerText = totalFragmentsUsed;
-    updateVisualUI();
-}
-
-function resetVisual() {
-    if (vClicks < 10) {
-        alert("⚠️ 依據真實遊戲設定，必須點滿 10 次才能重置喔！");
-        return;
-    }
-    resetCountTracker++;
-    document.getElementById('v-reset-count').innerText = resetCountTracker;
-    
-    vA = 0;
-    vB = 0;
-    vC = 0;
-    vClicks = 0;
-    
-    updateVisualUI();
-}
-
-function resetFragments() {
-    totalFragmentsUsed = 0;
-    resetCountTracker = 0;
-    document.getElementById('v-fragments').innerText = totalFragmentsUsed;
-    document.getElementById('v-reset-count').innerText = resetCountTracker;
-}
-
 /* ========================================== */
 /* 6. HEXA 懶人決策表                          */
 /* ========================================== */

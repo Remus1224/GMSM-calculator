@@ -256,6 +256,8 @@
       if (pageSurface === "main") {
         const active = document.querySelector(".tab-content.active[id^='tab-']");
         viewMain(active ? active.id.slice(4) : "home");
+      } else if (pageSurface === "hexa") {
+        viewMain("hexa-visual");
       } else if (pageSurface === "info") {
         const currentNav = document.getElementById("nav-title")?.parentElement;
         if (!currentNav?.matches("[aria-current='page']")) {
