@@ -36,7 +36,7 @@ GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具
 ### 六轉與 HEXA（5）
 
 - 六轉進度計算機
-- HEXA 屬性模擬器
+- [HEXA 屬性模擬器](hexa-stat/)（獨立網址）
 - HEXA 懶人重製表
 - HEXA 重置決策模擬
 - HEXA 目標機率模擬
@@ -111,3 +111,5 @@ MapleStory、MapleStory M、相關名稱、商標、圖像、圖示及其他遊�
 This is an unofficial, non-commercial community project. It is not affiliated with, endorsed by, or sponsored by NEXON or the MapleStory / MapleStory M development and publishing teams.
 
 Game names, trademarks, artwork, icons, images, and other third-party materials remain the property of their respective rights holders.
+
+HEXA 獨立入口沿用主站內容與共通程式。修改主站 `index.html` 後執行 `node .github/scripts/build-hexa-entry.cjs` 同步入口；可加 `--check` 驗證是否同步。

@@ -149,6 +149,10 @@ const restoredCalculatorTabs = new Set();
 const latestNoticeVersion = '2026-11-25';
 const noticeReadStorageKey = 'gmsm-notice-last-read';
 const menuToolBadgeConfig = {
+    'hexa-visual': {
+        elementId: 'menu-badge-hexa-visual',
+        version: '2026-12-01'
+    },
     'Crystal-Treasure-Box': {elementId:'menu-badge-Crystal-Treasure-Box',version:'2026-11-25'},
     'pet-food-calculator': {
         elementId: 'menu-badge-pet-food-calculator',
@@ -3247,6 +3251,28 @@ function getHexaProb(level) {
     return 0.0;
 }
 
+// Event rates are scoped to the visual simulator.
+function getVisualHexaProb(level) {
+    const enabled = document.getElementById('v-event-enabled')?.checked === true;
+    return getHexaProb(level) * (enabled && level >= 5 && level < 10 ? 1.2 : 1);
+}
+
+function toggleVisualHexaEvent() {
+    setVisualHexaEventNotice(document.getElementById('v-event-enabled').checked);
+    updateVisualUI();
+}
+
+function setVisualHexaEventNotice(show) {
+    const enabled = document.getElementById('v-event-enabled').checked;
+    const visible = enabled && show;
+    document.getElementById('v-event-notice').hidden = !visible;
+    document.getElementById('v-event-info').setAttribute('aria-expanded', String(visible));
+}
+
+function toggleVisualHexaEventNotice() {
+    setVisualHexaEventNotice(document.getElementById('v-event-notice').hidden);
+}
+
 function getHexaCost(level) {
     if (level <= 2) return 10;
     if (level <= 5) return 20;
@@ -3303,7 +3329,7 @@ function updateVisualUI() {
         }
     });
 
-    let probA = getHexaProb(vA);
+    let probA = getVisualHexaProb(vA);
     let probB = 0;
     let probC = 0;
 
@@ -3362,13 +3388,10 @@ function updateVisualUI() {
 function toggleMute() {
     isMuted = !isMuted;
     const muteBtn = document.getElementById('btn-mute-v');
-    if (isMuted) {
-        muteBtn.innerText = '🔇 聲音：關';
-        muteBtn.classList.add('muted-active');
-    } else {
-        muteBtn.innerText = '🔊 聲音：開';
-        muteBtn.classList.remove('muted-active');
-    }
+    const caption = muteBtn.querySelector('.liquid-surface-content') || muteBtn;
+    caption.textContent = isMuted ? '🔇 音效：關閉' : '🔊 音效：開啟';
+    muteBtn.classList.toggle('muted', isMuted);
+    muteBtn.setAttribute('aria-pressed', String(isMuted));
     if (typeof gtag === 'function') {
         gtag('event', 'toggle_sound', {
             'simulator': 'hexa-visual',
@@ -3389,7 +3412,7 @@ function clickVisualEnhance() {
     totalFragmentsUsed += cost;
     document.getElementById('v-fragments').innerText = totalFragmentsUsed;
 
-    let probA = getHexaProb(vA);
+    let probA = getVisualHexaProb(vA);
 
     if (vA < 10 && Math.random() < probA) {
         vA++;
@@ -3418,7 +3441,7 @@ function clickVisualEnhance10x() {
     for (let i = 0; i < rolls; i++) {
         let cost = getHexaCost(vA);
         totalFragmentsUsed += cost;
-        let probA = getHexaProb(vA);
+        let probA = getVisualHexaProb(vA);
 
         if (vA < 10 && Math.random() < probA) {
             vA++;

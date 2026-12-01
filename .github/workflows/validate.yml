@@ -84,6 +84,8 @@ jobs:
           node --check light-sanctum-pray/runtime/pray-confirm-popup/confirm-bypass-popup.js
           node --check light-sanctum-pray/runtime/pray-confirm-popup/player.js
 
+      - name: Verify dedicated HEXA entry
+        run: node .github/scripts/build-hexa-entry.cjs --check
       - name: Verify formal entry paths and preserved prayer runtime
         run: node .github/scripts/verify-formal-paths.cjs
       - name: Verify Crystal Treasure Box entry
