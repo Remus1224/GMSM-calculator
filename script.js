@@ -461,6 +461,14 @@ function scrollToPageTop() {
 }
 
 function switchTab(tabId) {
+    // Legacy deep links also enter the canonical standalone route.
+    if (tabId === 'hexa-visual' && document.documentElement.dataset.initialTab !== 'hexa-visual') {
+        markMenuToolBadgeAsRead(tabId);
+        const entry = new URL('hexa-stat/', document.baseURI);
+        if (entry.protocol === 'file:') entry.pathname += 'index.html';
+        window.location.assign(entry.href);
+        return;
+    }
     // 跨分頁靜音與解除鎖定防護
     if (tabId !== 'will') {
         if (typeof willBgm !== 'undefined') willBgm.pause();
