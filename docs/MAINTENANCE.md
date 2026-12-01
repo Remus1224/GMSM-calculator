@@ -2,7 +2,7 @@
 
 ## 網站結構
 
-網站只有一份正式程式來源：主頁、`1204/`、`light-sanctum-pray/` 、`game-info/` 與 `Crystal-Treasure-Box/`。測試修改使用 Git 分支及本機預覽，不再維護 Beta 副本。
+網站只有一份正式程式來源：主頁、`1204/`、`hexa-stat/`、`light-sanctum-pray/`、`game-info/` 與 `Crystal-Treasure-Box/`。測試修改使用 Git 分支及本機預覽，不再維護 Beta 副本。
 
 資訊入口、標題與資料檔由 `game-info/data/catalog.json` 管理；資料與計算定義見 [DATA-NOTES.md](DATA-NOTES.md)，GA4 事件定義見 [GA4-TOOL-TRACKING.md](analytics/GA4-TOOL-TRACKING.md)。
 
@@ -55,4 +55,8 @@ node .github/scripts/verify-formal-paths.cjs
 
 ## Crystal Treasure Box
 
-正式路徑為 `Crystal-Treasure-Box/`，中文名為水晶寶箱模擬器。首頁入口在光之聖所之後，維持灰階、disabled 且無導航；直接網址可使用。noindex 不代表存取控制。不可順手啟用首頁入口或複製成另一套 runtime。CI 包含新目錄全 JS/MJS 語法與入口檢查；產品說明集中於該目錄 README。
+正式路徑為 `Crystal-Treasure-Box/`，中文名為水晶寶箱模擬器。首頁入口在光之聖所之後，已啟用並提供 NEW 已讀標籤，納入主站 19 個工具。線上及本地 HTTP 預覽皆使用這一份 runtime；直接以 file:// 開啟不支援模組與素材載入。noindex 不代表存取控制。CI 包含全目錄 JS/MJS 語法、首頁可用入口與素材建置檢查；產品說明集中於該目錄 README。
+
+## HEXA 屬性模擬器
+
+正式路徑為 `hexa-stat/`，頁面、模擬邏輯與專屬樣式獨立維護，主站不再保留重複的 HEXA 畫面。基礎機率與費用由 `assets/js/hexa-rules.js` 共用，活動加成留在獨立頁。`verify-hexa-standalone.cjs` 驗證拆分與功能，`verify-pray-event.cjs` 驗證光之聖所活動機率與通訊。

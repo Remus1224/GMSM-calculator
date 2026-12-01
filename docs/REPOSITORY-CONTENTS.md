@@ -1,6 +1,6 @@
 # GitHub 上傳內容與網站運作的關係
 
-網站程式與維護資料分開管理。本輪新增極限屬性與輪迴星火資訊；本機開發過程不納入公開分支。
+網站程式與維護資料分開管理。目前包含 19 個工具與十一項資訊；本機開發過程不納入公開分支。
 
 ## 網站實際使用
 
@@ -8,8 +8,8 @@
 | --- | --- |
 | 根目錄 HTML/CSS/JS | 主選單與計算工具 |
 | `assets/css/`、`assets/js/`、圖示與音效 | 共通樣式、GA4、圖片匯出及遊戲素材 |
-| `Crystal-Treasure-Box/` | 水晶寶箱播放器、必要素材與一份維護 README；首頁入口暫停用 |
-| `1204/`、`light-sanctum-pray/` | 既有獨立工具與祈禱 runtime |
+| `Crystal-Treasure-Box/` | 水晶寶箱播放器、必要素材與一份維護 README；首頁入口已啟用 |
+| `1204/`、`hexa-stat/`、`light-sanctum-pray/` | 獨立工具頁面、HEXA 模擬邏輯與祈禱 runtime |
 | `game-info/` 的 HTML/CSS/JS 與 `data/` | 十一項資訊、寵物食品計算機及其資料 |
 
 新增的兩份資訊 JSON、星火素材與裝備 PNG 會由網站讀取，必須上傳。
@@ -26,7 +26,7 @@
 | `assets/equipment/category-icons-source.json` | 圖集座標與素材雜湊追溯 | 新增來源紀錄 |
 | `LICENSE`、`THIRD_PARTY_NOTICES.md` | 授權與第三方素材聲明 | 沿用 |
 | `.github/` | GitHub Actions CI 與回報格式 | 沿用 |
-| `docs/releases/` | 既有里程碑紀錄 | 沿用，本輪不另新增 |
+| `docs/releases/` | 各階段里程碑紀錄 | 已補上 2026/11/25 與 2026/12/02 更新 |
 | `.gitignore` | 排除本機紀錄 | 沿用 |
 | 本機預覽啟動器 | Windows 開發預覽 | 沿用，瀏覽器不載入 |
 

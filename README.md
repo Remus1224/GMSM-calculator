@@ -12,9 +12,9 @@ https://remus1224.github.io/GMSM-calculator/
 
 GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具，目標是把遊戲內較難直接估算、反覆試算或比較的內容整理成可直接在瀏覽器使用的工具。
 
-目前主站包含 **18 個工具與「也許有用的資訊」入口**：
+目前主站包含 **19 個工具與「也許有用的資訊」入口**：
 
-### 模擬器（6）
+### 模擬器（7）
 
 - 超越模擬器
 - 製作模擬器
@@ -23,7 +23,7 @@ GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具
 - 星力強化模擬器
 - 光之聖所祈禱模擬器
 
-另提供[水晶寶箱模擬器（Crystal Treasure Box）](Crystal-Treasure-Box/)直接網址；首頁預告入口維持灰階停用，不計入上述 18 個可由首頁進入的工具。
+- [水晶寶箱模擬器（Crystal Treasure Box）](https://remus1224.github.io/GMSM-calculator/Crystal-Treasure-Box/)
 
 ### 計算機（5）
 
@@ -36,7 +36,7 @@ GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具
 ### 六轉與 HEXA（5）
 
 - 六轉進度計算機
-- [HEXA 屬性模擬器](hexa-stat/)（獨立網址）
+- [HEXA 屬性模擬器](https://remus1224.github.io/GMSM-calculator/hexa-stat/)（獨立網址）
 - HEXA 懶人重製表
 - HEXA 重置決策模擬
 - HEXA 目標機率模擬
@@ -64,6 +64,8 @@ GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具
 
 ## 里程碑 / Milestones
 
+- [`2026.12.02`](docs/releases/2026.12.02.md) — HEXA 獨立頁、兩項活動模擬與公告更新
+- [`2026.11.25`](docs/releases/2026.11.25.md) — 水晶寶箱正式入口、共 19 個工具
 - [`2026.10.09`](docs/releases/2026.10.09.md) — 18 個工具、11 項資訊與全站 GA4 追蹤
 - [`2026.10`](docs/releases/2026.10.md) — 全站 Unified Glass UI 與共通視覺基線
 - [`2026.09.1`](docs/releases/2026.09.1.md) — 1204 產生器與光之聖所祈禱模擬器
@@ -94,6 +96,8 @@ https://remus1224.github.io/GMSM-calculator/
 
 網站採單一程式與素材來源，測試中的變更使用 Git 分支及本機預覽，不再維護重複的 Beta 目錄。
 
+HEXA 獨立頁位於 `hexa-stat/`，頁面、樣式及模擬程式各自維護，不再由首頁複製產生。共通樣式與基礎機率／費用（`assets/js/hexa-rules.js`）仍共用；執行 `node .github/scripts/verify-hexa-standalone.cjs` 驗證拆分與功能。
+
 專案需求、遊戲邏輯、公式、資料整理、驗證案例、介面方向與發布決策由維護者負責；實作過程會使用 ChatGPT、Codex、Gemini 等 AI 開發工具協助撰寫、重構、檢查與測試程式碼。
 
 AI 產生的內容不會被視為遊戲資料的權威來源。涉及公式、數值與遊戲機制的修改，仍需要依可取得的遊戲資料與實際測試進行確認。
@@ -111,5 +115,3 @@ MapleStory、MapleStory M、相關名稱、商標、圖像、圖示及其他遊�
 This is an unofficial, non-commercial community project. It is not affiliated with, endorsed by, or sponsored by NEXON or the MapleStory / MapleStory M development and publishing teams.
 
 Game names, trademarks, artwork, icons, images, and other third-party materials remain the property of their respective rights holders.
-
-HEXA 獨立頁位於 `hexa-stat/`，頁面、樣式及模擬程式各自維護，不再由首頁複製產生。共通樣式與基礎機率／費用（`assets/js/hexa-rules.js`）仍共用；執行 `node .github/scripts/verify-hexa-standalone.cjs` 驗證拆分與功能。
