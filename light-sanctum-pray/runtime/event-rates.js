@@ -40,7 +40,7 @@
             notice = document.createElement('aside');
             notice.className = 'pray-event-notice';
             notice.setAttribute('aria-label', '傳說祝福祈禱時刻');
-            notice.innerHTML = '<button type="button" aria-label="關閉活動介紹">×</button><h2>傳說祝福祈禱時刻</h2><p>剩餘時間：13小時44分<br>祈禱時傳說祝福出現機率增加30%！</p>';
+            notice.innerHTML = '<button type="button" aria-label="關閉活動介紹">×</button><h2>傳說祝福祈禱時刻</h2><p>剩餘時間：12小時04分<br>祈禱時傳說祝福出現機率增加30%！</p>';
             notice.querySelector('button').addEventListener('click', () => showNotice(false));
             document.getElementById('surface').appendChild(notice);
         }
