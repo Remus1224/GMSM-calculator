@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
  decorateHyperStatControls(document.getElementById('tab-hyper-stat'));
  G.bindWebsiteInteractions(document.getElementById('tab-hyper-stat'));
  ['notice','star','ignore','rune','hexa-prog','liberation','hexa-lazy','hexa-reset','hexa-sim',...window.GMSMSimulatorSettings.ids].forEach(window.GMSMSite.decorateTab);
- const initial=new URL(location.href).searchParams.get('tab');
+ const initial=new URL(location.href).searchParams.get('tab') || document.documentElement.dataset.initialTab;
  if(['notice','star','hexa-visual','hyper-stat','ignore','rune','hexa-prog','liberation','hexa-lazy','hexa-reset','hexa-sim',...window.GMSMSimulatorSettings.ids].includes(initial)) switchTab(initial);
  else document.getElementById('site-navigation').classList.add('is-home');
 });

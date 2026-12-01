@@ -1327,3 +1327,45 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 /* ========================================== */
 /* 布告欄：最新摘要、更新時間軸與網站說明 */
 /* ========================================== */
+
+/* HEXA activity: the statistic owns its intrinsic width; the notice centers in the remainder. */
+#tab-hexa-visual .visual-container { position:relative; }
+#tab-hexa-visual .v-fragment-text { font-size:16px !important; line-height:1.4; white-space:nowrap !important; flex-wrap:nowrap; }
+#tab-hexa-visual .v-event-notice { position:relative; box-sizing:border-box; margin:18px auto 0; padding:8px 7px; width:100%; max-width:460px; border:1px solid #efb496; border-radius:13px; background:linear-gradient(180deg,#ffc4a3 0%,#ffe7d8 52%,#fffaff 100%); color:#a65f50; text-align:center; box-shadow:0 3px 12px #0003; }
+#tab-hexa-visual .v-event-notice[hidden] { display:none; }
+#tab-hexa-visual .v-event-notice h3 { margin:0; padding:0 12px; color:#783c3b; font-size:14px; line-height:1.4; }
+#tab-hexa-visual .v-event-divider { width:40px; height:2px; margin:4px auto 6px; background:#d9a38d; }
+#tab-hexa-visual .v-event-notice p { margin:0; color:#a65f50; font-size:12px; font-weight:600; line-height:1.5; }
+#tab-hexa-visual .v-event-close { position:absolute; top:1px; right:5px; border:0; padding:0 2px; background:transparent; color:#ad6049; font-size:24px; line-height:1; cursor:pointer; }
+#tab-hexa-visual .v-event-close:focus-visible { outline:2px solid #783c3b; outline-offset:2px; }
+#tab-hexa-visual .v-event-settings { margin-top:20px; }
+.glass-theme #tab-hexa-visual .v-event-settings .site-toggle-control,
+.glass-theme #tab-hexa-visual #v-event-info.site-operation { box-sizing:border-box; height:36px !important; min-height:36px !important; }
+.glass-theme #tab-hexa-visual .v-event-settings .site-toggle-control > .liquid-surface-content { height:100%; min-height:0; padding:4px 10px; }
+.glass-theme #tab-hexa-visual #v-event-info.site-operation { padding:4px 12px !important; }
+@media (min-width:601px) {
+    #tab-hexa-visual .visual-container { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:16px; }
+    #tab-hexa-visual .visual-container > * { grid-column:1 / -1; min-width:0; }
+    #tab-hexa-visual .visual-header-top { grid-column:1; grid-row:1; display:block; margin-bottom:20px; padding-bottom:15px; border-bottom:0 !important; }
+    #tab-hexa-visual .v-core-title { grid-column:1; grid-row:2; }
+    #tab-hexa-visual .v-event-notice { grid-column:2; grid-row:1 / 3; align-self:start; justify-self:center; position:relative; left:auto; right:auto; top:auto; transform:none; width:100%; max-width:320px; margin:0 0 8px; }
+    #tab-hexa-visual .v-event-notice h3 { font-size:clamp(11px,1.5vw,14px); }
+    #tab-hexa-visual .v-event-notice p { font-size:clamp(9px,1.25vw,11px); overflow-wrap:anywhere; }
+}
+
+/* Warm orange probability labels match the supplied in-game event reference. */
+#tab-hexa-visual:has(#v-event-enabled:checked) .v-prob {
+    color:#e4ac7e !important;
+}
+
+/* Mobile trial: retain every word and scale the notice into the existing top gap. */
+@media (max-width:600px) {
+    #tab-hexa-visual .visual-container > .v-event-notice {
+        position:absolute; top:49px; right:12px; left:auto; width:calc(100% - 158px); max-width:200px;
+        margin:0; padding:5px 4px; border-radius:8px;
+    }
+    #tab-hexa-visual .v-event-notice h3 { padding:0 8px; font-size:8px; line-height:1.4; white-space:nowrap; }
+    #tab-hexa-visual .v-event-notice p { font-size:7px; line-height:1.45; white-space:nowrap; }
+    #tab-hexa-visual .v-event-divider { width:25px; height:1px; margin:3px auto; }
+    #tab-hexa-visual .v-event-close { top:1px; right:3px; font-size:14px; }
+}
