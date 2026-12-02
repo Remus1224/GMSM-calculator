@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/calc-liberation/">
 <link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
 <script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
-<link rel="stylesheet" href="style.css?v=20261202-material-center1">
+<link rel="stylesheet" href="style.css?v=20261203-pass-note1">
 <link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
 <link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
 <link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
@@ -23,7 +23,7 @@
 </head>
 <body class="standalone-tool liberation-tool"><main class="container">
 <header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">創世解放與鍊成</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
-    <div id="tab-liberation" class="liberation-workspace active site-calculator">
+    <div id="tab-liberation" data-pass-notice="創世解放通行證暫時參考韓版資料痕跡三倍" class="liberation-workspace active site-calculator">
         <p class="site-source-note" data-tool-note="liberation">資料來源為拆檔，部分數據來源尚未於遊戲內正式驗證，實際請以遊戲內顯示為主。</p>
 
         <nav class="genesis-subtabs" role="tablist" aria-label="創世系統分頁">
@@ -97,13 +97,14 @@
                 <div id="liberation-stage-list" class="liberation-stage-list"></div>
 <div class="genesis-stage-description" aria-live="polite"><span>目前選擇</span><strong id="genesis-stage-description"></strong></div>
             </section><div class="genesis-unified-controls">
-                    <fieldset class="genesis-unified-field-group genesis-unified-field-group--three">
+                    <fieldset class="genesis-unified-field-group genesis-unified-field-group--pass">
                         <legend>進度資料</legend>
                         <div>
                             <label class="genesis-unified-field">
                                 <span>角色名稱（選填）</span>
                                 <div class="genesis-editor site-value-control"><input id="liberation-character-name" type="text" placeholder="選填"></div>
                             </label>
+                            <div class="genesis-unified-field liberation-pass-field"><label class="liberation-custom-toggle liberation-pass-toggle"><input id="liberation-genesis-pass" type="checkbox"><span>創世通行證</span></label></div>
                             <label class="genesis-unified-field">
                                 <span>本階段持有痕跡</span>
                                 <div class="genesis-editor site-value-control site-value-centered"><input id="liberation-traces-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
@@ -275,8 +276,8 @@
 </main>
 <script src="../assets/js/glass.js?v=composite-hover2"></script>
 <script src="controls.js?v=20261202-standalone1"></script>
-<script src="script.js?v=20261202-standalone1"></script>
+<script src="script.js?v=20261203-pass1"></script>
 <script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
 <script src="../assets/js/site-view-switch.js?v=20261005-shared1"></script>
-<script src="presentation.js?v=20261202-standalone1"></script>
+<script src="presentation.js?v=20261203-pass-note1"></script>
 </body></html>

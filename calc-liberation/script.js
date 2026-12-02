@@ -90,12 +90,29 @@ function liberationSyncBossCustomMode(prefix, toggleId, listId) {
     if (list) list.dataset.customMode = String(enabled);
 }
 
+function liberationPassMultiplier() {
+    return document.getElementById('liberation-genesis-pass')?.checked ? 3 : 1;
+}
+
+function liberationSyncPassOptions() {
+    const multiplier = liberationPassMultiplier();
+    liberationBosses.forEach(boss => {
+        const select = document.getElementById(`liberation-${boss.id}-difficulty`);
+        if (!select) return;
+        boss.options.forEach(option => {
+            const entry = Array.from(select.options).find(item => item.value === option.value);
+            if (entry) entry.textContent = `${option.label} · ${option.traces * multiplier} 痕跡`;
+        });
+    });
+}
+
 function liberationGetBossSelection(boss) {
     if (liberationCustomModeEnabled('liberation-custom-traces')) {
         return liberationGetCustomBossOption('liberation', boss, 'liberation-custom-traces');
     }
     const value = document.getElementById(`liberation-${boss.id}-difficulty`)?.value;
-    return boss.options.find(option => option.value === value) || null;
+    const option = boss.options.find(option => option.value === value);
+    return option ? { ...option, traces: option.traces * liberationPassMultiplier() } : null;
 }
 
 function liberationGetBossReward(boss) {
@@ -277,6 +294,7 @@ function liberationForecast(currentTraces, weeklyReward, monthlyReward, customTi
 function liberationUpdateUI() {
     const tab = document.getElementById('tab-liberation');
     if (!tab) return;
+    liberationSyncPassOptions();
     liberationSyncBossCustomMode('liberation', 'liberation-custom-traces', 'liberation-boss-list');
     const selectedStageIndex = liberationGetSelectedStageIndex();
     const selectedStage = liberationStages[selectedStageIndex];

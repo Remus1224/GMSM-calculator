@@ -343,3 +343,9 @@ button,input,select,a { font-family:inherit; }
 @media(max-width:600px) {
  #tab-liberation #genesis-panel-alchemy .genesis-alchemy-success-rate strong {font-size:20px;}
 }
+
+/* Four aligned progress fields; the pass shares the name row. */
+#tab-liberation .liberation-pass-field{justify-content:flex-end}
+#tab-liberation .liberation-pass-toggle{width:100%;box-sizing:border-box;min-height:36px;justify-content:flex-start;--site-card-width:100%}
+
+#tab-liberation .liberation-pass-toggle > .liquid-surface-content{justify-content:flex-start;text-align:left}

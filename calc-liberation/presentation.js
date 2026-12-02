@@ -29,6 +29,8 @@
  window.GMSMGenesisLayout=Object.freeze({update});
  document.addEventListener('DOMContentLoaded',()=>{
   root=document.getElementById('tab-liberation');nav=root?.querySelector('.genesis-subtabs');if(!nav)return;
+  const notice=root.querySelector('.site-tool-notice[data-severity=critical] .site-note-text');
+  if(notice && root.dataset.passNotice){const line=document.createElement('span');line.className='site-note-phrase liberation-pass-note';line.textContent=root.dataset.passNotice;notice.append(document.createElement('br'),line);}
   viewSwitch=window.GMSMViewSwitch.mount(nav);
   new ResizeObserver(update).observe(nav);
   new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['class']});
