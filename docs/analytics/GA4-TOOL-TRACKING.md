@@ -10,7 +10,6 @@
 | 主頁 | `craft` | 製作模擬器 | simulator | main |
 | 主頁 | `emb-enhance` | 紋章模擬器 | simulator | main |
 | 主頁 | `acc-enhance` | 飾品強化模擬器 | simulator | main |
-| 主頁 | `star` | 星力強化模擬器 | simulator | main |
 | 主頁 | `ignore` | 無視防禦計算機 | calculator | main |
 | 主頁 | `hyper-stat` | 極限屬性計算機 | calculator | main |
 | 主頁 | `rune` | 符文計算機 | calculator | main |

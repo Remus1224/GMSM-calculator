@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>頁面導覽｜楓之谷M 也許有用的工具</title></head><body><p id="message">找不到這個頁面</p><a id="home" href="/GMSM-calculator/">返回主選單</a><script>
+const routes={"1204":"tool-1204","accessory-enhance":"sim-accessory-enhance","craft":"sim-craft","emblem-enhance":"sim-emblem-enhance","transcend":"sim-transcend","light-sanctum-pray":"sim-light-sanctum-pray","Crystal-Treasure-Box":"sim-crystal-treasure-box","rune":"calc-rune","hyper-stat":"calc-hyper-stat","ignore":"calc-ignore","liberation":"calc-liberation","pet-food-calculator":"calc-pet-food","will":"tool-will"};
+const current=new URL(location.href);const parts=current.pathname.split('/');const index=parts.findIndex(part=>Object.hasOwn(routes,part));
+if(index>=0 && parts.slice(index+1).every(part=>part===''||part==='index.html')){current.pathname=parts.slice(0,index).join('/')+'/'+routes[parts[index]]+'/';location.replace(current.href);}else{document.getElementById('home').href=location.hostname==='127.0.0.1'||location.hostname==='localhost'?'/':'/GMSM-calculator/';}
+</script></body></html>

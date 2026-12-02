@@ -1,0 +1,9 @@
+html { box-sizing:border-box; } *,*::before,*::after { box-sizing:inherit; }
+body { margin:0; padding:20px; min-height:100vh; color:var(--site-text); }
+button,input,select,a { font-family:inherit; }
+.container { width:100%; max-width:900px; margin:3vh auto 20px; padding:10px 20px; }
+.site-header { margin-bottom:20px; }
+.will-workspace { width:100%; }
+@media(max-width:600px) { body { padding:10px; } .container { padding:10px 6px; } }
+
+.hint{width:100%;font-size:14px;color:var(--site-muted);text-align:center;font-weight:500}.mobile-br{display:none}@media(max-width:500px){.mobile-br{display:block}}

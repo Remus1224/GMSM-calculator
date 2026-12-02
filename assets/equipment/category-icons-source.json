@@ -1,12 +1,12 @@
 {
-  "sourceAtlas": "light-sanctum-pray/runtime/assets/CommonSimpleAtlas__8873075961046716041.png",
+  "sourceAtlas": "sim-light-sanctum-pray/runtime/assets/CommonSimpleAtlas__8873075961046716041.png",
   "sourceSHA256": "4e752bee2e604c40226ed8b1e7e76978d2198bb0c5ad9427d723c9c8f80aba9b",
   "coordinateSystem": "top-left, original pixels, RGBA",
   "sourceDimensions": [
     1024,
     1024
   ],
-  "metadataSource": "light-sanctum-pray/runtime/ui-static-scene-data.js",
+  "metadataSource": "sim-light-sanctum-pray/runtime/ui-static-scene-data.js",
   "note": "Independent PNG crops. Runtime pages use only output files, without loading the source atlas or scene metadata.",
   "icons": [
     {

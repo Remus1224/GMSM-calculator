@@ -4,13 +4,14 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '../..');
 const sharedCss = [
+  'tool-layout', 'tool-layout-responsive', 'forge-ui', 'forge-details', 'forge-responsive', 'forge-badges',
   'site-theme', 'glass', 'site-components', 'calculator-components',
-  'hexa-decisions', 'hexa-progress', 'home', 'hyper-stat', 'ignore',
-  'liberation', 'notice', 'rune', 'simulator-settings', 'standalone-tools', 'tool-shell',
+  'hexa-decisions', 'home',
+  'simulator-settings', 'standalone-tools', 'sound-toggle', 'tool-shell',
 ];
 const sharedJs = [
-  'genesis-layout', 'glass', 'hexa-progress', 'simulator-settings',
-  'site-pilot', 'standalone-tools', 'tool-shell', 'site-view-switch', 'site-notify', 'site-image-export', 'site-analytics',
+  'glass', 'forge-equipment', 'simulator-settings',
+  'site-pilot', 'notice-state', 'site-back-to-top', 'site-theme', 'standalone-tools', 'tool-shell', 'site-view-switch', 'site-notify', 'site-image-export', 'site-analytics',
 ];
 
 for (const file of [
@@ -24,7 +25,7 @@ function attribute(tag, name) {
   return tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2];
 }
 
-for (const entry of ['index.html', '1204/index.html', 'light-sanctum-pray/index.html', 'game-info/index.html', 'hexa-stat/index.html']) {
+for (const entry of ['index.html', 'tool-1204/index.html', 'sim-light-sanctum-pray/index.html', 'game-info/index.html', 'hexa-stat/index.html', 'calc-rune/index.html', 'calc-hyper-stat/index.html', 'calc-ignore/index.html','hexa-lazy/index.html','hexa-reset/index.html','hexa-sim/index.html','hexa-progress/index.html','calc-liberation/index.html','sim-accessory-enhance/index.html','sim-emblem-enhance/index.html','sim-transcend/index.html','sim-craft/index.html','tool-will/index.html','notice/index.html','calc-pet-food/index.html']) {
   const html = fs.readFileSync(path.join(root, entry), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   const sharedReferences = new Set();
   for (const [tag] of html.matchAll(/<(?:script|link|iframe)\b[^>]*>/gi)) {
@@ -45,7 +46,7 @@ for (const entry of ['index.html', '1204/index.html', 'light-sanctum-pray/index.
   ]) {
     assert.ok(sharedReferences.has(file), `${entry} is missing shared reference: ${file}`);
   }
-  if (entry === 'light-sanctum-pray/index.html') {
+  if (entry === 'sim-light-sanctum-pray/index.html') {
     const iframe = [...html.matchAll(/<iframe\b[^>]*>/gi)]
       .map(match => match[0]).find(tag => attribute(tag, 'id') === 'simulator-frame');
     // The approved UI synchronization preserves the formal runtime; update this

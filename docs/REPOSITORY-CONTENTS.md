@@ -1,6 +1,6 @@
 # GitHub 上傳內容與網站運作的關係
 
-網站程式與維護資料分開管理。目前包含 19 個工具與十一項資訊；本機開發過程不納入公開分支。
+網站程式與維護資料分開管理。目前包含 18 個工具與十一項資訊；本機開發過程不納入公開分支。
 
 ## 網站實際使用
 
@@ -8,8 +8,8 @@
 | --- | --- |
 | 根目錄 HTML/CSS/JS | 主選單與計算工具 |
 | `assets/css/`、`assets/js/`、圖示與音效 | 共通樣式、GA4、圖片匯出及遊戲素材 |
-| `Crystal-Treasure-Box/` | 水晶寶箱播放器、必要素材與一份維護 README；首頁入口已啟用 |
-| `1204/`、`hexa-stat/`、`light-sanctum-pray/` | 獨立工具頁面、HEXA 模擬邏輯與祈禱 runtime |
+| `sim-crystal-treasure-box/` | 水晶寶箱播放器、必要素材與一份維護 README；首頁入口已啟用 |
+| `tool-1204/`、`hexa-stat/`、`sim-light-sanctum-pray/` | 獨立工具頁面、HEXA 模擬邏輯與祈禱 runtime |
 | `game-info/` 的 HTML/CSS/JS 與 `data/` | 十一項資訊、寵物食品計算機及其資料 |
 
 新增的兩份資訊 JSON、星火素材與裝備 PNG 會由網站讀取，必須上傳。

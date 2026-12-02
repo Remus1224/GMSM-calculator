@@ -1,0 +1,38 @@
+/* forge-responsive; extracted from the former root stylesheet. */
+@media (max-width: 500px) {
+.forge-sidebar { display: none; }
+.sec-white { min-height: 50px; padding: 10px 0; }
+.sec-grey-mid { padding: 15px 10px; }
+.lv-arrow { margin: 0 10px; font-size: 18px; }
+.lv-text, .lv-next { font-size: 18px; }
+.rate-title { font-size: 16px; }
+.rate-highlight { font-size: 18px; }
+.rate-detail { font-size: 12px; }
+.bonus-row { width: 65%; font-size: 13px; }
+hr.divider { margin: 10px 0 15px 0; width: calc(100% + 20px); }
+.desc-text { width: 95%; font-size: 11px; }
+.modal-box { width: 95%; max-width: 340px; }
+.m-enh-white-mid { padding: 12px; }
+.m-scr-white-body { padding: 24px 12px; }
+.m-scr-grey-box { width: 95%; font-size: 14px; padding: 12px; }
+.sec-top { padding: 15px 5px; gap: 10px; justify-content: center; align-items: flex-start; flex-wrap: nowrap !important; }
+.item-col { width: 110px; }
+.img-box { width: 70px; height: 70px; margin-bottom: 5px; }
+.plus-sign { font-size: 30px; margin-top: 15px; }
+.equip-name { width: 100%; font-size: 11px; white-space: nowrap; overflow: visible; word-break: break-word; line-height: 1.3; margin-top: 5px; }
+.coin-box { width: 140px; font-size: 14px; padding: 8px 10px; }
+.btn-action-tr { width: 110px; font-size: 15px; padding: 10px 0; }
+.sec-bottom { gap: 10px; padding: 15px 0; }
+.equip-badge-star { transform: scale(0.9) !important; transform-origin: top right !important; }
+.equip-badge-lv { transform: scale(1) !important; transform-origin: bottom right !important; bottom: 3px !important; right: 3px !important;  padding: 1px 3px !important; font-size: 10px;}
+#tr-ui-diamond-badge   { top: 11px !important; left: -4px !important; }
+#tr-m-diamond-badge    { top: 15px !important; left: -2px !important; }
+#tr-m-scr-diamond-badge{ top: 18px !important; left: -4px !important; width: 21px; }
+#tr-m-lv-badge, #tr-m-scr-lv-badge { bottom: 3px !important; right: 4px !important; padding: 1px 5px !important;}
+#tr-ui-star-badge      { top: -1px !important; right: -3px !important; }
+#tr-m-star-badge, #tr-m-scr-star-badge { top: 0px !important; right: -2px !important; height: 21px; }
+}
+
+@media(max-width:500px) {
+.emb-diamond-badge{ transform: scale(0.9) !important; transform-origin: top left !important; }
+}

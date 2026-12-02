@@ -1,0 +1,72 @@
+/* forge-badges; extracted from the former root stylesheet. */
+.container:has(#tab-transcend.active),.container:has(#tab-craft.active){max-width:900px;}
+
+.emb-diamond-badge span{
+    position: relative; z-index: 1; color: #ffffff !important;
+    font-size: 13px !important; font-family: Arial, Tahoma, sans-serif !important;
+    letter-spacing: -1.2px !important; margin-top: -1px !important; margin-left: 0px !important;
+}
+
+.emb-bg-purple span{
+    text-shadow: -1px -1px 0 #5b277b, 1px -1px 0 #5b277b, -1px 1px 0 #5b277b, 1px 1px 0 #5b277b, 0px 2px 0 rgba(0, 0, 0, 0.8) !important;
+}
+
+.emb-bg-blue span{
+    text-shadow: -1px -1px 0 #1b3b6f, 1px -1px 0 #1b3b6f, -1px 1px 0 #1b3b6f, 1px 1px 0 #1b3b6f, 0px 2px 0 rgba(0, 0, 0, 0.8) !important;
+}
+
+.emb-diamond-badge.is-double span{ margin-left: -2px !important; }
+
+.emb-bg-blue{ background-image: url('../common/icon_藍紋章等級.png') !important; }
+
+.emb-bg-purple{ background-image: url('../common/icon_紫紋章等級.png') !important; }
+
+.emb-diamond-badge, .emb-diamond-badge span{
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    transform: translateZ(0);
+    -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.emb-diamond-badge{
+    position: absolute; top: 15px; left: -4.5px; width: 25px; height: 34px;
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    background-color: transparent !important;
+}
+
+.acc-stats-header { font-weight: bold; color: var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; }
+
+.acc-stats-hint, .acc-stats-hint-ev { font-size: 11px; color: var(--text-muted) !important; font-weight: normal; margin-left: 2px; }
+
+.acc-stats-body { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+
+.acc-stat-hist-row { display: grid; grid-template-columns: 75px 1fr 50px; gap: 5px; align-items: center; color: var(--text-main); }
+
+.acc-hist-lv {  align-items: center; justify-content: center; }
+
+.acc-hist-lv .arr { color: #888 !important; margin: 0 4px; width: 14px; text-align: center; }
+
+.acc-hist-main { text-align: right; white-space: nowrap; }
+
+.acc-hist-main .val-try { color: #f3724c !important; font-weight: bold; display: inline-block; width: 20px; text-align: center; margin: 0 2px; }
+
+.acc-hist-ev { text-align: right; color: var(--text-muted) !important; font-size: 12px; font-family: monospace; }
+
+.acc-stat-hist-row.current-lv { color: #0071E3 !important; font-weight: bold; }
+
+.acc-stat-hist-row.current-lv .acc-hist-lv .arr { color: #0071E3 !important; }
+
+.acc-hist-lv .lv-num, .acc-hist-lv .lv-next-num { display: inline-block; width: 22px; text-align: center; font-weight: bold; }
+
+[data-theme="dark"] .acc-stat-hist-row.current-lv { color: #55C3FF !important; }
+
+[data-theme="dark"] .acc-stat-hist-row.current-lv .acc-hist-lv .arr { color: #55C3FF !important; }
+
+.acc-stats-footer { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--glass-border); font-size: 13px; font-weight: bold; display: flex; justify-content: center; gap: 20px; }
+
+.acc-stats-footer .val-try { color: #f3724c !important; }
+
+.acc-stats-footer .val-success { color: #27ae60 !important; }
+
+.acc-stats-footer .val-fail { color: #c0392b !important; }

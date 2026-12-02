@@ -664,3 +664,5 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
  .genesis-info-stone .genesis-info-card-content {grid-template-columns:1fr;gap:12px;}
  .genesis-info-exchange .genesis-info-material > span {font-size:11px;}
 }
+
+.pet-food-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--site-line);border-radius:var(--site-control-radius);background:var(--site-inset)}.pet-food-links a{display:flex;align-items:center;justify-content:center;min-height:36px;text-decoration:none;color:var(--site-text)}.pet-food-links a.is-active{border:1px solid var(--site-accent);border-radius:var(--site-control-radius);background:var(--site-inset)}

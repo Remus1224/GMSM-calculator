@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEXA 目標機率模擬｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M HEXA 目標機率模擬">
+<meta property="og:title" content="HEXA 目標機率模擬｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M HEXA 目標機率模擬">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/hexa-sim/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/hexa-sim/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hexa-sim1" data-site-analytics-surface="hexa-sim"></script>
+<link rel="stylesheet" href="../assets/css/hexa-decisions.css?v=20261202-standalone1">
+<script src="../assets/js/hexa-rules.js?v=20261201-shared1"></script>
+</head>
+<body class="standalone-tool hexa-sim-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">HEXA 目標機率模擬</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-hexa-sim" class="hexa-sim-workspace active site-calculator">
+        <div class="hint">自訂你的起點與畢業目標，系統將進行深度模擬，<br class="mobile-br">計算達成機率與需要的碎片預估。</div>
+        <div class="panel hexa-website-panel">
+            <div class="section-title">設定模擬條件</div>
+
+            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">目前狀態</div>
+            <div class="hexa-inputs">
+                <div><label>主屬 (A)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-a" min="0" max="10" value=""></div>
+                <div><label>附屬 (B)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-b" min="0" max="10" value=""></div>
+                <div><label>附屬 (C)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-c" min="0" max="10" value=""></div>
+                <div><label>剩餘次數</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-rolls" min="1" max="20" value=""></div>
+            </div>
+
+            <div class="target-divider"></div>
+
+            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">畢業目標 (輸入 0 代表不要求該屬性)</div>
+            <div class="hexa-inputs">
+                <div><label>目標主屬 &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="target-a" min="0" max="10" value=""></div>
+                <div><label>目標附屬 &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="target-sub" min="0" max="10" value=""></div>
+                <div><label>目標附屬 &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="target-sub2" min="0" max="10" value=""></div>
+            </div>
+
+            <div style="display:flex; flex-direction: column; gap: 8px; margin-top: 15px; margin-bottom: 15px;">
+                <label class="checkbox-label" style="justify-content: flex-start; color:#3498db;" title="若剩下的次數絕對無法達成目標，就會提早判定失敗以省下後續碎片">
+                    <input type="checkbox" id="sim-stoploss" checked>啟用策略模式 (含停損與重置決策)
+                </label>
+                <div class="hexa-note" style="font-size: 12px; text-align: left; padding-left: 28px; line-height: 1.6;">
+                    💡 <strong>提早停損</strong>：當剩餘次數「絕對不可能」達成目標時，提早放棄以省下碎片。<br>
+                    💡 <strong>重置決策</strong>：僅針對難度最高的單一目標 [主9] 與 [主10] 生效。<br>
+                      🎯 拚主 10：前 10 次若主屬性未達 5 級，果斷重置。<br>
+                      🎯 拚主 9：前 10 次若主屬性未達 4 級，果斷重置。
+                </div>
+
+                <label class="checkbox-label" style="color: #e67e22; justify-content: flex-start; margin-top: 10px;">
+                    <input type="checkbox" id="sim-million"> ⚠️ 啟用極限運算 (100萬次模擬，計算可能需1~2秒)
+                </label>
+                <div class="hexa-note" style="font-size: 12px; text-align: left; padding-left: 28px;">
+                    💡 提示：若你的目標為「主屬性 9 或 10」，強烈建議勾選極限運算以取得更精準的期望值。
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="action-btn site-important-action site-button glass-action site-operation glass-action-primary glass-surface site-card site-interactive" onclick="runHexaSimulation()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">啟動目標模擬</span></button>
+                <button class="action-btn clear-btn site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="clearSim()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">清除</span></button>
+            </div>
+        </div>
+
+        <div class="panel hexa-website-panel hexa-website-result site-tinted-card hexa-sim-result-surface" hidden>
+            <div id="result-hexa-sim" aria-live="polite" style="display: none;"></div>
+        </div>
+    </div>
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="controls.js?v=20261202-standalone1"></script>
+<script src="script.js?v=20261202-standalone1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

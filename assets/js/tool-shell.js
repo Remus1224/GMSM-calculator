@@ -18,7 +18,6 @@
   'hexa-reset':{title:'HEXA 重置決策模擬',operationSource:':scope > .hint'},
   'hexa-sim':{title:'HEXA 目標機率模擬',operationSource:':scope > .hint'},
   will:{title:'威爾二階練習機',operationSource:':scope > .hint'},
-  star:{title:'星力強化模擬器'},
   'acc-enhance':{title:'飾品強化模擬器'},
   'emb-enhance':{title:'紋章模擬器'}
  };

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超越模擬器｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 超越模擬器">
+<meta property="og:title" content="超越模擬器｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 超越模擬器">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/sim-transcend/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/sim-transcend/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="../assets/css/tool-layout.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-ui.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-details.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/tool-layout-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-badges.css?v=20261202-css-split1">
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="transcend"></script>
+</head>
+<body class="standalone-tool transcend-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">超越模擬器</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-transcend" class="transcend-workspace active">
+        <div class="msm-forge-ui" id="game-ui-container">
+            <div class="forge-header">
+                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+            </div>
+
+            <div class="forge-body">
+                <div class="forge-sidebar">
+                    <div class="menu-item">附加屬性變更</div>
+                    <div class="menu-item">傳承</div>
+                    <div class="menu-item active" id="menu-enhance" onclick="tr_switchMode('enhance')">超越</div>
+                    <div class="menu-item">紋章</div>
+                    <div class="menu-item">鍊成</div>
+                    <div class="menu-item">輪迴星火</div>
+                    <div class="menu-item" id="menu-scroll" onclick="tr_switchMode('scroll')">卷軸</div>
+                </div>
+
+                <div class="forge-main">
+                    <div class="lightning-overlay" id="ui-lightning">
+                        <img class="lightning-img" src="" alt="lightning" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="sec-top">
+                        <div class="item-col">
+                            <!-- 超越主畫面 -->
+                            <div class="img-box" id="ui-equip-box" style="position: relative;">
+                                <img id="tr-ui-img-equip" src="../assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
+                                <div id="tr-ui-diamond-badge" class="emb-diamond-badge emb-bg-purple is-double"><span>15</span></div>
+                                <div id="tr-ui-star-badge" class="equip-badge-star"><span>M</span></div>
+                                <div id="tr-ui-lv-badge" class="equip-badge-lv"><span>Lv.30</span></div>
+                            </div>
+                            <div class="equip-name" id="tr-ui-equip-name" title="神秘冥界幽靈天之星光權杖">神秘冥界幽靈天之星光權杖</div>
+                            <div class="fail-text" id="ui-fails">失敗次數 0 / 7</div>
+                        </div>
+                        <div class="plus-sign" id="ui-plus-sign">+</div>
+                        <div class="item-col">
+                            <div class="img-box">
+                                <img id="ui-stone-img" src="../assets/transcend/Item_超越石.png" alt="stone">
+                            </div>
+                            <div class="equip-name" id="ui-stone-name" style="font-weight: normal; color: #555;">超越石 50%</div>
+                        </div>
+                    </div>
+
+                    <div class="sec-white" id="ui-sec-white">
+                        <div class="lv-text" id="ui-level-content">
+                            MAX Lv.<span id="ui-lv-curr">30</span> <span class="lv-arrow">»</span> <span class="lv-next">MAX Lv.<span id="ui-lv-next">32</span></span>
+                        </div>
+                    </div>
+
+                    <div class="sec-grey-mid" id="ui-sec-enhance-grey">
+                        <div class="rate-box" id="ui-rate-wrapper">
+                            <div class="rate-title">最終成功率 <span class="rate-highlight" id="ui-total-rate">50%</span></div>
+                            <div class="rate-detail">(材料<span id="ui-base-rate">50%</span> +現在獎勵機率<span id="ui-bonus-rate" style="color:#f3724c;">0%</span>)</div>
+                        </div>
+                        <div class="bonus-row" id="ui-bonus-row">
+                            <span>失敗時追加獎勵機率</span>
+                            <span id="ui-add-rate" style="color: #888;">+10%</span>
+                        </div>
+                        <hr class="divider" id="ui-divider-line">
+                        <div class="desc-text" id="ui-main-desc">
+                            獎勵機率是因超越失敗而增加的機率。<br>
+                            嘗試超越時，使用的超越石成功機率會高，可獲得更高的獎勵機率。<br>
+                            獎勵機率在已嘗試超越的裝備上可累積到50%，成功時會重置。
+                        </div>
+                    </div>
+
+                    <div class="sec-bottom" id="ui-sec-bottom">
+                        <div class="coin-box" id="ui-coin-box">
+                            <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;"> 1,204
+                        </div>
+                        <button class="btn-action-tr" id="btn-main-action" onclick="tr_execute_action()">超越</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+            <div class="settings-title">
+                <span>⚙️ 超越模擬器設定</span>
+                <button id="btn-sound-toggle" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="tr_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 音效：開啟</span></button>
+            </div>
+            <div class="setting-row">
+                <label>裝備選擇：</label>
+                <select id="tr-equip-select" onchange="tr_changeEquip()" style="width: 160px;"></select>
+            </div>
+            <div class="setting-row site-radio-row">
+                <span class="site-choice-heading" id="tr-mode-heading">模擬模式：</span>
+                <div class="site-radio-group" role="group" aria-labelledby="tr-mode-heading">
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-sim-mode-enhance" name="sim-mode" value="enhance" checked onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-sim-mode-enhance">
+                            <span>超越模式</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-sim-mode-scroll" name="sim-mode" value="scroll" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-sim-mode-scroll">
+                            <span>超越扣除模式</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-row" style="margin-top: 15px;">
+                <label>裝備等級：</label>
+                <select id="input-equip-lv" onchange="tr_forceStateChange()">
+                    <script>for (let i = 30; i <= 68; i += 2) document.write(`<option value="${i}">${i}</option>`);</script>
+                </select>
+                <label style="margin-left: 20px;">失敗次數：</label>
+                <select id="input-fail-count" onchange="tr_forceStateChange()">
+                    <script>for (let i = 0; i <= 7; i++) document.write(`<option value="${i}">${i}</option>`);</script>
+                </select>
+            </div>
+            <div class="setting-row site-radio-row">
+                <span class="site-choice-heading" id="tr-stone-rate-heading">超越石機率：</span>
+                <div class="site-radio-group" role="group" aria-labelledby="tr-stone-rate-heading">
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-stone-rate-80" name="stone-rate" value="80" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-stone-rate-80">
+                            <span>80%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-stone-rate-50" name="stone-rate" value="50" checked onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-stone-rate-50">
+                            <span>50%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-stone-rate-30" name="stone-rate" value="30" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-stone-rate-30">
+                            <span>30%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option site-radio-custom">
+                        <input type="radio" id="tr-choice-stone-rate-custom" name="stone-rate" value="custom" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-stone-rate-custom">
+                            <span>自訂</span>
+                        </label>
+                        <input class="site-field site-field-inner" type="text" inputmode="decimal" id="custom-stone-rate" value="50" min="1" max="100" data-group="stone-rate" aria-label="自訂超越石機率，百分比" oninput="tr_validateCustomRate(this)" onblur="tr_onBlurCustomRate(this)">
+                        <span class="site-radio-unit" aria-hidden="true">%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-row site-radio-row">
+                <span class="site-choice-heading" id="tr-scroll-rate-heading">超越扣除卷軸機率：</span>
+                <div class="site-radio-group" role="group" aria-labelledby="tr-scroll-rate-heading">
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-scroll-rate-27" name="scroll-rate" value="27" checked onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-scroll-rate-27">
+                            <span>27%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-scroll-rate-40" name="scroll-rate" value="40" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-scroll-rate-40">
+                            <span>40%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-scroll-rate-70" name="scroll-rate" value="70" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-scroll-rate-70">
+                            <span>70%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input type="radio" id="tr-choice-scroll-rate-100" name="scroll-rate" value="100" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-scroll-rate-100">
+                            <span>100%</span>
+                        </label>
+                    </div>
+                    <div class="site-radio-option site-radio-custom">
+                        <input type="radio" id="tr-choice-scroll-rate-custom" name="scroll-rate" value="custom" onchange="tr_updateUI()">
+                        <label class="site-radio-text" for="tr-choice-scroll-rate-custom">
+                            <span>自訂</span>
+                        </label>
+                        <input class="site-field site-field-inner" type="text" inputmode="decimal" id="custom-scroll-rate" value="30" min="1" max="100" data-group="scroll-rate" aria-label="自訂超越扣除卷軸機率，百分比" oninput="tr_validateCustomRate(this)" onblur="tr_onBlurCustomRate(this)">
+                        <span class="site-radio-unit" aria-hidden="true">%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-text">
+                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">消耗統計與期望值分析</div>
+                <div style="display:flex; flex-wrap: wrap; gap: 15px; font-size: 13px;">
+                    <div style="flex: 1; min-width: 140px;">
+                        <strong style="color:#d35400;">【超越石消耗】</strong><br>
+                        一般超越：<span id="stat-stone-normal">0</span> 顆<br>
+                        發光超越：<span id="stat-stone-radiant">0</span> 顆<br>
+                        混沌超越：<span id="stat-stone-chaos">0</span> 顆<br>
+                        <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,0,0,0.1);">
+                            實際總消耗：<strong id="stat-stones-total" style="color:#0071E3; font-size:14px;">0</strong> 顆<br>
+                            理論期望值：<strong id="stat-stones-ev" style="color:#86868B; font-size:14px;">0.00</strong> 顆
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 140px;">
+                        <strong style="color:#0071E3;">【扣除卷軸消耗】</strong><br>
+                        失敗扣除卷：<span id="stat-scrolls-total">0</span> 張<br>
+                        <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,0,0,0.1);">
+                            實際總消耗：<strong id="stat-scrolls-total-bottom" style="color:#0071E3; font-size:14px;">0</strong> 張<br>
+                            理論期望值：<strong id="stat-scrolls-ev" style="color:#86868B; font-size:14px;">0.00</strong> 張
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="tr_action_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content"> 重新模擬 (清除所有狀態)</span></button>
+        </div></div>
+
+        <div class="modal-backdrop" id="result-modal">
+
+            <div class="modal-box" id="modal-box-enhance" style="display: none;">
+                <div class="modal-header" id="m-enh-title">超越成功</div>
+                <div class="m-enh-grey-top">
+                    <div class="img-box" style="margin: 0 auto; width: 80px; height: 80px; margin-bottom: 8px; position: relative;">
+                        <img id="tr-m-img" src="../assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
+                        <div id="tr-m-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
+                        <div id="tr-m-star-badge" class="equip-badge-star" style="top: 0px; right: -3px; height: 24px;"><span>M</span></div>
+                        <div id="tr-m-lv-badge" class="equip-badge-lv" style="bottom: 3px;right: 3px;display: block;"><span>Lv.30</span></div>
+                    </div>
+                    <div class="m-item-name" id="tr-m-equip-name">神秘冥界幽靈天之星光權杖</div>
+                    <div class="m-fail-text" id="m-enh-fail-text-container">
+                        失敗次數 <span id="m-enh-fail-count">0 / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>
+                    </div>
+                    <div class="lv-text" style="margin-top: 3px; margin-bottom: 5px;">
+                        MAX Lv.<span id="m-enh-old-lv">30</span> <span class="lv-arrow">»</span> <span class="lv-next">MAX Lv.<span id="m-enh-new-lv">32</span></span>
+                    </div>
+                </div>
+                <div class="m-enh-white-mid">
+                    <div class="m-status-title" id="m-enh-status-title">超越成功。</div>
+                    <div id="m-enh-bonus-section">
+                        <div class="m-status-sub" id="m-enh-status-sub">追加超越成功機率重置</div>
+                        <div class="m-bonus-rate" id="m-enh-bonus-rate">0%</div>
+                        <div class="m-bonus-hint" id="m-enh-bonus-hint"></div>
+                    </div>
+                </div>
+                <div class="m-enh-grey-bot">
+                    <button class="m-btn" onclick="tr_closeModal()">確認</button>
+                </div>
+            </div>
+
+            <div class="modal-box" id="modal-box-scroll" style="display: none;">
+                <div class="modal-header">道具使用結果</div>
+                <div class="m-scr-white-body">
+                    <div id="m-scr-top-text" style="font-size: 14px; font-weight: bold; color: #555; margin-bottom: 15px;"></div>
+                    <!-- 超越彈出視窗 (卷軸) -->
+                    <div class="img-box" style="margin: 0 auto; width: 80px; height: 80px; margin-bottom: 8px; position: relative;">
+                        <img id="tr-m-scr-img" src="../assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
+                        <div id="tr-m-scr-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
+                        <div id="tr-m-scr-star-badge" class="equip-badge-star" style="top: -5px; right: -5px;"><span>M</span></div>
+                        <div id="tr-m-scr-lv-badge" class="equip-badge-lv" style="bottom: 2px; right: 2px;"><span>Lv.30</span></div>
+                    </div>
+                    <div class="m-scr-grey-box" id="m-scr-result-box"></div>
+                    <button class="m-btn" onclick="tr_closeModal()" style="margin-top: 15px;">確認</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="../assets/js/simulator-settings.js?v=20261201-hexa-standalone1"></script>
+<script src="../assets/js/forge-equipment.js?v=20261202-shared1"></script>
+<script src="script.js?v=20261202-standalone1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

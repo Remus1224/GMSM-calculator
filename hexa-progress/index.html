@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六轉進度計算機｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 六轉進度計算機">
+<meta property="og:title" content="六轉進度計算機｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 六轉進度計算機">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/hexa-progress/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/hexa-progress/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hexa-progress1" data-site-analytics-surface="hexa-progress"></script>
+</head>
+<body class="standalone-tool hexa-progress-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">六轉進度計算機</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-hexa-prog" class="hexa-prog-workspace active site-calculator">
+        <div class="hexa-progress-panel">
+            <div class="section-title prog-step-heading"><span class="prog-step-number">1</span>目前核心等級<small>勾選要納入計算的核心・目標 Lv.30</small></div>
+            <p class="site-source-note" data-tool-note="hexa-prog">共通核心尚未開放，暫時採用韓服（KMSM）需求。</p>
+            <div id="prog-cores-container"></div>
+        </div>
+        <div class="prog-resource-settings">
+            <div class="hexa-progress-panel prog-stock-panel">
+                <div class="section-title prog-step-heading"><span class="prog-step-number">2</span>背包庫存<small>選填・直接抵扣需求</small></div>
+                <div class="prog-stock-list"><div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-big"><img src="../assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" alt="">靈魂艾爾達斯</label><small id="inv-big-unit">1,000 氣息／個</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-big" min="0" value="" aria-describedby="inv-big-unit"></div>
+<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-conc"><img src="../assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" alt="">濃郁氣息</label><small id="inv-conc-unit">500 氣息／個</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-conc" min="0" value="" aria-describedby="inv-conc-unit"></div>
+<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-nrg"><img src="../assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" alt="">氣息（200）</label><small id="inv-nrg-unit">200 氣息／個</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-nrg" min="0" value="" aria-describedby="inv-nrg-unit"></div>
+<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-nrg100"><img src="../assets/hexa/icon_靈魂艾爾達斯氣息100.png" class="res-icon" alt="">氣息（100）</label><small id="inv-nrg100-unit">100 氣息／個</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-nrg100" min="0" value="" aria-describedby="inv-nrg100-unit"></div>
+<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-weak"><img src="../assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" alt="">微弱氣息</label><small id="inv-weak-unit">10 氣息／個</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-weak" min="0" value="" aria-describedby="inv-weak-unit"></div>
+<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-frag"><img src="../assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" alt="">碎片</label><small id="inv-frag-unit">持有數量</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-frag" min="0" value="" aria-describedby="inv-frag-unit"></div></div>
+            </div>
+            <div class="hexa-progress-panel prog-rate-panel">
+                <div class="section-title prog-step-heading"><span class="prog-step-number">3</span>資源獲取速度<small>每週固定：王團／海洛斯等獲取。</small></div>
+
+                <table class="prog-rate-table"><caption class="site-sr-only">每日掛機時數與材料的每小時、每週獲取數量</caption><colgroup><col class="prog-rate-caption-column"><col><col></colgroup><tbody><tr class="prog-hours-row"><th scope="row"><label for="farm-hours"><img src="../assets/hexa/icon_自動戰鬥卷.png" class="res-icon" alt="">每日掛機</label></th><td><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-hours" min="0" max="24" value=""><span>小時</span></div></td><td></td></tr><tr><th scope="row"><img src="../assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" alt="">碎片</th><td><label class="site-sr-only" for="farm-frag-hr">碎片每小時獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-frag-hr" min="0" value=""><span aria-hidden="true">／時</span></div></td><td><label class="site-sr-only" for="farm-frag-wk">碎片每週固定獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-frag-wk" min="0" value=""><span aria-hidden="true">／週</span></div></td></tr>
+<tr><th scope="row"><img src="../assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" alt="">濃郁氣息</th><td><span class="prog-rate-unavailable">—<span class="site-sr-only">未提供每小時獲取設定</span></span></td><td><label class="site-sr-only" for="farm-conc-wk">濃郁氣息每週固定獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-conc-wk" min="0" value=""><span aria-hidden="true">／週</span></div></td></tr>
+<tr><th scope="row"><img src="../assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" alt="">氣息</th><td><label class="site-sr-only" for="farm-nrg-hr">氣息每小時獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-nrg-hr" min="0" value=""><span aria-hidden="true">／時</span></div></td><td><label class="site-sr-only" for="farm-nrg-wk">氣息每週固定獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-nrg-wk" min="0" value=""><span aria-hidden="true">／週</span></div></td></tr>
+<tr><th scope="row"><img src="../assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" alt="">微弱氣息</th><td><label class="site-sr-only" for="farm-weak-hr">微弱氣息每小時獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-weak-hr" min="0" value=""><span aria-hidden="true">／時</span></div></td><td><label class="site-sr-only" for="farm-weak-wk">微弱氣息每週固定獲取</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-weak-wk" min="0" value=""><span aria-hidden="true">／週</span></div></td></tr></tbody></table>
+            </div>
+            <button class="action-btn site-important-action prog-calculate-action site-button glass-action site-operation glass-action-primary glass-surface site-card site-interactive" onclick="calcHexaProg()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">計算六轉畢業進度</span></button>
+        </div>
+        <div id="result-hexa-prog" style="display:none;width:100%;">
+            <div class="hexa-time-surface"><div class="time-box" id="prog-time-result" aria-live="polite"></div></div>
+            <div class="prog-bar-wrap"><div class="prog-resource-grid"><article class="prog-resource-sol"><div class="prog-header"><div><img src="../assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" alt="">靈魂艾爾達斯</div><strong id="prog-percent-sol">0%</strong></div><div class="prog-bar-bg" role="progressbar" aria-label="靈魂艾爾達斯可達成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-bar-fill prog-fill-sol" id="prog-bar-sol" style="width:0%"></div></div><div id="prog-txt-sol"></div></article><article class="prog-resource-frag"><div class="prog-header"><div><img src="../assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" alt="">艾爾達斯碎片</div><strong id="prog-percent-frag">0%</strong></div><div class="prog-bar-bg" role="progressbar" aria-label="艾爾達斯碎片可達成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-bar-fill prog-fill-frag" id="prog-bar-frag" style="width:0%"></div></div><div id="prog-txt-frag"></div></article></div><p class="prog-progress-note">進度包含已投入與庫存可抵；尚缺為抵扣庫存後的需求。氣息已折合為靈魂艾爾達斯。</p></div>
+        </div>
+    </div>
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="presentation.js?v=20261202-standalone1"></script>
+<script src="controls.js?v=20261202-standalone1"></script>
+<script src="script.js?v=20261202-standalone1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

@@ -11,7 +11,7 @@
     craft: ["製作模擬器", "simulator"],
     "emb-enhance": ["紋章模擬器", "simulator"],
     "acc-enhance": ["飾品強化模擬器", "simulator"],
-    star: ["星力強化模擬器", "simulator"],
+    "pet-food-calculator": ["寵物食品計算機", "calculator"],
     ignore: ["無視防禦計算機", "calculator"],
     "hyper-stat": ["極限屬性計算機", "calculator"],
     rune: ["符文計算機", "calculator"],
@@ -256,8 +256,8 @@
       if (pageSurface === "main") {
         const active = document.querySelector(".tab-content.active[id^='tab-']");
         viewMain(active ? active.id.slice(4) : "home");
-      } else if (pageSurface === "hexa") {
-        viewMain("hexa-visual");
+      } else if (["hexa", "rune", "hyper-stat", "ignore", "hexa-lazy", "hexa-reset", "hexa-sim", "hexa-prog", "liberation", "acc-enhance", "emb-enhance", "transcend", "craft", "will", "notice", "pet-food-calculator"].includes(pageSurface)) {
+        viewMain(pageSurface === "hexa" ? "hexa-visual" : pageSurface);
       } else if (pageSurface === "info") {
         const currentNav = document.getElementById("nav-title")?.parentElement;
         if (!currentNav?.matches("[aria-current='page']")) {

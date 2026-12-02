@@ -1,0 +1,15 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const source=fs.readFileSync('hexa-lazy/script.js','utf8'),main=fs.readFileSync('script.js','utf8'),html=fs.readFileSync('index.html','utf8'),entry=fs.readFileSync('hexa-lazy/index.html','utf8');
+const logic=source.slice(0,source.indexOf("document.addEventListener('DOMContentLoaded'"));
+assert.equal(crypto.createHash('sha256').update(logic.trim()).digest('hex'),'3980230f0fe469e74661de6ad96d308dde7c8eca6d5c37fcf52f29534785a3fe');
+assert(!main.includes('function generateLazyTable'));assert(!html.includes('id="tab-hexa-lazy"'));assert(html.includes('href="hexa-lazy/"'));assert(entry.includes('../assets/js/hexa-rules.js'));assert(entry.includes('../assets/css/hexa-decisions.css'));
+let seed=1204,calls=0,cleanup=0;const math=Object.create(Math);math.random=()=>{calls++;seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};const wrapper={innerHTML:''};
+const ctx=vm.createContext({Math:math,document:{addEventListener(){},getElementById(id){assert.equal(id,'lazy-table-wrapper');return wrapper;}},window:{GMSMToolShell:{tableRules(){return()=>cleanup++;}}}});
+vm.runInContext(fs.readFileSync('assets/js/hexa-rules.js','utf8'),ctx);vm.runInContext(source,ctx);vm.runInContext('generateLazyTable()',ctx);
+const rows=[...wrapper.innerHTML.matchAll(/<td><strong>(\d+)<\/strong><\/td>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>[\s\S]*?<td><strong>([\d.]+)%/g)].map(m=>m.slice(1).map(Number));
+assert(rows.length>5);rows.forEach(([a,b,c,win],i)=>{assert.equal(a+b+c,10);assert(b>=c);assert(win>=5);if(i)assert(rows[i-1][3]>=win);});assert(calls>1000000);
+vm.runInContext("sortTable('a')",ctx);assert.equal(vm.runInContext('currentSort.col',ctx),'a');assert.equal(vm.runInContext('currentSort.asc',ctx),false);assert(cleanup>0);
+vm.runInContext("sortTable('a')",ctx);assert.equal(vm.runInContext('currentSort.asc',ctx),true);
+vm.runInContext('renderTable([{a:8,maxSub:2,minSub:0,winRate:60,occProb:1},{a:7,maxSub:2,minSub:1,winRate:40,occProb:1},{a:6,maxSub:3,minSub:1,winRate:20,occProb:1},{a:5,maxSub:3,minSub:2,winRate:10,occProb:1}])',ctx);
+for(const label of ['極佳','普通','偏弱','無法達成'])assert(wrapper.innerHTML.includes(label));
+console.log('PASS standalone HEXA lazy table: preserved algorithm, shared rules, generated combinations, sorting, decision labels, table cleanup and independent entry');

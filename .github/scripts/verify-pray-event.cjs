@@ -10,8 +10,8 @@ const doc = {
   getElementById() { return { appendChild(value) { notice = value; } }; },
 };
 const context = vm.createContext({ window: {}, document: doc });
-vm.runInContext(read('light-sanctum-pray/runtime/event-rates.js'), context);
-vm.runInContext(read('light-sanctum-pray/runtime/sanctuary-gameplay-data.js'), context);
+vm.runInContext(read('sim-light-sanctum-pray/runtime/event-rates.js'), context);
+vm.runInContext(read('sim-light-sanctum-pray/runtime/sanctuary-gameplay-data.js'), context);
 const api = context.window.GMSMPrayEvent;
 assert.equal(api.enabled, false);
 api.toggleNotice();
@@ -59,7 +59,7 @@ const listeners = {};
 let enabled;
 let toggled = 0;
 const parent = { postMessage() {} };
-vm.runInNewContext(read('light-sanctum-pray/runtime/site-bridge.js'), {
+vm.runInNewContext(read('sim-light-sanctum-pray/runtime/site-bridge.js'), {
   document:{getElementById(){return null;}},
   window:{parent,GMSMPrayEvent:{setEnabled(v){enabled=v;},toggleNotice(){toggled++;}},addEventListener(name,fn){listeners[name]=fn;}},
   requestAnimationFrame(){},
@@ -73,7 +73,7 @@ message(parent,{type:'toggle-event-notice'});
 assert.equal(toggled,1);
 message(parent,{type:'set-event',enabled:false});
 assert.equal(enabled,false);
-const runtime = read('light-sanctum-pray/runtime/player-presentation.js');
+const runtime = read('sim-light-sanctum-pray/runtime/player-presentation.js');
 assert.ok(runtime.includes('if(window.GMSMPrayEvent?.enabled)return window.GMSMPrayEvent.sample(pool,'));
 assert.ok(runtime.includes('if(gameplayState.locks[slot])continue;'));
 console.log(`PASS prayer event: ${levels.size} level pools, 1.3× Legendary rates, normalized other grades, sampling, visibility and bridge source gating`);

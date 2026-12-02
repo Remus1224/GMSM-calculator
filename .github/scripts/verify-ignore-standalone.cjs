@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),crypto=require('node:crypto');
+const source=fs.readFileSync('calc-ignore/script.js','utf8'), main=fs.readFileSync('script.js','utf8'),html=fs.readFileSync('index.html','utf8');
+assert.equal(crypto.createHash('sha256').update(source.slice(source.indexOf('const equipCategories ='),source.indexOf('function getPersistedCalculatorControls(')).trim()).digest('hex'),'571f859dd1fc1e996494f544b67b7efc42565f27e6e4ea2a8932fdcae79e75a4','Preserve the original calculation logic');
+assert(!html.includes('id="tab-ignore"'));assert(html.includes('href="calc-ignore/"'));assert(!main.includes('function calculateIgnore'));assert(main.includes("'gmsm-calculator-ignore-v1'"));
+const fields=new Map(),radios=['absolab','arcane'].flatMap(name=>[0,name==='absolab'?10:12].map(value=>({id:`${name}-${value}`,name,type:'radio',value:String(value),checked:value===0})));let saved=null;
+for(const radio of radios){let checked=radio.checked;Object.defineProperty(radio,'checked',{get:()=>checked,set(v){if(v)radios.filter(n=>n!==radio&&n.name===radio.name).forEach(n=>n.checked=false);checked=v;}});}
+const root={querySelectorAll:()=>[...fields.values(),...radios]};
+const ctx=vm.createContext({console,document:{addEventListener(){},getElementById(id){return id==='tab-ignore'?root:id==='result-ignore'?result:fields.get(id)},querySelector(q){return radios.find(n=>q.includes(n.name)&&n.checked)},getElementsByName:name=>radios.filter(n=>n.name===name)},localStorage:{getItem(){return saved},setItem(k,v){assert.equal(k,'gmsm-calculator-ignore-v1');saved=v}}});const result={innerText:''};
+vm.runInContext(source,ctx);const equips=vm.runInContext('equipments',ctx);equips.forEach(n=>fields.set('input-'+n,{id:'input-'+n,type:'text',value:'',parentElement:{querySelector:()=>null}}));
+const calc=()=>vm.runInContext('calculateIgnore()',ctx);assert.equal(calc(),0);
+fields.get('input-帽子').value='50';fields.get('input-手套').value='20';assert(Math.abs(calc()-60)<1e-10);
+fields.get('input-手套').value='−20％';assert(Math.abs(calc()-37.5)<1e-10);
+fields.get('input-手套').value='-100';assert(Number.isNaN(calc()));
+fields.get('input-手套').value='abc';assert(Number.isNaN(calc()));
+vm.runInContext('clearIgnore()',ctx);radios.forEach(n=>n.checked=n.value!=='0');assert(Math.abs(calc()-22)<1e-10);
+vm.runInContext('clearIgnore()',ctx);radios.forEach(n=>n.checked=n.value==='0');
+saved=JSON.stringify({'id:input-帽子':{kind:'value',value:'50'},'id:absolab-0':{kind:'checked',value:false},'id:absolab-10':{kind:'checked',value:true}});
+vm.runInContext("restoreCalculatorTabState('ignore')",ctx);assert.equal(fields.get('input-帽子').value,'50');assert(Math.abs(calc()-55)<1e-10);
+vm.runInContext("saveCalculatorTabState('ignore')",ctx);assert.equal(JSON.parse(saved)['id:input-帽子'].value,'50');
+vm.runInContext("clearIgnore();saveCalculatorTabState('ignore')",ctx);assert.equal(calc(),0);assert.equal(JSON.parse(saved)['id:input-帽子'].value,'');
+console.log('PASS ignore standalone: unchanged formulas, multiplicative addition/removal, set effects, validation, old-save compatibility, reset persistence, menu and backup');

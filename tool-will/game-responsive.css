@@ -1,0 +1,49 @@
+/* will-responsive; extracted from the former root stylesheet. */
+@media (max-width: 768px) {
+.inst-btn-grid { grid-template-columns: repeat(2, 1fr); }
+.inst-btn-item { grid-column: span 1; }
+.span-special { grid-column: 1 / -1 !important; }
+#will-game-wrapper, #tab-will .settings-panel, #tab-will .instructions-panel {
+        width: calc(100% - 16px) !important;
+        margin-left: auto !important; margin-right: auto !important;
+    }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+#ms-player-hud { transform: scale(0.6) !important; transform-origin: top left; }
+.glass-panel { padding: 3px 6px !important; gap: 4px !important; border-radius: 6px !important; }
+.glass-btn { font-size: 12px !important; width: 26px !important; height: 26px !important; padding: 0 !important; }
+#glass-controls-top { top: 4px !important; right: 4px !important; }
+#glass-controls-mid { right: 4px !important; }
+#glass-controls-bottom { bottom: 4px !important; right: 4px !important; }
+#joystick-base { width: 45px !important; height: 45px !important; bottom: 5% !important; left: 2% !important; border-width: 1px !important; }
+#joystick-stick { width: 18px !important; height: 18px !important; }
+#will-status { font-size: 14px !important; margin-bottom: 2px !important; }
+#will-timer { font-size: 10px !important; margin-top: 0 !important; }
+#tab-will .custom-num-input { width: 25px !important; padding: 2px !important; font-size: 12px !important; }
+#will-game-wrapper { min-height: auto !important; overflow: hidden !important; }
+#will-inner-container { height: auto !important; aspect-ratio: 1741 / 713 !important; }
+#willCanvas { position: relative !important; top: auto !important; transform: none !important; height: 100% !important; }
+#will-start-overlay, #will-result-overlay { position: absolute !important; width: 100% !important; height: 100% !important; border-radius: 8px !important; }
+#will-start-overlay .start-card { width: 90% !important; max-width: 250px !important; height: auto !important; padding: 25px 25px !important; transform-origin: center center !important; overflow-y: visible !important; max-height: none !important; animation: popInPortraitStart 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important; }
+#will-result-overlay .result-card { width: 95% !important; max-width: 260px !important; height: auto !important; padding: 25px 20px !important; transform-origin: center center !important; overflow-y: visible !important; max-height: none !important; animation: popInPortraitResult 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important; }
+#will-start-overlay .will-game-title { font-size: 16px !important; margin-bottom: 5px !important; letter-spacing: 1px !important; }
+#will-start-overlay .will-rule-box { padding: 6px !important; font-size: 11px !important; gap: 2px 4px !important; margin-bottom: 6px !important; width: 100% !important; max-width: 240px !important;}
+#will-start-overlay .glass-input, #will-start-overlay .glass-btn-start { height: 32px !important; font-size: 13px !important; }
+.result-stat { margin-bottom: 3px !important; gap: 4px !important; font-size: 12px !important; }
+.result-total { margin-top: 2px !important; padding-top: 5px !important; margin-bottom: 6px !important; gap: 10px !important;}
+.will-res-hit-num { font-size: 20px !important; }
+.will-res-btn-group { flex-wrap: nowrap !important; gap: 8px !important; }
+.btn-res-secondary, .btn-res-primary { height: 28px !important; font-size: 12px !important; padding: 0 8px !important; white-space: nowrap !important; }
+#tab-will .settings-panel { padding: 15px !important; }
+#tab-will .will-vol-group-wrapper { flex-wrap: nowrap !important; gap: 5px !important; }
+#tab-will .vol-group { border-left: none !important; padding-left: 0 !important; margin-left: 0 !important; width: auto !important; flex: 1 !important; }
+#tab-will .vol-group input[type="range"] { width: 100% !important; min-width: 40px !important; }
+#tab-will .vol-group label { white-space: nowrap !important; }
+#tab-will .inst-btn-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; width: 100% !important; }
+#tab-will .inst-btn-grid > div:nth-child(5), #tab-will .inst-btn-grid > div:nth-child(6) { grid-column: span 2 !important; }
+}
+
+@keyframes popInPortraitStart { 0% { opacity: 0; transform: scale(0.2); } 100% { opacity: 1; transform: scale(0.52); } }
+
+@keyframes popInPortraitResult { 0% { opacity: 0; transform: scale(0.2); } 100% { opacity: 1; transform: scale(0.46); } }

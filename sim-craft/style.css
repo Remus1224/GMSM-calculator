@@ -1,0 +1,7 @@
+html { box-sizing:border-box; } *,*::before,*::after { box-sizing:inherit; }
+body { margin:0; padding:20px; min-height:100vh; color:var(--site-text); }
+button,input,select,a { font-family:inherit; }
+.container { width:100%; max-width:900px; margin:3vh auto 20px; padding:10px 20px; }
+.site-header { margin-bottom:20px; }
+.craft-workspace { width:100%; }
+@media(max-width:600px) { body { padding:10px; } .container { padding:10px 6px; } }

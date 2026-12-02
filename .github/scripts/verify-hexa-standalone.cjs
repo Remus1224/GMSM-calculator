@@ -19,11 +19,11 @@ for (const protocol of ['file:', 'https:']) {
 }
 assert.ok(!read('index.html').includes('id="tab-hexa-visual"'));
 assert.ok(!read('script.js').includes('function clickVisualEnhance'));
-assert.ok(!read('style.css').includes('#tab-hexa-visual'));
+assert.ok(!read('assets/css/tool-layout.css').includes('#tab-hexa-visual'));
 assert.ok(!html.includes('<base '));
 assert.ok(!html.includes('src="../script.js'));
 assert.ok(!html.includes('href="../style.css'));
-assert.ok(html.includes('楓之谷M HEXA屬性模擬器。'));
+assert.ok(html.includes('楓之谷M HEXA屬性模擬器'));
 for (const match of html.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
   if (/^(https?:|#)/.test(match[1])) continue;
   assert.ok(fs.existsSync(path.resolve(root, 'hexa-stat', match[1].split('?')[0])), match[1]);

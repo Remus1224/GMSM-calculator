@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>威爾二階練習機｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 威爾二階練習機">
+<meta property="og:title" content="威爾二階練習機｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 威爾二階練習機">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/tool-will/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/tool-will/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="../assets/css/tool-layout.css?v=20261202-css-split1">
+<link rel="stylesheet" href="game-ui.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/tool-layout-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="game-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="will"></script>
+</head>
+<body class="standalone-tool will-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">威爾二階練習機</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-will" class="will-workspace active">
+        <div class="hint">使用手機時，建議橫向開啟全螢幕,<br class="mobile-br">IOS系統稍微上滑隱藏網址列後再點擊全螢幕。</div>
+        <div id="will-game-wrapper" class="will-strict-boundary">
+            <div id="will-inner-container">
+
+                <canvas id="willCanvas"></canvas>
+
+                <div id="ms-player-hud">
+                    <div class="ms-hud-name-row">
+                        <span class="ms-lv">LV.999</span>
+                        <span id="ms-name-text">nickname1204</span>
+                    </div>
+                    <div class="ms-bar-row">
+                        <div class="ms-bar-bg"><div class="ms-bar-fill ms-hp-fill" id="ms-hp-bar"></div></div>
+                        <span class="ms-bar-text" id="ms-hp-text">1,204,000</span>
+                    </div>
+                    <div class="ms-bar-row">
+                        <div class="ms-bar-bg"><div class="ms-bar-fill ms-mp-fill"></div></div>
+                        <span class="ms-bar-text">120,400</span>
+                    </div>
+                    <div class="ms-stat-row will-mt-3">
+                        <div class="ms-icon ms-icon-cp"></div>
+                        <span class="ms-stat-text">12,041,204</span>
+                    </div>
+                    <div class="ms-stat-row ms-dark-pill">
+                        <div class="ms-icon ms-icon-map"></div>
+                        <span class="ms-stat-text">深邃的鏡子</span>
+                    </div>
+                    <div class="ms-stat-row ms-dark-pill ms-hit-pill">
+                        <div class="ms-icon ms-icon-hit"></div>
+                        <span class="ms-stat-text will-hit-red" id="ms-hit-text">被擊中次數: 0</span>
+                    </div>
+                </div>
+
+                <div id="will-status-container">
+                    <div id="will-status">準備...</div>
+                    <div id="will-timer"> </div>
+                </div>
+
+                <div id="joystick-base">
+                    <div id="joystick-stick"></div>
+                </div>
+
+                <button id="will-restart-btn" class="glass-btn-restart" onclick="will_showStartScreen()">返回設定</button>
+
+                <div id="will-start-overlay" class="will-overlay">
+                    <div class="start-card will-start-card">
+                        <div class="will-game-title">威爾小遊戲練習機</div>
+
+                        <div class="will-rule-box">
+                            <span class="will-rule-green">【背景無裂痕】:</span>
+                            <span>請<span class="will-rule-highlight green-line">閃避</span>蜘蛛腳</span>
+
+                            <span class="will-rule-red">【背景有裂痕】:</span>
+                            <span>請<span class="will-rule-highlight red-line">接下</span>蜘蛛腳</span>
+                        </div>
+
+                        <div class="will-input-group">
+                            <input type="text" id="will-player-name" class="glass-input start-custom-input" placeholder="名稱 (可留空)" autocomplete="off">
+                            <button id="will-start-btn" class="glass-btn-start start-custom-btn" onclick="will_startGame()">開始</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="will-result-overlay" class="will-overlay" style="display: none;">
+                    <div class="result-card">
+                        <div class="result-stat">
+                            <span class="stat-label">玩家名稱</span>
+                            <span id="res-name" class="stat-value"></span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">威爾難度</span>
+                            <span id="res-diff" class="stat-value">混沌</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">遊戲模式</span>
+                            <span id="res-mode" class="stat-value">全機制1次</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">機制提示</span>
+                            <span id="res-hint" class="stat-value">未開啟</span>
+                        </div>
+
+                        <div class="result-stat result-total">
+                            <span class="stat-label will-res-title">總共被擊中</span>
+                            <span class="stat-value will-res-hit-val">
+                                <span id="res-hits" class="will-res-hit-num">0</span><span class="will-ml-4">次</span>
+                            </span>
+                        </div>
+
+                        <div class="will-res-btn-group">
+                            <button class="glass-btn-start btn-res-secondary" onclick="will_showStartScreen()">返回設定</button>
+                            <button class="glass-btn-start btn-res-primary" onclick="will_playAgain()">再來一次</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="glass-controls-top" class="glass-panel will-z-1000">
+                    <button id="btn-will-pause" class="glass-btn" onclick="will_togglePauseState()" title="暫停/繼續">⏸&#xFE0E;</button>
+                    <button id="btn-will-restart" class="glass-btn will-font-20" onclick="will_showStartScreen()" title="結束重來">↻&#xFE0E;</button>
+                    <button id="btn-will-end" class="glass-btn" onclick="will_forceEndGame()" title="提早結算">⏭&#xFE0E;</button>
+                    <button class="glass-btn" onclick="toggleWillFullscreen()" title="全螢幕/離開">⛶</button>
+                </div>
+
+                <div id="glass-controls-mid" class="glass-panel will-z-1000">
+                    <button id="btn-will-hint" class="glass-btn hint-bulb-btn" onclick="will_toggleHintClick()" title="機制提示">💡&#xFE0E;</button>
+                </div>
+
+                <div id="glass-controls-bottom" class="glass-panel will-z-1000">
+                    <button class="glass-btn" onclick="will_zoomStep(-0.1)" title="縮小">-</button>
+                    <div id="zoom-glass-val" class="zoom-text">1.3x</div>
+                    <button class="glass-btn" onclick="will_zoomStep(0.1)" title="放大">+</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="will-settings-wrapper">
+            <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+                <div class="settings-title">⚙️ 威爾練習機設定</div>
+
+            <div class="setting-row site-radio-row">
+                <span class="site-choice-heading" id="site-heading-will-mode">威爾難度：</span>
+                <div class="site-radio-group" role="group" aria-labelledby="site-heading-will-mode">
+                    <div class="site-radio-option">
+                        <input id="site-choice-will-mode-chaos" type="radio" name="will-mode" value="chaos" checked onchange="will_updateSettings()">
+                        <label class="site-radio-text" for="site-choice-will-mode-chaos">混沌</label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input id="site-choice-will-mode-hard" type="radio" name="will-mode" value="hard" onchange="will_updateSettings()">
+                        <label class="site-radio-text" for="site-choice-will-mode-hard">困難</label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input id="site-choice-will-mode-random" type="radio" name="will-mode" value="random" onchange="will_updateSettings()">
+                        <label class="site-radio-text" for="site-choice-will-mode-random">動態隨機</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-row site-radio-row">
+                <span class="site-choice-heading" id="site-heading-will-length">遊戲模式：</span>
+                <div class="site-radio-group" role="group" aria-labelledby="site-heading-will-length">
+                    <div class="site-radio-option">
+                        <input id="site-choice-will-length-normal" type="radio" name="will-length" value="normal" checked onchange="will_updateSettings()">
+                        <label class="site-radio-text" for="site-choice-will-length-normal">全機制1次</label>
+                    </div>
+                    <div class="site-radio-option site-radio-custom">
+                        <input type="radio" name="will-length" value="custom" id="radio-custom-length" onchange="will_updateSettings()">
+                        <label class="site-radio-text" for="radio-custom-length">全機制</label>
+                        <input type="text" id="will-custom-rounds" value="" inputmode="numeric" pattern="[0-9]*"
+                               onfocus="document.getElementById('radio-custom-length').checked = true; will_updateSettings()"
+                               oninput="will_updateSettings()"
+                               class="custom-num-input site-field site-field-inner" aria-label="全機制自訂回合數">
+                        <span class="site-radio-unit" aria-hidden="true">次</span>
+                    </div>
+                    <div class="site-radio-option">
+                        <input id="site-choice-will-length-endless" type="radio" name="will-length" value="endless" onchange="will_updateSettings()">
+                        <label class="site-radio-text" for="site-choice-will-length-endless">無限練習</label>
+                    </div>
+                </div>
+            </div>
+
+                <div class="setting-row">
+                    <label class="site-toggle-control" for="will-hint-toggle">機制提示
+                        <input type="checkbox" id="will-hint-toggle" onchange="will_updateSettings()" class="will-checkbox">
+                    </label>
+
+                    <div class="will-vol-group-wrapper">
+                        <label class="site-toggle-control" for="will-bgm-toggle">背景音樂
+                            <input type="checkbox" id="will-bgm-toggle" checked onchange="will_updateSettings()" class="will-checkbox">
+                        </label>
+                        <div class="vol-group">
+                            <span class="will-vol-label">音量</span>
+                            <input type="range" id="will-bgm-volume" min="0" max="1" step="0.01" value="0.3" oninput="will_updateVolume()" class="will-vol-slider">
+                        </div>
+                    </div>
+                </div>
+            </div></div>
+
+            <div class="settings-panel instructions-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+                <h3 class="settings-title will-inst-title">📖 說明書</h3>
+
+                <div class="inst-section inst-section-compact">
+                    <div class="inst-subtitle inst-subtitle-compact">威爾難度</div>
+                    <ul class="inst-list inst-list-compact">
+                        <li><b>混沌：</b>完整 7 種題庫。</li>
+                        <li><b>困難：</b>完整 3 種題庫。</li>
+                        <li><b>動態隨機：</b>每次的蜘蛛腳都是由演算法當場生成，依造遊戲原始機制體驗。<br>
+                        <span class="will-inst-hint">（💡 備註：此模式為演算法即時運算，以體驗隨機樂趣為主。若偶遇極端陣型或非預期的小 Bug，敬請見諒！）</span></li>
+                    </ul>
+                </div>
+
+                <div class="inst-section" style="border: none; background: transparent; padding: 5px 0;">
+                    <div class="inst-btn-grid">
+                        <div class="inst-btn-item">
+                            <div class="inst-mock-glass-panel">
+                                <div class="glass-btn mock-btn">⏸&#xFE0E;</div>
+                            </div>
+                            <div class="inst-btn-text"><b>暫停</b> / <b>繼續</b></div>
+                        </div>
+                        <div class="inst-btn-item">
+                            <div class="inst-mock-glass-panel">
+                                <div class="glass-btn mock-btn">↻&#xFE0E;</div>
+                            </div>
+                            <div class="inst-btn-text"><b>結束重來</b></div>
+                        </div>
+                        <div class="inst-btn-item">
+                            <div class="inst-mock-glass-panel">
+                                <div class="glass-btn mock-btn">⏭&#xFE0E;</div>
+                            </div>
+                            <div class="inst-btn-text"><b>提早結算</b></div>
+                        </div>
+                        <div class="inst-btn-item">
+                            <div class="inst-mock-glass-panel">
+                                <div class="glass-btn mock-btn">⛶</div>
+                            </div>
+                            <div class="inst-btn-text"><b>全螢幕</b> / <b>離開</b></div>
+                        </div>
+
+                        <div class="inst-btn-item span-special">
+                            <div class="inst-mock-glass-panel">
+                                <div class="glass-btn mock-btn">-</div>
+                                <div class="glass-btn mock-btn inst-zoom-text">1.3x</div>
+                                <div class="glass-btn mock-btn">+</div>
+                            </div>
+                            <div class="inst-btn-text"><b>視角縮放</b></div>
+                        </div>
+                        <div class="inst-btn-item span-special">
+                            <div class="inst-mock-glass-panel">
+                                <div class="glass-btn mock-btn hint-bulb-btn">💡</div>
+                            </div>
+                            <div class="inst-btn-text" style="line-height: 1.3;"><b>機制提示</b><br><span>開啟後顯示走法 <span class="mobile-break-hint">（💡 備註：結算會顯示）</span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div></div>
+        </div>
+    </div>
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="../assets/js/simulator-settings.js?v=20261201-hexa-standalone1"></script>
+<script src="script.js?v=20261202-fullscreen1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

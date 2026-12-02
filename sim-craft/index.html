@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>製作模擬器｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 製作模擬器">
+<meta property="og:title" content="製作模擬器｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 製作模擬器">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/sim-craft/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/sim-craft/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="../assets/css/tool-layout.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-ui.css?v=20261202-css-split1">
+<link rel="stylesheet" href="game-ui.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-details.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/tool-layout-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="game-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-badges.css?v=20261202-css-split1">
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="craft"></script>
+</head>
+<body class="standalone-tool craft-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">製作模擬器</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-craft" class="craft-workspace active">
+        <div class="msm-forge-ui" id="cr-game-ui-container" style="position: relative;">
+            <div id="cr-anim-overlay" class="lightning-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; pointer-events: auto; border-radius: 6px; display: none;">
+                <canvas id="cr-effect-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="forge-header">
+                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+            </div>
+
+            <div class="forge-body">
+                <div class="forge-sidebar">
+                    <div class="menu-item">超越</div>
+                    <div class="menu-item">紋章強化</div>
+                    <div class="menu-item">鍊成</div>
+                    <div class="menu-item">輪迴星火</div>
+                    <div class="menu-item">煉金術</div>
+                    <div class="menu-item">飾品強化</div>
+                    <div class="menu-item active">製作</div>
+                </div>
+
+                <div class="forge-main">
+                    <div class="sec-top">
+                        <div class="item-col">
+                            <!-- 製作主畫面 -->
+                            <div class="img-box" style="position: relative;">
+                                <img id="cr-equip-from-img" src="../assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
+                                <div id="cr-ui-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
+                                <div id="cr-ui-star-badge" class="equip-badge-star"><span>M</span></div>
+                                <div id="cr-ui-lv-badge" class="equip-badge-lv"><span>Lv.60</span></div>
+                            </div>
+                            <div class="equip-name" id="cr-equip-from-name">航海師手杖</div>
+                        </div>
+                        <div class="plus-sign">+</div>
+                        <div class="item-col">
+                            <div class="img-box">
+                                <img id="cr-crystal-img" src="../assets/transcend/Item_超越石.png" alt="crystal">
+                            </div>
+                            <div class="equip-name" id="cr-crystal-name" style="font-weight: normal; color: #555;">夏德貝爾結晶(武器)<br>1/1</div>
+                        </div>
+                        <div class="item-col" id="cr-scroll-col" style="opacity: 0.3; transition: 0.3s;">
+                            <div class="img-box" style="background-color: #f1f2f6;">
+                                <img id="cr-scroll-img" src="" alt="scroll">
+                            </div>
+                            <div class="equip-name" id="cr-scroll-name" style="font-weight: normal; color: #555; font-size: 11px;">卷軸</div>
+                        </div>
+                    </div>
+
+                    <div style="background-color: #f4f5f7; padding: 4px 0; text-align: center; border-top: 1px solid #e1e4e8; border-bottom: 1px solid #f0f0f0; position: relative;">
+                        <div class="txt-sharp" style="font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 40px;">
+                            <span id="cr-stage-from-text" style="color:#CC9ED8;">航海師</span>
+                            <span style="color:#eb6b40; font-size: 20px; transform: translateY(-1px);">»</span>
+                            <span id="cr-stage-to-text" style="color:#CC9ED8;">神秘冥界幽靈</span>
+                        </div>
+                        <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; background: #344253; color: #fff; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold;">?</div>
+                    </div>
+
+                    <div style="background-color: #ffffff; padding: 8px 0; text-align: center; border-bottom: 1px solid #e1e4e8;">
+                        <div style="font-size: 13px; color: #555; font-weight: bold;" id="cr-desc-text"></div>
+                    </div>
+
+                    <div class="sec-grey-mid" style="padding-top: 12px; padding-bottom: 12px; flex: 1; background-color: #F0F0F0;">
+                        <div id="cr-chaos-tier-list" class="cr-chaos-tier-list">
+                            <div class="cr-chaos-tier-caption">
+                                可製作混沌級裝備。<br>詳細資訊請參考說明。
+                            </div>
+                            <div class="cr-chaos-route-list">
+                                <div class="cr-chaos-route">
+                                    <span class="cr-chaos-route-source">
+                                        <span class="cr-tier-ancient">古代</span><span class="cr-tier-or">或</span><span class="cr-tier-ancient">女皇古代</span>
+                                    </span>
+                                    <span class="cr-chaos-route-arrow">»</span>
+                                    <span class="cr-chaos-route-target cr-tier-chaos">混沌</span>
+                                </div>
+                                <div class="cr-chaos-route">
+                                    <span class="cr-chaos-route-source">
+                                        <span class="cr-tier-ancient">死靈</span><span class="cr-tier-or">或</span><span class="cr-tier-chaos">混沌</span>
+                                    </span>
+                                    <span class="cr-chaos-route-arrow">»</span>
+                                    <span class="cr-chaos-route-target cr-tier-chaos">混沌航海師</span>
+                                </div>
+                                <div class="cr-chaos-route">
+                                    <span class="cr-chaos-route-source cr-tier-chaos">混沌航海師</span>
+                                    <span class="cr-chaos-route-arrow">»</span>
+                                    <span class="cr-chaos-route-target cr-tier-chaos">混沌神秘冥界幽靈</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rate-box" style="margin-bottom: 0; margin-top: 0px;">
+                            <div class="txt-sharp" style="color: #ED7245; font-size: 15px;">
+                                <span id="cr-stage-to-name-color">神秘冥界幽靈</span>製作成功率 :
+                                <span id="cr-total-rate" style="margin-left: 2px;">10 %</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sec-bottom">
+                        <div class="coin-box" id="cr-coin-box">
+                            <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;">
+                            <span id="cr-meso-cost">1,024</span>
+                        </div>
+                        <button class="btn-action-tr" id="btn-craft-action" onclick="cr_showConfirm()">製作</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+            <div class="settings-title">
+                <span>⚙️ 製作模擬器設定</span>
+                <button id="btn-sound-toggle-cr" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="cr_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 音效：開啟</span></button>
+            </div>
+
+            <div class="setting-row">
+                <label>裝備選擇：</label>
+                <select id="cr-equip-select" onchange="cr_changeEquip()"></select>
+            </div>
+
+            <div class="setting-row site-radio-row">
+                <span class="site-choice-heading" id="site-heading-cr-stage">選擇製作階段：</span>
+                <div class="site-radio-group" role="group" aria-labelledby="site-heading-cr-stage">
+                    <div class="site-radio-option">
+                        <input id="site-choice-cr-stage-necro" type="radio" name="cr-stage" value="necro" onchange="cr_forceStageChange()">
+                        <label class="site-radio-text" for="site-choice-cr-stage-necro">神話－古代</label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input id="site-choice-cr-stage-absolab" type="radio" name="cr-stage" value="absolab" onchange="cr_forceStageChange()">
+                        <label class="site-radio-text" for="site-choice-cr-stage-absolab">死靈－航海師</label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input id="site-choice-cr-stage-chaos_absolab" type="radio" name="cr-stage" value="chaos_absolab" onchange="cr_forceStageChange()">
+                        <label class="site-radio-text" for="site-choice-cr-stage-chaos_absolab">混沌－航海師</label>
+                    </div>
+                    <div class="site-radio-option">
+                        <input id="site-choice-cr-stage-arcane" type="radio" name="cr-stage" value="arcane" checked onchange="cr_forceStageChange()">
+                        <label class="site-radio-text" for="site-choice-cr-stage-arcane">航海師－神秘</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-row cr-scroll-setting-row" id="cr-scroll-necro-div" style="margin-top: 15px; display: none;">
+                <span class="cr-setting-heading">幸運的製作卷軸</span>
+                <div class="cr-scroll-selects">
+                    <select id="cr-scroll-n1" onchange="cr_updateUI()">
+                        <option value="0">不使用</option>
+                        <option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option>
+                        <option value="5">5%</option><option value="6">6%</option><option value="10">10%</option><option value="15">15%</option>
+                    </select>
+                    <select id="cr-scroll-n2" onchange="cr_updateUI()">
+                        <option value="0">不使用</option>
+                        <option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option>
+                        <option value="5">5%</option><option value="6">6%</option><option value="10">10%</option><option value="15">15%</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="setting-row cr-scroll-setting-row" id="cr-scroll-chaos-div" style="margin-top: 15px;">
+                <span class="cr-setting-heading">幸運的混沌製作卷軸</span>
+                <div class="cr-scroll-selects">
+                    <select id="cr-scroll-c1" onchange="cr_updateUI()">
+                        <option value="0">不使用</option>
+                        <option value="3">3%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option>
+                    </select>
+                    <select id="cr-scroll-c2" onchange="cr_updateUI()">
+                        <option value="0">不使用</option>
+                        <option value="3">3%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-text">
+                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">消耗統計與期望值分析</div>
+                <div style="display:flex; flex-wrap: wrap; gap: 15px; font-size: 13px;">
+                    <div style="flex: 1; min-width: 140px;">
+                        <strong style="color:#d35400;">【結晶消耗】</strong><br>
+                        成功次數：<span id="cr-stat-success" style="color: #27ae60; font-weight: bold;">0</span> 次<br>
+                        總失敗次數：<span id="cr-stat-fails" style="color: #c0392b; font-weight: bold;">0</span> 次<br>
+                        目前累積失敗：<span id="cr-stat-pity-fails" style="color: #c0392b; font-weight: bold;">0</span> 次<br>
+                        失敗獎勵：<span id="cr-stat-fail-bonus" style="color: #27ae60; font-weight: bold;">0</span>%<br>
+                        消耗結晶：<span id="cr-stat-crystals">0</span> 顆<br>
+                        消耗卷軸：<span id="cr-stat-scrolls">0</span> 張<br>
+                    </div>
+                    <div style="flex: 1; min-width: 140px;">
+                        <div style="margin-bottom: 5px;"><strong style="color:#2980b9;">【成功期望值 (EV)】</strong></div>
+                        <div style="margin-top:auto; padding-top:5px; border-top:1px dashed #ccc;">
+                            實際總消耗：<strong id="cr-stat-total-used" style="color:#c0392b; font-size:14px;">0</strong> 顆<br>
+                            固定機率期望：<strong id="cr-ev-fixed-attempts" style="color:#2980b9; font-size:14px;">0.00</strong> 顆<br>
+                            含失敗獎勵期望：<strong id="cr-ev-attempts" style="color:#2980b9; font-size:14px;">0.00</strong> 顆
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="cr_action_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content"> 重新模擬 (清除所有狀態)</span></button>
+        </div></div>
+
+        <div class="modal-backdrop" id="cr-confirm-modal">
+            <div class="cr-confirm-box">
+                <div class="cr-confirm-header">確認說明</div>
+                <div class="cr-confirm-body"></div>
+                <div class="cr-confirm-footer">
+                    <button class="cr-btn-cancel" onclick="cr_cancelConfirm()">取消</button>
+                    <button class="cr-btn-confirm" onclick="cr_executeCraft()">製作</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="cr-result-modal">
+            <div class="modal-box" id="cr-modal-box" style="max-width: 340px;">
+                <div class="modal-header" id="cr-m-title">製作成功</div>
+                <div class="m-enh-grey-top">
+                    <div class="img-box" style="margin: 0 auto; background-color: #fff; width: 80px; height: 80px; position: relative; margin-bottom: 8px;">
+                        <img id="cr-m-equip-img" src="../assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
+                        <div id="cr-m-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
+                        <div id="cr-m-star-badge" class="equip-badge-star" style="top: -1px; right: -4px; height: 24px;"><span>M</span></div>
+                        <div id="cr-m-lv-badge" class="equip-badge-lv" bottom: 3px;right: 3px;padding: 1px 7px !important;display: block;"><span>Lv.1</span></div>
+                    </div>
+                    <div class="m-item-name" id="cr-m-equip-name" style="font-size: 15px; margin-top: 15px;">神秘冥界幽靈手杖</div>
+                    <div class="m-fail-text" id="cr-m-fail-text-container" style="display: none; margin-top: 5px;"></div>
+                    <div class="lv-text" style="margin-top: 12px; margin-bottom: 10px; font-size: 20px;">
+                        <span id="cr-m-stage-from-color" style="color:#b280c4;">混沌</span> <span class="lv-arrow">»</span> <span id="cr-m-stage-to-color" style="color:#b280c4;">混沌</span>
+                    </div>
+                </div>
+                <div class="cr-result-stats" id="cr-m-stats-box"></div>
+                <div class="m-enh-grey-bot">
+                    <button class="m-btn" onclick="cr_closeResult()">確認</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+<script>
+    window.CRAFT_EFFECT_DATA = Object.create(null);
+    window.MAPLEM_EFFECT_DATA = null;
+</script>
+<script src="../assets/craft/effects/effect_古代製作_成功.js"></script>
+<script>
+    window.CRAFT_EFFECT_DATA['upgrade-success'] = window.MAPLEM_EFFECT_DATA;
+    window.MAPLEM_EFFECT_DATA = null;
+</script>
+<script src="../assets/craft/effects/effect_古代製作_失敗.js"></script>
+<script>
+    window.CRAFT_EFFECT_DATA['upgrade-fail'] = window.MAPLEM_EFFECT_DATA;
+    window.MAPLEM_EFFECT_DATA = null;
+</script>
+<script src="../assets/craft/effects/effect_混沌製作_成功.js"></script>
+<script>
+    window.CRAFT_EFFECT_DATA['chaos-success'] = window.MAPLEM_EFFECT_DATA;
+    window.MAPLEM_EFFECT_DATA = null;
+</script>
+<script src="../assets/craft/effects/effect_混沌製作_失敗.js"></script>
+<script>
+    window.CRAFT_EFFECT_DATA['chaos-fail'] = window.MAPLEM_EFFECT_DATA;
+    window.MAPLEM_EFFECT_DATA = null;
+</script>
+<script src="effects.js?v=20261202-standalone1"></script>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="../assets/js/simulator-settings.js?v=20261201-hexa-standalone1"></script>
+<script src="../assets/js/site-notify.js?v=20261005-shared1"></script>
+<script src="script.js?v=20261202-standalone1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

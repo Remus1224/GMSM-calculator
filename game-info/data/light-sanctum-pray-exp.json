@@ -7,7 +7,7 @@
   "authority": "ClientTableNormalized",
   "source": {
     "label": "遊戲客戶端資料表（整理資料）",
-    "path": "light-sanctum-pray/runtime/sanctuary-gameplay-data.js",
+    "path": "sim-light-sanctum-pray/runtime/sanctuary-gameplay-data.js",
     "schema": "MapleStoryM.SanctuaryGameplayWebData.P121",
     "sourceCommit": "75ab1b24b94e9ddf9d12545e4ab75c5b408a04ad",
     "note": "needPoint、GainPoint、GainPointPerCoin、SlotCount、PresetCount 與基礎 CharacterCoin cost 取自已使用於正式祈禱模擬器的 Client Table normalized data。"

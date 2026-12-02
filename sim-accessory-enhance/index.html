@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飾品強化模擬器｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 飾品強化模擬器">
+<meta property="og:title" content="飾品強化模擬器｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 飾品強化模擬器">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/sim-accessory-enhance/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/sim-accessory-enhance/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="../assets/css/tool-layout.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-ui.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-details.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/tool-layout-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-badges.css?v=20261202-css-split1">
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="acc-enhance"></script>
+</head>
+<body class="standalone-tool accessory-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">飾品強化模擬器</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-acc-enhance" class="accessory-workspace active">
+        <div class="msm-forge-ui" id="acc-game-ui-container">
+
+            <div class="forge-header">
+                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+            </div>
+
+            <div class="forge-body">
+                <div class="forge-sidebar">
+                    <div class="menu-item">超越</div>
+                    <div class="menu-item">紋章強化</div>
+                    <div class="menu-item">鍊成</div>
+                    <div class="menu-item">輪迴星火</div>
+                    <div class="menu-item">煉金術</div>
+                    <div class="menu-item active">飾品強化</div>
+                    <div class="menu-item">製作</div>
+                </div>
+
+                <div class="forge-main">
+
+                    <div id="acc-anim-overlay" class="lightning-overlay">
+                        <img class="lightning-img" src="" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="sec-top">
+                        <div class="item-col">
+                            <div class="img-box" style="position: relative; overflow: visible;">
+                                <img id="acc-ui-img-main" src="" alt="equip" onerror="this.style.display='none'">
+                                <div class="acc-star-badge" style="display: none;">
+                                    <span id="acc-overlay-star">0</span>
+                                </div>
+                            </div>
+                            <div class="equip-name acc-equip-placeholder" id="acc-equip-name-display">基本</div>
+                        </div>
+
+                        <div class="item-col">
+                            <div class="img-box">
+                                <img id="acc-ui-img-mat" src="" alt="material" onerror="this.style.display='none'">
+                            </div>
+                            <div class="equip-name acc-equip-placeholder" id="acc-mat-name-display">材料</div>
+                        </div>
+                    </div>
+
+                    <div class="sec-white" id="acc-ui-lv-sec">
+                        <div class="lv-text" id="acc-ui-lv-text">
+                            +<span id="acc-star-curr">0</span>
+                            <span class="acc-lv-arrow">»</span>
+                            <span class="lv-next">+<span id="acc-star-next">1</span></span>
+                        </div>
+                    </div>
+
+                    <div class="sec-grey-mid" id="acc-ui-grey-sec">
+                        <div class="acc-stat-container">
+                            <div id="acc-stat-detail" class="acc-stat-wrapper">
+                                <div class="acc-placeholder-text">
+                                    <div class="acc-placeholder-main">可使用兩個相同的飾品進行星力數值的強化。</div>
+                                    <div class="acc-placeholder-sub">請在上方選單說明中確認詳細條件。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div class="acc-prob-container">
+                            <div class="acc-prob-wrapper">
+                                <div class="acc-prob-row">
+                                    <span class="acc-prob-label-s">成功</span>
+                                    <span id="acc-ui-prob-s" class="val-success">0.00%</span>
+                                </div>
+                                <div class="acc-prob-row">
+                                    <span class="acc-prob-label">維持</span>
+                                    <span id="acc-ui-prob-m" class="val-neutral">0.00%</span>
+                                </div>
+                                <div class="acc-prob-row">
+                                    <span class="acc-prob-label">下降</span>
+                                    <span id="acc-ui-prob-d" class="val-neutral">0.00%</span>
+                                </div>
+                                <div class="acc-prob-row">
+                                    <span class="acc-prob-label">重置</span>
+                                    <span id="acc-ui-prob-r" class="val-neutral">0.00%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sec-bottom">
+                        <div class="coin-box">
+                            <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'">
+                            <span>1,204</span>
+                        </div>
+                        <button class="btn-action-tr" id="btn-acc-action" onclick="acc_executeEnhance()">強化</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+            <div class="settings-title">
+                <span>⚙️ 飾品強化模擬器設定</span>
+                <button id="btn-sound-toggle-acc" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="acc_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 音效：開啟</span></button>
+            </div>
+
+            <div class="setting-row">
+                <label>飾品選擇：</label>
+                <select id="acc-item-select" onchange="acc_forceStateChange()" style="flex: 1; max-width: 250px;"></select>
+            </div>
+
+            <div class="setting-row">
+                <label>目前星力：</label>
+                <select id="acc-star-select" onchange="acc_forceStateChange()" style="width: 80px;">
+                    <script>for(let i=0; i<=9; i++) document.write(`<option value="${i}">+ ${i}</option>`);</script>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label for="acc-in-s">自訂機率(%)：</label>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <div class="site-value-control accessory-rate-control"><input class="site-field-inner" type="text" inputmode="decimal" id="acc-in-s" oninput="acc_customProbChange()"><span class="accessory-rate-caption">成功</span></div>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">(失敗時自動維持星力)</span>
+                </div>
+            </div>
+
+            <div class="stats-text" id="acc-stats-container"></div>
+
+            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="acc_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">重新模擬 (清除所有狀態)</span></button>
+        </div></div>
+
+        <div class="modal-backdrop" id="acc-result-modal">
+            <div class="modal-box acc-modal-box" id="modal-box-acc">
+                <div class="modal-header" id="acc-m-title">強化成功</div>
+
+                <div class="m-enh-grey-top">
+                    <div class="img-box" style="margin: 0 auto; background-color: #fff; position: relative; overflow: visible;">
+                        <img id="acc-m-img" src="" alt="equip" onerror="this.style.display='none'">
+                        <div class="acc-star-badge">
+                            <span id="acc-m-star-tag">1</span>
+                        </div>
+                    </div>
+                    <div class="m-item-name" id="acc-m-equip-name">黑意志皮帶</div>
+                    <div class="m-fail-text acc-m-attempts" id="acc-m-attempts-text">累積強化 <span class="acc-m-attempts-num">0</span> 次</div>
+                    <div class="lv-text" style="margin-top: 10px; margin-bottom: 10px; font-size: 20px;">
+                        <span style="color: #7f8c8d;">+<span id="acc-m-old-star">0</span></span>
+                        <span class="lv-arrow">»</span>
+                        <span id="acc-m-new-color" style="color: #f3724c;">+<span id="acc-m-new-star">1</span></span>
+                    </div>
+                </div>
+
+                <div class="m-enh-white-mid" id="acc-m-white-mid"></div>
+
+                <div class="m-enh-grey-bot">
+                    <button class="m-btn" onclick="acc_closeResult()">確認</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="../assets/js/simulator-settings.js?v=20261201-hexa-standalone1"></script>
+<script src="script.js?v=20261202-item-reset2"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

@@ -1,0 +1,261 @@
+/* craft-game; extracted from the former root stylesheet. */
+#cr-game-ui-container .sec-top { display: flex !important; justify-content: center !important; align-items: flex-start !important; gap: 15px !important; padding: 20px 0 15px 0 !important; flex-wrap: nowrap !important; }
+
+#cr-game-ui-container .item-col { display: flex !important; flex-direction: column !important; align-items: center !important; width: 130px !important; min-width: 130px !important; max-width: 130px !important; flex: 0 0 130px !important; margin: 0 !important; padding: 0 !important; }
+
+#cr-game-ui-container .img-box { width: 90px !important; height: 90px !important; margin: 0 0 6px 0 !important; flex-shrink: 0 !important; }
+
+#cr-game-ui-container .plus-sign { display: block !important; width: 30px !important; min-width: 30px !important; flex: 0 0 30px !important; text-align: center !important; font-size: 35px !important; margin: 0 !important; padding: 0 !important; margin-top: 25px !important; line-height: 1 !important; color: #555 !important;}
+
+#cr-game-ui-container .item-col:nth-child(3) { margin-right: 25px !important; }
+
+#cr-game-ui-container .equip-name { width: 100% !important; max-width: 130px !important; min-height: 31px; white-space: normal !important; overflow: visible !important; overflow-wrap: anywhere; word-break: normal; font-size: 12px !important; line-height: 1.3; text-align: center !important; margin: 0 !important; letter-spacing: -0.2px !important; color: #555 !important; }
+
+#cr-game-ui-container .item-col:nth-child(4) .equip-name { font-size: 11px !important; letter-spacing: -0.5px !important; }
+
+#cr-game-ui-container .forge-main { height: 520px; }
+
+#cr-game-ui-container.cr-crafting-slots-empty #cr-ui-diamond-badge,
+#cr-game-ui-container.cr-crafting-slots-empty #cr-ui-star-badge,
+#cr-game-ui-container.cr-crafting-slots-empty #cr-ui-lv-badge {
+    display: none !important;
+}
+
+.cr-setting-heading {
+    color: var(--text-main);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cr-scroll-setting-row {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: start;
+    column-gap: 12px;
+}
+
+.cr-scroll-selects {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.cr-scroll-selects select {
+    width: 76px;
+    min-width: 0;
+}
+
+.cr-chaos-tier-list {
+    width: 100%;
+    margin-bottom: 5px;
+    color: #555 !important;
+    text-align: center;
+}
+
+.cr-chaos-tier-caption {
+    margin-bottom: 11px;
+    color: #555 !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.cr-chaos-route-list {
+    width: min(460px, 100%);
+    margin: 0 auto 8px;
+    display: grid;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.cr-chaos-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+    align-items: center;
+}
+
+.cr-chaos-route-source {
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.cr-chaos-route-arrow {
+    color: #ed795e !important;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1;
+    transform: translateY(-1px);
+}
+
+.cr-chaos-route-target {
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.cr-tier-ancient { color: #1cc8de !important; }
+
+.cr-tier-chaos { color: #d72a9e !important; }
+
+.cr-tier-or {
+    margin: 0 2px;
+    color: #555 !important;
+}
+
+#cr-game-ui-container .coin-box { color: #555 !important; }
+
+#cr-game-ui-container .rate-box { margin-bottom: 12px !important; }
+
+.cr-craft-rate-line {
+    position: relative;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-right: 34px !important;
+    padding-left: 34px !important;
+    font-size: clamp(10px, 2.1vw, 15px) !important;
+    font-weight: 700 !important;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.cr-rate-info-button {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    z-index: 42;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    color: #fff !important;
+    background: #344253;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(21, 30, 42, 0.2);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    text-indent: 2px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.cr-rate-info-button:hover,
+.cr-rate-info-button:focus-visible,
+.cr-rate-info-button[aria-expanded="true"] {
+    background: #263446;
+    box-shadow: 0 0 0 3px rgba(52, 66, 83, 0.16);
+    outline: none;
+}
+
+.cr-rate-detail-popover {
+    position: absolute;
+    top: auto;
+    bottom: calc(100% + 7px);
+    right: 10px;
+    z-index: 45;
+    width: min(230px, calc(100% - 20px));
+    padding: 11px 13px;
+    color: #f3f6fb !important;
+    background: rgba(45, 53, 65, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 7px;
+    box-shadow: 0 10px 24px rgba(23, 29, 38, 0.28);
+    text-align: left;
+}
+
+.cr-rate-detail-popover[hidden] { display: none !important; }
+
+.cr-rate-detail-popover,
+.cr-rate-detail-popover * { color: #f3f6fb !important; }
+
+.cr-rate-detail-title {
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.cr-rate-detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 2px 0;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.cr-rate-detail-row strong {
+    flex: 0 0 auto;
+    font-weight: 800;
+}
+
+.cr-rate-detail-row.is-total {
+    margin-bottom: 3px;
+    font-weight: 800;
+}
+
+.cr-rate-detail-row.is-total strong { color: #58c701 !important; }
+
+.cr-confirm-box { width: 90%; max-width: 380px; background: #fff; border-radius: 12px; overflow: hidden; text-align: center; margin: 0 auto; box-shadow: 0 20px 60px rgba(0,0,0,0.15); color: #333; }
+
+.cr-confirm-header { background: #455468; color: white !important; padding: 14px; font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+
+.cr-confirm-body { padding: 25px 15px; font-size: 15px; line-height: 1.6; color: #333 !important; }
+
+.cr-confirm-footer { display: flex; gap: 12px; padding: 0px 20px 20px; }
+
+.cr-btn-cancel { flex: 1; background: #5482a9; color: white !important; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.2s;}
+
+.cr-btn-cancel:hover { background: #436a8b; }
+
+.cr-btn-confirm { flex: 1; background: #f3724c; color: white !important; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.2s; }
+
+.cr-btn-confirm:hover { background: #d35400; }
+
+.cr-result-stats { background: #fff; padding: 12px 15px; text-align: left; font-size: 13px; line-height: 1.2; font-weight: bold; border-top: 1px solid #eee; color: #333 !important; }
+
+.cr-stat-row { display: flex; justify-content: space-between; margin-bottom: 0px; padding: 4px 0; }
+
+@keyframes cr-flash-success { 0% { background-color: rgba(0, 0, 0, 0.85); } 35% { background-color: rgba(180, 50, 255, 0.5); } 50% { background-color: rgba(220, 100, 255, 0.8); } 65% { background-color: rgba(255, 255, 255, 1); } 85% { background-color: rgba(240, 200, 255, 0.9); } 100% { background-color: rgba(0, 0, 0, 0.85); } }
+
+@keyframes cr-flash-fail { 0% { background-color: rgba(0, 0, 0, 0.85); } 35% { background-color: rgba(180, 50, 255, 0.5); } 50% { background-color: rgba(220, 100, 255, 0.8); } 65% { background-color: rgba(0, 0, 0, 0.75); } 85% { background-color: rgba(0, 0, 0, 0.65); } 100% { background-color: rgba(0, 0, 0, 0.85); } }
+
+.cr-anim-success { display: block !important; animation: cr-flash-success 1.26s ease-in-out forwards; mix-blend-mode: hard-light; }
+
+.cr-anim-fail { display: block !important; animation: cr-flash-fail 1.26s ease-in-out forwards; mix-blend-mode: hard-light; }
+
+@keyframes cr-flash-success-gold { 0% { background-color: rgba(0, 0, 0, 0.85); } 35% { background-color: rgba(255, 150, 0, 0.5); } 50% { background-color: rgba(255, 200, 50, 0.8); } 65% { background-color: rgba(255, 255, 255, 1); } 85% { background-color: rgba(255, 240, 180, 0.9); } 100% { background-color: rgba(0, 0, 0, 0.85); } }
+
+@keyframes cr-flash-fail-gold { 0% { background-color: rgba(0, 0, 0, 0.85); } 35% { background-color: rgba(255, 150, 0, 0.5); } 50% { background-color: rgba(255, 200, 50, 0.8); } 65% { background-color: rgba(0, 0, 0, 0.75); } 85% { background-color: rgba(0, 0, 0, 0.65); } 100% { background-color: rgba(0, 0, 0, 0.85); } }
+
+.cr-anim-success-gold { display: block !important; animation: cr-flash-success-gold 1.26s ease-in-out forwards; mix-blend-mode: hard-light; }
+
+.cr-anim-fail-gold { display: block !important; animation: cr-flash-fail-gold 1.26s ease-in-out forwards; mix-blend-mode: hard-light; }
+
+#cr-anim-overlay.cr-original-effect {
+    display: block !important;
+    /* The game keeps its popup screen blocker visible behind the result
+       effect. Recorded luminance measures it at roughly 73% black; the
+       exported Dim and Whiteout nodes are rendered separately on canvas. */
+    background: rgba(0, 0, 0, 0.73);
+    mix-blend-mode: normal;
+}
+
+#cr-effect-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紋章模擬器｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 紋章模擬器">
+<meta property="og:title" content="紋章模擬器｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 紋章模擬器">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/sim-emblem-enhance/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/sim-emblem-enhance/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="../assets/css/tool-layout.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-ui.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-details.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/tool-layout-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="../assets/css/forge-badges.css?v=20261202-css-split1">
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="emb-enhance"></script>
+</head>
+<body class="standalone-tool emblem-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">紋章模擬器</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-emb-enhance" class="emblem-workspace active">
+        <div class="msm-forge-ui" id="emb-game-ui-container">
+
+            <div class="forge-header">
+                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+            </div>
+
+            <div class="forge-body">
+                <div class="forge-sidebar">
+                    <div class="menu-item">合成</div>
+                    <div class="menu-item">星力強化</div>
+                    <div class="menu-item">變更屬性</div>
+                    <div class="menu-item">附加屬性變更</div>
+                    <div class="menu-item">傳承</div>
+                    <div class="menu-item">超越</div>
+                    <div class="menu-item active">紋章</div>
+                </div>
+
+                <div class="forge-main">
+
+                    <div id="emb-anim-overlay" class="lightning-overlay">
+                        <img class="lightning-img" src="" alt="lightning" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="emb-tabs">
+                        <div class="emb-tab active">強化</div>
+                        <div class="emb-tab inactive">分解</div>
+                    </div>
+
+                    <div class="emb-top-section">
+                        <div class="emb-equip-col">
+                            <div class="emb-img-box">
+                                <img id="emb-ui-img-equip" src="" alt="equip" onerror="this.style.display='none'">
+                                <div id="emb-ui-diamond-badge" class="emb-diamond-badge emb-bg-blue">
+                                    <span id="emb-ui-diamond-lv">5</span>
+                                </div>
+                                <div id="emb-ui-star-badge" class="equip-badge-star"><span>M</span></div>
+                                <div id="emb-ui-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
+                            </div>
+                            <div class="emb-equip-name" id="emb-ui-equip-name">航海師十字鎚</div>
+                        </div>
+
+                        <div class="emb-stat-col">
+                            <div class="emb-emblem-name">殘忍的紋章</div>
+                            <div class="emb-lv-row">
+                                <span class="emb-lv-text">Lv.<span id="emb-ui-curr-lv">5</span></span>
+                                <span class="emb-lv-arrow">»</span>
+                                <span class="emb-lv-next">Lv.<span id="emb-ui-next-lv">6</span></span>
+                            </div>
+
+                            <div class="emb-stat-inner-box">
+                                <div class="emb-stat-list" id="emb-ui-stat-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emb-mid-section">
+                        <div class="emb-mid-hint">
+                            強化時，追加使用楓幣和材料後，<br>可增加成功機率。
+                        </div>
+
+                        <div class="emb-mat-area">
+                            <div class="emb-mat-box">
+                                <img id="emb-ui-img-mat" src="../assets/emblem/Item_紋章的痕跡.png" alt="material">
+                            </div>
+                            <div class="emb-rate-col">
+                                <div class="emb-rate-row">
+                                    <span class="emb-rate-label">成功機率</span>
+                                    <span class="emb-rate-val-s" id="emb-ui-prob-s">20%</span>
+                                </div>
+                                <div class="emb-rate-row">
+                                    <span class="emb-rate-label">維持率</span>
+                                    <span class="emb-rate-val-m" id="emb-ui-prob-m">80%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emb-controller-wrap" id="emb-ui-controller-wrap">
+                            <button class="emb-ctrl-btn emb-ctrl-btn-minus" onclick="emb_changeMat(-1)">−</button>
+                            <div class="emb-ctrl-display"><span id="emb-ui-mat-curr">1</span> / <span id="emb-ui-mat-max">5</span></div>
+                            <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changeMat(1)">+</button>
+                            <button class="emb-ctrl-btn emb-ctrl-max" id="emb-ui-mat-max-btn" onclick="emb_setMaxMat()">最大</button>
+                        </div>
+                    </div>
+
+                    <div class="sec-bottom" style="background-color: #FCFCFC;">
+                        <div class="coin-box">
+                            <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'">
+                            <span>1,204</span>
+                        </div>
+                        <button class="btn-action-tr" id="btn-emb-action" onclick="emb_executeEnhance()">紋章強化</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="emb-premium-external-panel is-disabled" id="emb-ui-premium-row" aria-disabled="true">
+            <div class="emb-premium-label" role="img" aria-label="優質混沌紋章的痕跡" title="優質混沌紋章的痕跡">
+                <img src="../assets/emblem/Item_優質混沌紋章的痕跡.png" alt="" onerror="this.style.display='none'">
+            </div>
+            <div class="emb-controller-wrap emb-premium-controller" id="emb-ui-premium-controller">
+                <button class="emb-ctrl-btn emb-ctrl-btn-minus" onclick="emb_changePremiumMat(-1)" disabled>−</button>
+                <div class="emb-ctrl-display emb-premium-display">
+                    <span id="emb-ui-premium-curr">0</span>
+                </div>
+                <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changePremiumMat(1)" disabled>+</button>
+                <button class="emb-ctrl-btn emb-ctrl-max" onclick="emb_setMaxPremiumMat()" disabled>最大</button>
+            </div>
+        </div>
+
+        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+            <div class="settings-title">
+                <span>⚙️ 紋章模擬器設定</span>
+                <button id="btn-sound-toggle-emb" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="emb_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 音效：開啟</span></button>
+            </div>
+
+            <div class="setting-row">
+                <label>裝備選擇：</label>
+                <select id="emb-equip-select" onchange="emb_changeEquip()" style="width: 160px;"></select>
+            </div>
+
+            <div class="setting-row">
+                <label>目前紋章等級：</label>
+                <select id="emb-lv-select" onchange="emb_forceStateChange()" style="width: 80px;">
+                    <option value="1">Lv.1</option>
+                    <option value="2">Lv.2</option>
+                    <option value="3">Lv.3</option>
+                    <option value="4">Lv.4</option>
+                    <option value="5">Lv.5</option>
+                    <option value="6">Lv.6</option>
+                    <option value="7">Lv.7</option>
+                    <option value="8">Lv.8</option>
+                    <option value="9">Lv.9</option>
+                    <option value="10">Lv.10</option>
+                    <option value="11">Lv.11</option>
+                    <option value="12">Lv.12</option>
+                    <option value="13">Lv.13</option>
+                    <option value="14">Lv.14</option>
+                </select>
+            </div>
+
+            <div class="stats-text" id="emb-stats-container"></div>
+            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="emb_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">重新模擬 (清除所有狀態)</span></button>
+        </div></div>
+
+        <div class="modal-backdrop" id="emb-result-modal">
+            <div class="modal-box acc-modal-box">
+                <div class="modal-header" id="emb-m-title">紋章強化成功</div>
+
+                <div class="m-enh-grey-top">
+                    <div class="emb-img-box">
+                        <img id="emb-m-img" src="" alt="equip" onerror="this.style.display='none'">
+                        <div id="emb-m-diamond-badge" class="emb-diamond-badge emb-bg-blue">
+                            <span id="emb-m-diamond-lv">6</span>
+                        </div>
+                        <div id="emb-m-star-badge" class="equip-badge-star"><span>M</span></div>
+                        <div id="emb-m-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
+                    </div>
+
+                    <div class="m-item-name" id="emb-m-equip-name">航海師十字鎚</div>
+                    <div class="m-fail-text acc-m-attempts" id="emb-m-attempts-text">累積強化 <span class="acc-m-attempts-num">0</span> 次</div>
+
+                    <div class="emb-m-lv-row">
+                        <span class="emb-m-lv-old">Lv.<span id="emb-m-old-lv">5</span> 紋章</span>
+                        <span class="emb-m-lv-arr">>></span>
+                        <span class="emb-m-lv-new" id="emb-m-new-lv-color">Lv.<span id="emb-m-new-lv">6</span> 紋章</span>
+                    </div>
+                </div>
+
+                <div class="emb-modal-body">
+                    <div class="emb-m-stat-list" id="emb-m-stat-list"></div>
+                    <div class="emb-m-bottom-cost" id="emb-m-bottom-cost"></div>
+                </div>
+
+                <div class="m-enh-grey-bot">
+                    <button class="m-btn" onclick="emb_closeResult()">確認</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="../assets/js/simulator-settings.js?v=20261201-hexa-standalone1"></script>
+<script src="../assets/js/forge-equipment.js?v=20261202-shared1"></script>
+<script src="script.js?v=20261202-standalone1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

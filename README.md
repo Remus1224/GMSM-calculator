@@ -12,38 +12,37 @@ https://remus1224.github.io/GMSM-calculator/
 
 GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具，目標是把遊戲內較難直接估算、反覆試算或比較的內容整理成可直接在瀏覽器使用的工具。
 
-目前主站包含 **19 個工具與「也許有用的資訊」入口**：
+目前主站包含 **18 個工具與「也許有用的資訊」入口**：
 
-### 模擬器（7）
+### 模擬器（6）
 
-- 超越模擬器
-- 製作模擬器
-- 紋章模擬器
-- 飾品強化模擬器
-- 星力強化模擬器
+- [超越模擬器](https://remus1224.github.io/GMSM-calculator/sim-transcend/)
+- [製作模擬器](https://remus1224.github.io/GMSM-calculator/sim-craft/)
+- [紋章模擬器](https://remus1224.github.io/GMSM-calculator/sim-emblem-enhance/)
+- [飾品強化模擬器](https://remus1224.github.io/GMSM-calculator/sim-accessory-enhance/)
 - 光之聖所祈禱模擬器
 
-- [水晶寶箱模擬器（Crystal Treasure Box）](https://remus1224.github.io/GMSM-calculator/Crystal-Treasure-Box/)
+- [水晶寶箱模擬器（Crystal Treasure Box）](https://remus1224.github.io/GMSM-calculator/sim-crystal-treasure-box/)
 
 ### 計算機（5）
 
-- 無視防禦計算機
-- 極限屬性計算機
-- 符文計算機
-- 創世解放計算機
-- 寵物食品計算機
+- [無視防禦計算機](https://remus1224.github.io/GMSM-calculator/calc-ignore/)
+- [極限屬性計算機](https://remus1224.github.io/GMSM-calculator/calc-hyper-stat/)（獨立網址）
+- [符文計算機](https://remus1224.github.io/GMSM-calculator/calc-rune/)（獨立網址）
+- [創世解放計算機](https://remus1224.github.io/GMSM-calculator/calc-liberation/)
+- [寵物食品計算機](https://remus1224.github.io/GMSM-calculator/calc-pet-food/)
 
 ### 六轉與 HEXA（5）
 
-- 六轉進度計算機
+- [六轉進度計算機](https://remus1224.github.io/GMSM-calculator/hexa-progress/)
 - [HEXA 屬性模擬器](https://remus1224.github.io/GMSM-calculator/hexa-stat/)（獨立網址）
-- HEXA 懶人重製表
-- HEXA 重置決策模擬
-- HEXA 目標機率模擬
+- [HEXA 懶人重製表](https://remus1224.github.io/GMSM-calculator/hexa-lazy/)
+- [HEXA 重置決策模擬](https://remus1224.github.io/GMSM-calculator/hexa-reset/)
+- [HEXA 目標機率模擬](https://remus1224.github.io/GMSM-calculator/hexa-sim/)
 
 ### 練習與其他（2）
 
-- 威爾二階練習機
+- [威爾二階練習機](https://remus1224.github.io/GMSM-calculator/tool-will/)
 - 1204 產生器
 
 ### 資訊

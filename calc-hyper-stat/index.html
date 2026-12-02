@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="site-theme glass-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>極限屬性計算機｜楓之谷M 也許有用的工具</title>
+<meta name="description" content="楓之谷M 極限屬性計算機">
+<meta property="og:title" content="極限屬性計算機｜楓之谷M 也許有用的工具">
+<meta property="og:description" content="楓之谷M 極限屬性計算機">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/calc-hyper-stat/">
+<link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/calc-hyper-stat/">
+<link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+<script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
+<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+<script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="hyper-stat"></script>
+</head>
+<body class="standalone-tool hyper-tool"><main class="container">
+<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">極限屬性計算機</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <div id="tab-hyper-stat" class="hyper-workspace active site-calculator">
+        <div class="hint">（遊戲版本：2026/07）</div>
+
+        <section class="hyper-overview">
+            <div class="hyper-level-field">
+                <label for="hyper-character-level">角色等級</label>
+                <div class="hyper-level-input site-value-control site-value-centered">
+                    <span class="site-value-affix site-value-prefix">Lv.</span>
+                    <input id="hyper-character-level" aria-describedby="hyper-level-hint" type="number" inputmode="numeric" min="1" max="300" value=""
+                        oninput="setHyperCharacterLevel(this.value)" onchange="setHyperCharacterLevel(this.value, true)">
+                </div>
+                <small id="hyper-level-hint">請填寫角色等級</small>
+            </div>
+
+            <div class="hyper-overview-stats" aria-live="polite">
+                <div class="hyper-summary-metric hyper-overview-total">
+                    <span>總點數</span>
+                    <strong id="hyper-total-points">—</strong>
+                </div>
+                <div class="hyper-summary-metric hyper-overview-used">
+                    <span>已用</span>
+                    <strong id="hyper-used-points">0</strong>
+                </div>
+                <div class="hyper-summary-metric" id="hyper-remaining-card">
+                    <span>剩餘</span>
+                    <strong id="hyper-remaining-points">—</strong>
+                    <small id="hyper-budget-status" hidden></small>
+                </div>
+                <div class="hyper-summary-metric hyper-overview-mesos">
+                    <span>目前配置總費用</span>
+                    <div class="hyper-mesos-value">
+                        <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="" aria-hidden="true">
+                        <strong id="hyper-total-mesos">0</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="hyper-profile-tabs" role="tablist" aria-label="極限屬性配置">
+            <button id="hyper-profile-btn-boss" class="hyper-profile-tab site-category-check-tab active" type="button" role="tab"
+                aria-controls="hyper-profile-panel-boss" aria-selected="true" tabindex="0" onclick="switchHyperProfile('boss')">
+                <span class="hyper-profile-current site-category-check-marker" aria-hidden="true">✓</span>
+                <span>打王</span>
+                <small id="hyper-profile-used-boss">已用 0 點</small>
+            </button>
+            <button id="hyper-profile-btn-farm" class="hyper-profile-tab site-category-check-tab" type="button" role="tab"
+                aria-controls="hyper-profile-panel-farm" aria-selected="false" tabindex="-1" onclick="switchHyperProfile('farm')">
+                <span class="hyper-profile-current site-category-check-marker" aria-hidden="true">✓</span>
+                <span>掛機</span>
+                <small id="hyper-profile-used-farm">已用 0 點</small>
+            </button>
+        </div>
+
+        <section id="hyper-profile-panel-boss" class="hyper-profile-panel active" role="tabpanel"
+            aria-labelledby="hyper-profile-btn-boss">
+            <div id="hyper-skill-grid-boss" class="hyper-skill-grid"></div>
+        </section>
+
+        <section id="hyper-profile-panel-farm" class="hyper-profile-panel" role="tabpanel"
+            aria-labelledby="hyper-profile-btn-farm" hidden>
+            <div id="hyper-skill-grid-farm" class="hyper-skill-grid"></div>
+        </section>
+
+        <div class="hyper-bottom-actions">
+            <button class="btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" type="button" onclick="resetHyperProfile()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">重設打王配置</span></button>
+        </div>
+    </div>
+
+
+</main>
+<script src="../assets/js/glass.js?v=composite-hover2"></script>
+<script src="controls.js?v=20261202-standalone1"></script>
+<script src="script.js?v=20261202-standalone1"></script>
+<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+</body></html>

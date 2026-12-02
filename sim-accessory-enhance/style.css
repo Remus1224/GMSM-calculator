@@ -1,0 +1,104 @@
+html { box-sizing:border-box; } *,*::before,*::after { box-sizing:inherit; }
+body { margin:0; padding:20px; min-height:100vh; color:var(--site-text); }
+button,input,select,a { font-family:inherit; }
+.container { width:100%; max-width:900px; margin:3vh auto 20px; padding:10px 20px; }
+.site-header { margin-bottom:20px; }
+.accessory-workspace { width:100%; }
+@media(max-width:600px) { body { padding:10px; } .container { padding:10px 6px; } }
+
+
+ .container:has(#tab-acc-enhance.active) { max-width: 900px; }
+
+/* ========================================================= */
+/* 💍 飾品強化模擬器：專屬排版與樣式 */
+/* ========================================================= */
+#tab-acc-enhance * { box-sizing: border-box !important; }
+#tab-acc-enhance .sec-top { padding: 20px 10px; gap: 60px; justify-content: center; }
+#tab-acc-enhance .item-col { display: flex; flex-direction: column; align-items: center; }
+#tab-acc-enhance .equip-name { font-size: 14px; white-space: nowrap !important; text-align: center; margin-top: 5px; width: max-content !important; }
+#tab-acc-enhance .m-item-name { font-size: 15px; }
+#tab-acc-enhance .img-box { background-image: url('../assets/common/Item_卷軸空格.png'); background-size: cover; background-position: center; background-repeat: no-repeat; background-color: transparent; }
+
+.acc-equip-placeholder { color: #555555 !important; font-size: 14px !important; font-weight: bold !important; }
+#acc-ui-lv-sec { padding: 20px 0; }
+#acc-ui-lv-text { display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 24px; }
+
+.acc-lv-arrow { color: #f3724c; font-size: 24px; margin: 0 100px; }
+
+#acc-ui-grey-sec { padding: 15px 20px; overflow: hidden; }
+#acc-ui-grey-sec .divider { width: calc(100% + 40px) !important; margin-left: -20px !important; }
+#acc-ui-grey-sec .acc-stat-container { min-height: 44px; display: flex; align-items: center; }
+
+.acc-stat-container { width: 100%; font-size: 14px; }
+.acc-stat-wrapper { width: 100%; display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
+.acc-stat-title { flex-shrink: 0; color: #555555; font-weight: bold; }
+.acc-stat-values { display: flex; align-items: center; white-space: nowrap; }
+.acc-stat-total { color: #f3724c; font-weight: bold; }
+.acc-stat-up { color: #58C701; font-weight: bold; margin-left: 2px; }
+.acc-stat-base { color: #555555; font-weight: bold; margin: 0 5px; }
+
+.acc-placeholder-text { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.acc-placeholder-main { color: #555555; font-size: 14px; font-weight: bold; }
+.acc-placeholder-sub { color: #888888; font-size: 12px; font-weight: normal; }
+
+.acc-prob-container { width: 100%; display: flex; justify-content: flex-end; }
+.acc-prob-wrapper { width: 220px; display: flex; flex-direction: column; }
+.acc-prob-row { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; margin-bottom: 3px; }
+.acc-prob-row:nth-child(1) { margin-bottom: 8px; }
+.acc-prob-row:last-child { margin-bottom: 0; }
+.acc-prob-label { font-size: 14px; color: #555555; font-family: inherit; font-weight: bold; }
+.acc-prob-label-s { font-size: 22px; color: #555555; font-family: inherit; font-weight: bold; }
+#acc-m-white-mid { padding: 20px 12px; }
+#acc-m-white-mid .acc-stat-wrapper { font-size: 12px; }
+#acc-m-white-mid .acc-stat-base { margin: 0 3px; }
+.acc-modal-stat { padding-bottom: 0 !important; }
+
+/* 飾品專屬星星遮罩 (已合併去背圖設定) */
+.acc-star-badge {
+    position: absolute; top: -3.5px; right: 0px; width: 22px; height: 28px;
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+    background-image: url('../assets/common/icon_星星.png') !important;
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+}
+.acc-star-badge span {
+    position: relative; z-index: 1; color: #222222; font-size: 12px;
+    font-weight: 500; font-family: Arial, sans-serif;
+    margin-top: 3.5px; margin-right: -1px; letter-spacing: 0.5px;
+}
+
+/* 飾品消耗統計面板 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 500px) {
+
+
+    /* 飾品強化 */
+    .acc-stat-wrapper { font-size: 11px !important; }
+    #acc-stat-detail { flex-direction: row !important; justify-content: space-between !important; font-size: 11px !important; }
+    #acc-stat-detail > div { white-space: nowrap !important; }
+    #tab-acc-enhance .lv-text, #tab-acc-enhance .lv-next { font-size: 22px !important; }
+    #tab-acc-enhance .acc-lv-arrow { font-size: 22px !important; margin: 0 40px !important; color: #f3724c;}
+    #tab-acc-enhance .acc-prob-wrapper { -webkit-text-size-adjust: 100%; }
+    #tab-acc-enhance .acc-prob-label-s, #tab-acc-enhance .val-success { font-size: 22px !important; }
+    #tab-acc-enhance .acc-prob-label, #tab-acc-enhance .val-neutral { font-size: 14px !important; }
+    #acc-m-white-mid { padding: 15px 8px !important; }
+    #acc-m-white-mid .acc-stat-wrapper { font-size: 13px !important; letter-spacing: -1.2px; }
+    #tab-acc-enhance .acc-star-badge { top: -5px !important; right: 0px !important; width: 20px; }
+    #tab-acc-enhance .acc-star-badge span { margin-top: 2px !important; }}

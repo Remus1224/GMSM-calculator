@@ -1,0 +1,60 @@
+/* forge-details; extracted from the former root stylesheet. */
+.acc-m-attempts { margin-top: 5px; font-size: 12px; color: #888888; }
+
+.acc-m-attempts-num { color: #f3724c; font-weight: bold; }
+
+.m-enh-white-mid { background-color: #ffffff; padding: 25px 0; text-align: center; }
+
+.m-status-title { font-size: 16px; font-weight: bold; color: #555555; }
+
+#tr-equip-select:not(.site-select-control){ width: auto !important; min-width: 180px; max-width: 100%; cursor: pointer; }
+
+.equip-badge-star {
+    position: absolute; top: -1px; right: -3px; width: 29px; height: 23px;
+    display: flex; align-items: center; justify-content: center; z-index: 15;
+    background-image: url('../common/icon_星星.png') !important;
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+}
+
+.equip-badge-star span {
+    font-size: 10px; font-weight: 900; text-shadow: 0px 0px 0px rgba(0,0,0,0.8);
+    margin-top: 2px; margin-right: -1px; color: #111 !important;
+}
+
+.equip-badge-lv {
+    position: absolute; bottom: 4px; right: 5px;
+    font-size: 11px;
+    background-color: rgba(17, 17, 17, 1); color: #ffffff;
+    letter-spacing: -0.1px; line-height: 1.2;
+    border-radius: 11px; border: none; z-index: 15; text-align: center; box-sizing: border-box;
+    min-width: auto !important;
+    padding: 1px 5px !important;
+}
+
+#tr-ui-diamond-badge   { top: 16px !important; left: -3.5px !important; }
+
+#tr-m-diamond-badge    { top: 14px !important; left: -3px !important; }
+
+#tr-m-scr-diamond-badge{ top: 22px !important; left: -6px !important; }
+
+#cr-ui-diamond-badge   { top: 16px !important; left: -2px !important; }
+
+#cr-m-diamond-badge    { top: 13px !important; left: -3px !important; }
+
+#cr-m-lv-badge { bottom: 3px !important; right: 4px !important; padding: 1px 7px !important;}
+
+#tr-m-star-badge, #cr-m-star-badge { top: -2px !important; right: -4px !important; }
+
+.modal-box {
+    will-change: transform, opacity;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    transform: translateZ(0);
+}
+
+.equip-badge-star, .equip-badge-star span, .equip-badge-lv{
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    transform: translateZ(0);
+    -webkit-font-smoothing: subpixel-antialiased;
+}
