@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXA 屬性強化預覽</title>
+<link rel="preload" as="image" href="source-sprites/StatActiveAnim.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #17191d; color: #f0f2f4; font: 16px system-ui, sans-serif; }
+  main { width: min(90vw, 650px); margin: 9vh auto; }
+  header, .actions, .row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { font-size: clamp(1.3rem, 5vw, 2rem); margin: 0; }
+  .muted { color: #b7bdc9; }
+  .row { background: #242830; border: 1px solid #414856; border-radius: 14px; margin: 12px 0; padding: 16px; }
+  .row-head { flex-wrap: wrap; }
+  .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 12px; }
+  .cell { height: 12px; border-radius: 3px; background: #3e4655; }
+  .actions { justify-content: flex-end; margin-top: 18px; }
+  button { font: inherit; border: 1px solid #6b7284; border-radius: 8px; padding: 9px 18px; cursor: pointer; background: #323945; color: inherit; }
+  .primary { background: #cdb5ed; border-color: #cdb5ed; color: #20152e; font-weight: 650; }
+  button:disabled { opacity: .55; cursor: default; }
+  dialog { width: min(90vw, 450px); color: inherit; background: #242830; border: 1px solid #596374; border-radius: 16px; padding: 22px; }
+  dialog::backdrop { background: #0b0c11bb; }
+  h2 { margin-top: 0; }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; }
+  dd { margin: 0; }
+  #result { min-height: 1.5em; }
+</style>
+<link rel="stylesheet" href="dashboard.css?v=compact-button-width">
+<link rel="stylesheet" href="event-notice.css">
+</head>
+<body>
+<main>
+  <header class="page-head"><div class="title-label"><h1>HEXA 矩陣</h1><img class="title-info" src="source-sprites/icon_tutrial_btn.png" alt="資訊圖示（外觀預覽）"></div><div class="title-tools"><span id="total" class="visually-hidden"></span><span class="meso-balance"><img class="title-meso" src="source-sprites/MesoS.png" alt="楓幣"><span id="meso-balance"></span></span><img class="title-query" src="source-sprites/icon_coin_info.png" alt="貨幣查詢"><img class="title-close" src="source-sprites/com_btn_title_x.png" alt="關閉圖示（外觀預覽）"></div></header>
+  <div class="dashboard">
+    <nav class="hexa-tabs" aria-label="HEXA 分頁">
+      <button type="button" disabled>HEXA 技能</button>
+      <span class="tab-stat" aria-current="page"><span class="hot-tag" hidden aria-hidden="true"><span class="hot-label">HOT TIME</span></span>HEXA 屬性</span>
+      <span class="skill-footer"><img src="source-sprites/Skill_icon.png" alt="">技能</span>
+    </nav>
+    <section class="panel stat-panel" aria-labelledby="stats-title">
+    <section class="resources" aria-label="預覽資源">
+            <div class="resource resource-energy">
+          <img src="source-sprites/icon_Solerda.png" alt="">
+          <span>靈魂艾爾達斯</span><strong>12/04</strong>
+          <span class="erda-meter" role="progressbar" aria-label="靈魂艾爾達斯氣息" aria-valuemin="0" aria-valuemax="1204" aria-valuenow="1204">
+            <span class="erda-meter-fill"></span><span class="erda-meter-value">1204/1204</span>
+          </span>
+        </div>
+        <div class="resource resource-fragments"><img src="source-sprites/icon_Solerdapiece.png" alt=""><span>累積使用靈魂艾爾達斯碎片</span><strong id="spent">0</strong></div>
+    </section>
+            <div class="stat-panel-head">
+        <h2 id="stats-title">屬性核心 I</h2>
+        <div class="preset-pair" role="group" aria-label="核心預設">
+          <button type="button" class="preset selected" aria-label="預設 1" aria-pressed="true">1</button>
+          <button type="button" class="preset" aria-label="預設 2" aria-pressed="false">2</button>
+        </div>
+      </div>
+      <div id="rows"></div>
+      <p id="result" class="visually-hidden" role="status"></p>
+      <div class="actions stat-actions">
+        <button id="reset" type="button" disabled>重置</button>
+      </div>
+    </section>
+    <section class="panel matrix-panel" aria-labelledby="matrix-title">
+      <h2 id="matrix-title" class="visually-hidden">核心矩陣</h2>
+      <div class="matrix" aria-label="核心槽位">
+        <div class="slot active" id="core-slot" style="--x:50%;--y:17.3%"><img class="core-icon" src="source-sprites/HexaStat_01.png" alt="屬性核心 I"><span id="core-level">0</span><span class="core-selection-glow" aria-hidden="true"><img src="source-sprites/Core_Check.png" alt=""></span></div>
+        <div class="slot" style="--x:79.4%;--y:34.7%" aria-label="核心 II，鎖定"></div>
+        <div class="slot" style="--x:79.4%;--y:69.1%" aria-label="核心 III，鎖定"></div>
+        <div class="slot" style="--x:50%;--y:88.5%" aria-label="核心 IV，鎖定"></div>
+        <div class="slot" style="--x:20.6%;--y:69.1%" aria-label="核心 V，鎖定"></div>
+        <div class="slot" style="--x:20.6%;--y:34.7%" aria-label="核心 VI，鎖定"></div>
+      </div>
+      <div class="abilities">
+        <h2>套用能力值</h2>
+        <dl id="abilities"></dl>
+      </div>
+      <div class="cost">
+        <strong>強化費用</strong>
+        <span class="cost-energy"><img src="source-sprites/icon_Solerda.png" alt="靈魂艾爾達斯"><span>x 0</span></span>
+        <span class="cost-fragments"><img src="source-sprites/icon_Solerdapiece.png" alt="碎片"><span>x <span id="footer-cost">10</span></span></span>
+      </div>
+      <div class="actions">
+        <button class="atlas-action" id="change-stats" type="button">屬性變更</button>
+        <button id="enhance" class="primary atlas-action" type="button">強化</button>
+        <button id="enhance-batch" class="primary atlas-action" type="button" aria-label="強化 10 次"><span>×10</span></button>
+      </div>
+    </section>
+  </div>
+        <aside class="v-event-notice" id="v-event-notice" hidden aria-labelledby="v-event-title">
+
+                <button type="button" class="v-event-close" id="local-hexa-close-notice" aria-label="關閉活動說明"></button>
+
+                <h3 id="v-event-title">HEXA屬性主要強化機率增加</h3>
+
+                <div class="v-event-divider" aria-hidden="true"></div>
+
+                <p>2087年12月04日12:04~ 2087年12月04日12:04<br>5級以上HEXA主要屬性的強化機率增加20%！</p>
+
+            </aside>
+</main>
+<dialog id="confirmation" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title" class="confirm-title" tabindex="-1" autofocus>HEXA 屬性強化</h2>
+    <div class="confirm-body">
+      <div class="confirm-core">
+        <div class="confirm-icon">
+          <img class="confirm-halo confirm-halo-wide" src="source-sprites/confirm-halo-wide.png" alt="">
+          <img class="confirm-halo confirm-halo-inner" src="source-sprites/confirm-halo-inner.png" alt="">
+          <img class="confirm-halo confirm-halo-ring" src="source-sprites/confirm-halo-ring.png" alt="">
+          <span id="confirm-core-level">0</span>
+          <img class="confirm-core-frame" src="source-sprites/Core_P_A.png" alt="">
+          <img class="confirm-core-glyph" src="source-sprites/HexaStat_01.png" alt="">
+        </div>
+        <strong>屬性核心 I</strong>
+      </div>
+      <div class="confirm-details">
+        <dl id="rates" aria-label="強化機率"></dl>
+        <div class="confirm-cost">
+          <img src="source-sprites/popup-fragment.png" alt="">
+          <span class="confirm-cost-label">需要的靈魂艾爾達斯碎片：</span><strong>× <span id="cost"></span></strong>
+        </div>
+      </div>
+      <div class="actions confirm-actions">
+        <button class="confirm-cancel" value="cancel">取消</button>
+        <button class="confirm-apply" value="confirm">確認</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="stat-change" aria-labelledby="change-title">
+  <form method="dialog">
+    <h2 id="change-title" class="confirm-title" tabindex="-1" autofocus>HEXA屬性變更</h2>
+    <div class="change-confirm-panel confirm-body">
+      <img class="change-confirm-tint" src="source-sprites/com_bg_white.png" alt="">
+      <p class="change-confirm-description">請分別選擇主要屬性與附加屬性。</p>
+      <div id="change-options"></div>
+      <p class="change-confirm-cost confirm-cost"><span>變更費用：</span><img src="source-sprites/com_icon-meso01_Dot.png" alt=""><strong data-change-fee></strong></p>
+      <p id="change-issue" class="change-note" role="status"></p>
+      <div class="actions">
+        <button class="confirm-cancel" value="cancel">取消</button>
+        <button class="confirm-apply" id="review-stat-change" type="button" disabled>確認</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="stat-change-confirm" aria-labelledby="change-confirm-title">
+  <form method="dialog">
+    <h2 id="change-confirm-title" class="confirm-title" tabindex="-1">HEXA屬性變更</h2>
+    <div class="change-confirm-panel confirm-body">
+      <img class="change-confirm-tint" src="source-sprites/com_bg_white.png" alt="">
+      <p class="change-confirm-description">是否要變更主要屬性與附加屬性呢？</p>
+      <div id="change-comparison"></div>
+      <p class="change-confirm-cost confirm-cost"><span>變更費用：</span><img src="source-sprites/com_icon-meso01_Dot.png" alt=""><strong data-change-fee></strong></p>
+      <div class="actions">
+        <button class="confirm-cancel" value="cancel">取消</button>
+        <button class="confirm-apply" value="apply">確認</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="stat-reset" aria-labelledby="reset-title">
+  <form method="dialog">
+    <h2 id="reset-title" class="confirm-title" tabindex="-1" autofocus>HEXA屬性重置</h2>
+    <div class="confirm-body">
+      <div class="confirm-core">
+        <div class="confirm-icon">
+          <img class="confirm-halo confirm-halo-wide" src="source-sprites/confirm-halo-wide.png" alt="">
+          <img class="confirm-halo confirm-halo-inner" src="source-sprites/confirm-halo-inner.png" alt="">
+          <img class="confirm-halo confirm-halo-ring" src="source-sprites/confirm-halo-ring.png" alt="">
+          <span id="reset-core-level">0</span>
+          <img class="confirm-core-frame" src="source-sprites/Core_P_A.png" alt="">
+          <img class="confirm-core-glyph" src="source-sprites/HexaStat_01.png" alt="">
+        </div>
+        <strong>屬性核心 I</strong>
+      </div>
+      <div class="confirm-details">
+        <dl id="reset-rates" aria-label="目前屬性"></dl>
+        <div class="confirm-cost">
+          <img src="source-sprites/com_icon-meso01_Dot.png" alt="">
+          <span>重置費用：</span><strong id="reset-cost"></strong>
+        </div>
+      </div>
+      <div class="actions confirm-actions">
+        <button class="confirm-cancel" value="cancel">取消</button>
+        <button class="confirm-apply" id="review-reset" type="button">確認</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="stat-reset-confirm" aria-labelledby="reset-confirm-title">
+  <form method="dialog">
+    <h2 id="reset-confirm-title" class="confirm-title">HEXA數值重置</h2>
+    <button class="reset-alert-close" value="cancel" aria-label="關閉"><img src="source-sprites/com_btn_title_x.png" alt=""></button>
+    <div class="reset-alert-body confirm-body">
+      <p>是否要重置所選的頁面強化資訊？<br>主要屬性與附加屬性的強化等級全部會重置為0。</p>
+      <div class="actions confirm-actions">
+        <button class="confirm-cancel" value="cancel">取消</button>
+        <button class="confirm-apply" value="reset">確認</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<script src="stat-options.js"></script>
+<script src="rules.js"></script>
+<script>
+  const labels = ['主要屬性', '附加屬性一', '附加屬性二'];
+  const presets = Array.from({ length: 2 }, () => ({
+    options: [statOptions[3], statOptions[4], statOptions[5]],
+    levels: [0, 0, 0],
+  }));
+  let activePreset = 0;
+  let { options, levels } = presets[activePreset];
+  const hostOrigin = location.protocol === 'file:' ? 'null' : location.origin;
+  let muted = false;
+  let resetCount = 0;
+  let skipReset = false;
+  let skipEnhance = false;
+  let receivedSettings = false;
+  const buttonSound = new Audio('audio/BtMouseClick.wav');
+  const reinforceSound = new Audio('audio/HexaCoreEnforcement.wav');
+  buttonSound.preload = reinforceSound.preload = 'auto';
+
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const sounds = new Map([buttonSound, reinforceSound].map(media => [media, {
+    bytes: AudioEngine && location.protocol !== 'file:' ? fetch(media.src)
+      .then(response => response.ok ? response.arrayBuffer() : null).catch(() => null) : null,
+    buffer: null, source: null, pending: false,
+  }]));
+  let soundContext;
+  let soundGain;
+  let soundVolume = .5;
+
+  function unlockSound() {
+    if (!AudioEngine || location.protocol === 'file:' || muted) return;
+    if (!soundContext) {
+      try {
+        soundContext = new AudioEngine();
+      } catch {
+        return;
+      }
+      soundGain = soundContext.createGain();
+      soundGain.gain.value = soundVolume;
+      soundGain.connect(soundContext.destination);
+      for (const [media, sound] of sounds) {
+        sound.bytes.then(bytes => bytes && soundContext.decodeAudioData(bytes)).then(buffer => {
+          sound.buffer = buffer;
+          if (buffer && sound.pending && soundContext.state === 'running') playSound(media);
+        }).catch(() => {});
+      }
+    }
+    if (soundContext.state !== 'running') {
+      soundContext.resume().then(() => {
+        for (const [media, sound] of sounds) {
+          if (sound.pending && sound.buffer) playSound(media);
+        }
+      }).catch(() => {});
+    }
+  }
+
+  document.addEventListener('touchend', unlockSound, {capture: true, passive: true});
+
+  function playSound(sound) {
+    if (muted || soundVolume === 0) return;
+    unlockSound();
+    const effect = sounds.get(sound);
+    if (effect.buffer && soundContext.state === 'running') {
+      effect.pending = false;
+      effect.source?.stop();
+      const source = soundContext.createBufferSource();
+      source.buffer = effect.buffer;
+      source.connect(soundGain);
+      effect.source = source;
+      source.onended = () => { if (effect.source === source) effect.source = null; };
+      source.start();
+      return;
+    }
+    if (sound.currentTime > 0) sound.currentTime = 0;
+    sound.play().catch(() => {
+      if (soundContext) {
+        effect.pending = true;
+        if (effect.buffer && soundContext.state === 'running') playSound(sound);
+      }
+    });
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button && !button.disabled) playSound(buttonSound);
+  }, true);
+
+  let spent = 0;
+  const changeFee = 1204;
+  for (const label of document.querySelectorAll('[data-change-fee]')) {
+    label.textContent = changeFee.toLocaleString('zh-TW');
+  }
+  const resetFee = 1204;
+  const resetMinLevel = 10;
+  const mesoBalance = 1204;
+
+  const dialog = document.querySelector('#confirmation');
+  const enhance = document.querySelector('#enhance');
+  const batch = document.querySelector('#enhance-batch');
+  const rows = document.querySelector('#rows');
+  const reset = document.querySelector('#reset');
+  const result = document.querySelector('#result');
+  const percent = new Intl.NumberFormat('zh-Hant', {style: 'percent', maximumFractionDigits: 1});
+
+  const presetButtons = document.querySelectorAll('.preset-pair .preset');
+  presetButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (activePreset === index) return;
+      activePreset = index;
+      ({ options, levels } = presets[activePreset]);
+      result.textContent = '';
+      render();
+    });
+  });
+
+  function render() {
+    presetButtons.forEach((button, index) => {
+      const selected = index === activePreset;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    const total = levels.reduce((sum, level) => sum + level, 0);
+    const rates = probabilities(levels);
+    document.body.classList.toggle('event-rate-active', hexaEventEnabled && levels[0] >= 5 && levels[0] < 10);
+    if (parent !== window) {
+      parent.postMessage({system:'local-hexa-scene', total, resetCount, spent},
+        hostOrigin === 'null' ? '*' : hostOrigin);
+    }
+    document.querySelector('#total').textContent = '核心等級 ' + total + ' / 20';
+    document.querySelector('#stats-title').textContent = '屬性核心 I (' + total + '/20)';
+    document.querySelector('#spent').textContent = spent.toLocaleString('zh-TW');
+    const fee = fragmentCost(levels[0]);
+    document.querySelector('#meso-balance').textContent = mesoBalance.toLocaleString('zh-TW');
+    document.querySelector('#core-level').textContent = total;
+    document.querySelector('#confirm-core-level').textContent = total;
+    document.querySelector('#footer-cost').textContent = fee;
+    document.querySelector('#abilities').innerHTML = options.map((option, index) => {
+      const level = levels[index];
+      const value = formatStatBonus(option, index, level);
+      return '<div><dt>' + option.prefix + '</dt><dd>' + value + '增加</dd></div>';
+    }).join('');
+    reset.disabled = total < resetMinLevel;
+    enhance.disabled = total >= 20;
+    const batchCount = Math.min(10, 20 - total);
+    batch.disabled = batchCount === 0;
+    batch.querySelector('span').textContent = '×' + batchCount;
+    batch.setAttribute('aria-label', batchCount ? '強化 ' + batchCount + ' 次' : '核心已達上限');
+    enhance.title = enhance.disabled ? '核心已達上限' : '';
+    rows.innerHTML = labels.map((label, index) => {
+      const level = levels[index];
+      const cells = Array.from({length: 10}, (_, cell) =>
+        '<span class="cell" data-level="' + (cell + 1) + '"></span>').join('');
+      return '<article class="row"' + (index ? ' data-sub' : '') + '><img class="stat-icon" src="source-sprites/' + (index ? 'icon_substat' : 'icon_mainstat') + '.png" alt=""><div class="row-head"><strong>' +
+        '<span class="stat-kind">' + (index ? '附加屬性' : '主要屬性') + '</span><span class="stat-option">' + options[index].title + '</span></strong><span class="stat-rate">' + '強化機率：' + percent.format(rates[index]) +
+        '</span></div><div class="bar" style="--fill:' + level * 10 + '%" aria-hidden="true">' + cells + '</div></article>';
+    }).join('');
+  }
+
+  const changeDialog = document.querySelector('#stat-change');
+  const changeRows = document.querySelector('#change-options');
+  const changeConfirm = document.querySelector('#stat-change-confirm');
+  const changeIssue = document.querySelector('#change-issue');
+  const review = document.querySelector('#review-stat-change');
+  let draft = [];
+
+  function checkDraft(ids) {
+    if (ids.includes(null)) return '請分別選擇主要屬性與附加屬性。';
+    return statChangeIssue(ids, 1, [
+      { available: true, slotIndex: 1, options: options.map(option => option.id) },
+    ]);
+  }
+
+  function refreshChangeState() {
+    const issue = checkDraft(draft);
+    changeIssue.textContent = issue;
+    review.disabled = Boolean(issue) && !draft.includes(null);
+  }
+
+  function closeChangeList() {
+    const row = changeRows.querySelector('.list-open');
+    if (!row) return;
+    row.classList.remove('list-open');
+    row.querySelector('.change-picker').setAttribute('aria-expanded', 'false');
+    row.querySelector('.change-list').hidden = true;
+  }
+
+  changeDialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const trigger = changeRows.querySelector('.list-open .change-picker');
+    if (!trigger) return;
+    event.preventDefault();
+    closeChangeList();
+    trigger.focus();
+  });
+
+  document.querySelector('#change-stats').addEventListener('click', () => {
+    draft = labels.map(() => null);
+    changeRows.replaceChildren();
+    for (const [index, label] of labels.entries()) {
+      const statLabel = index === 0 ? label : '附加屬性';
+      const row = document.createElement('div');
+      row.className = 'change-row';
+      const title = document.createElement('span');
+      title.textContent = statLabel;
+      const picker = document.createElement('button');
+      picker.type = 'button';
+      picker.className = 'change-picker';
+      picker.setAttribute('aria-expanded', 'false');
+      const pickerText = document.createElement('span');
+      picker.append(pickerText);
+      const updateSelection = () => {
+        const option = statOptions[draft[index] - 1];
+        pickerText.textContent = option?.title ?? '請選擇屬性。';
+        picker.setAttribute('aria-label', label + '，' + pickerText.textContent);
+      };
+      updateSelection();
+
+      const list = document.createElement('div');
+      list.className = 'change-list';
+      list.id = 'change-list-' + index;
+      list.hidden = true;
+      picker.setAttribute('aria-controls', list.id);
+      const scroll = document.createElement('div');
+      scroll.className = 'change-list-scroll';
+      scroll.setAttribute('role', 'group');
+      scroll.setAttribute('aria-label', label + '選項');
+      for (const option of statOptions) {
+        const entry = document.createElement('button');
+        entry.type = 'button';
+        entry.className = 'change-list-option';
+        entry.textContent = option.title;
+        entry.addEventListener('click', () => {
+          draft[index] = option.id;
+          updateSelection();
+          if (draft.includes(null)) changeIssue.textContent = '';
+          else refreshChangeState();
+          closeChangeList();
+          picker.focus();
+        });
+        scroll.append(entry);
+      }
+      list.append(scroll);
+      picker.addEventListener('click', () => {
+        const wasOpen = !list.hidden;
+        closeChangeList();
+        if (wasOpen) return;
+        for (const [optionIndex, entry] of Array.from(scroll.children).entries()) {
+          entry.disabled = draft.includes(statOptions[optionIndex].id);
+        }
+        row.classList.add('list-open');
+        list.hidden = false;
+        picker.setAttribute('aria-expanded', 'true');
+      });
+
+      let dragStart;
+      scroll.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        dragStart = { y: event.clientY, top: scroll.scrollTop };
+      });
+      scroll.addEventListener('pointermove', event => {
+        if (!dragStart || !(event.buttons & 1)) return;
+        const delta = event.clientY - dragStart.y;
+        if (!scroll.hasPointerCapture(event.pointerId) && Math.abs(delta) < 4) return;
+        scroll.setPointerCapture(event.pointerId);
+        scroll.scrollTop = dragStart.top - delta;
+      });
+      scroll.addEventListener('pointerup', () => { dragStart = undefined; });
+      scroll.addEventListener('pointercancel', () => { dragStart = undefined; });
+      row.append(title, picker, list);
+      changeRows.append(row);
+    }
+    changeIssue.textContent = '';
+    review.disabled = false;
+    changeDialog.showModal();
+  });
+
+  review.addEventListener('click', () => {
+    if (checkDraft(draft)) {
+      refreshChangeState();
+      return;
+    }
+    document.querySelector('#change-comparison').innerHTML = labels.map((label, index) => {
+      const before = options[index];
+      const after = statOptions[draft[index] - 1];
+      const bonus = option => levels[index] === 0 && option.percent ? '0%' : formatStatBonus(option, index, levels[index]);
+      return `<section class="change-compare-row">
+        <div class="change-compare-label"><span>${index === 0 ? label : '附加屬性'}</span><span>${levels[index]}級</span></div>
+        <div class="change-compare-box confirm-cost">
+          <div class="change-compare-before" aria-label="變更前">
+            <span>${before.title}</span><span>${bonus(before)}</span>
+          </div>
+          <img class="change-compare-arrow" src="source-sprites/btn_page_small_blue_2.png" alt="">
+          <div class="change-compare-after" aria-label="變更後">
+            <span>${after.title}</span><span>${bonus(after)}</span>
+          </div>
+        </div>
+      </section>`;
+    }).join('');
+    closeChangeList();
+    changeDialog.close();
+    changeConfirm.returnValue = 'cancel';
+    changeConfirm.showModal();
+    document.querySelector('#change-confirm-title').focus();
+  });
+
+  changeConfirm.addEventListener('close', () => {
+    if (changeConfirm.returnValue !== 'apply') {
+      changeDialog.showModal();
+      return;
+    }
+    const issue = checkDraft(draft);
+    if (issue) {
+      refreshChangeState();
+      changeDialog.showModal();
+      return;
+    }
+    options.splice(0, options.length, ...draft.map(id => statOptions[id - 1]));
+    render();
+    result.textContent = '屬性已變更。';
+  });
+
+  enhance.addEventListener('click', () => {
+    if (enhance.disabled) return;
+    if (skipEnhance) {
+      enhanceCore();
+      return;
+    }
+    const rates = probabilities(levels);
+    document.querySelector('#rates').innerHTML = labels.map((label, index) =>
+      '<div class="confirm-line"><dt class="confirm-stat-label">' +
+      (index ? '附加屬性' : '主要屬性') + '</dt><dd class="confirm-rate"><strong>' +
+      options[index].title + levels[index] + '級</strong><span>強化機率：' +
+      percent.format(rates[index]) + '</span></dd></div>').join('');
+    document.querySelector('#cost').textContent = fragmentCost(levels[0]);
+    dialog.returnValue = 'cancel';
+    dialog.showModal();
+  });
+
+  batch.addEventListener('click', () => {
+    if (!batch.disabled) enhanceCore(Math.min(10, 20 - levels.reduce((sum, level) => sum + level, 0)));
+  });
+
+  function enhanceCore(attempts = 1) {
+    let lastIndex = -1;
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      const index = rollUpgrade(levels);
+      if (index < 0) break;
+      spent += fragmentCost(levels[0]);
+      levels[index]++;
+      lastIndex = index;
+    }
+    if (lastIndex < 0) return;
+    render();
+    const cell = rows.children[lastIndex].querySelector('[data-level="' + levels[lastIndex] + '"]');
+    const flash = document.createElement('span');
+    flash.className = 'stat-active-flash';
+    flash.addEventListener('animationend', () => flash.remove(), { once: true });
+    cell.append(flash);
+    playSound(reinforceSound);
+    result.textContent = labels[lastIndex] + '提升至 ' + levels[lastIndex] + ' 級。';
+  }
+
+  dialog.querySelector('form').addEventListener('submit', event => {
+    if (event.submitter?.value !== 'confirm') return;
+    event.preventDefault();
+    dialog.close('confirm');
+    enhanceCore();
+  });
+
+  const resetDialog = document.querySelector('#stat-reset');
+  const resetConfirm = document.querySelector('#stat-reset-confirm');
+  const reviewReset = document.querySelector('#review-reset');
+
+  reset.addEventListener('click', () => {
+    if (reset.disabled) return;
+    if (skipReset) {
+      applyReset();
+      return;
+    }
+    document.querySelector('#reset-core-level').textContent = levels.reduce((sum, level) => sum + level, 0);
+    document.querySelector('#reset-cost').textContent = resetFee.toLocaleString('zh-TW');
+    document.querySelector('#reset-rates').innerHTML = options.map((option, index) =>
+      '<div class="confirm-line"><dt class="confirm-stat-label">' + (index ? '附加屬性' : '主要屬性') +
+      '</dt><dd class="confirm-rate">' + option.title + levels[index] + '級</dd></div>').join('');
+    reviewReset.disabled = false;
+    resetDialog.showModal();
+  });
+
+  reviewReset.addEventListener('click', () => {
+    if (reset.disabled) return;
+    resetDialog.close();
+    resetConfirm.returnValue = 'cancel';
+    resetConfirm.showModal();
+  });
+
+  resetConfirm.addEventListener('close', () => {
+    if (resetConfirm.returnValue !== 'reset') {
+      resetDialog.showModal();
+      return;
+    }
+    applyReset();
+  });
+
+  function applyReset() {
+    if (reset.disabled) return;
+    levels.fill(0);
+    resetCount++;
+    render();
+    result.textContent = '核心強化等級已重置。';
+  }
+
+  const compactActions = document.querySelector('.stat-actions');
+  const fullActions = document.querySelector('.matrix-panel .actions');
+  const matrixActions = [...fullActions.children];
+
+  const eventNotice = document.getElementById('v-event-notice');
+  document.getElementById('local-hexa-close-notice').addEventListener('click', () => {
+    eventNotice.hidden = true;
+    parent.postMessage({ system: 'local-hexa-scene', noticeClosed: true },
+      hostOrigin === 'null' ? '*' : hostOrigin);
+  });
+
+  addEventListener('message', event => {
+    if (parent === window || event.source !== parent || event.origin !== hostOrigin ||
+        event.data?.system !== 'local-hexa-controls') return;
+    switch (event.data.action) {
+      case 'layout': {
+        const compact = event.data.compact === true;
+        document.body.classList.toggle('hexa-compact-portrait', compact);
+        const destination = compact ? compactActions : fullActions;
+        if (matrixActions[0].parentElement !== destination) destination.append(...matrixActions);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          parent.postMessage({ system: 'local-hexa-scene', layoutReady: compact },
+            hostOrigin === 'null' ? '*' : hostOrigin);
+        }));
+        break;
+      }
+      case 'notice':
+        eventNotice.hidden = event.data.visible !== true;
+        break;
+      case 'settings': {
+        muted = event.data.muted === true;
+        skipReset = event.data.skipReset === true;
+        skipEnhance = event.data.skipEnhance === true;
+        if (Number.isFinite(event.data.volume) && event.data.volume >= 0 && event.data.volume <= 1) {
+          soundVolume = event.data.volume;
+          if (soundGain) soundGain.gain.value = soundVolume;
+          buttonSound.volume = soundVolume;
+          reinforceSound.volume = event.data.volume;
+        }
+        const eventEnabled = event.data.eventEnabled === true;
+        const needsRender = !receivedSettings || eventEnabled !== hexaEventEnabled;
+        receivedSettings = true;
+        hexaEventEnabled = eventEnabled;
+        document.querySelector('.hot-tag').hidden = !hexaEventEnabled;
+        if (muted) {
+          buttonSound.pause();
+          reinforceSound.pause();
+          for (const effect of sounds.values()) {
+            effect.pending = false;
+            effect.source?.stop();
+          }
+        }
+        if (needsRender) render();
+        break;
+      }
+      case 'clearStats':
+        spent = 0;
+        resetCount = 0;
+        render();
+        break;
+    }
+  });
+
+  render();
+</script>
+<script src="button-skin.js"></script>
+</body>
+</html>

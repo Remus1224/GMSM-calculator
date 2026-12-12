@@ -59,7 +59,10 @@
   const content=make('span','site-note-text'+(breathing?' site-note-breath':''));
   // Keep clauses together when they fit; long clauses may still wrap on narrow screens.
   for(const phrase of text.match(/[^，,。；;！？!?]*[，,。；;！？!?]+[）」』】]*|[^，,。；;！？!?]+$/g)||[text]){
-   content.append(make('span','site-note-phrase',phrase));
+   const comma = phrase.endsWith('，');
+   const part = make('span','site-note-phrase',comma ? phrase.slice(0,-1) : phrase);
+   if(comma)part.append(make('span','site-note-comma','，'));
+   content.append(part);
   }
   return content;
  }

@@ -252,7 +252,7 @@
 .glass-theme .site-card.site-summary-card > .liquid_glass-cover {
  background:var(--site-summary-film),var(--crystal-fill);
 }
-.glass-theme .site-summary-inset {
+.glass-theme :is(.site-summary-inset, .site-record-cell) {
  background:var(--site-summary-film),var(--crystal-fill) !important;
 }
 /* Actual error/over-budget feedback keeps its meaning over the summary film. */
@@ -1068,4 +1068,62 @@
         transform: translateY(-50%);
     }
 
+}
+
+/* Compact simulator records use the same rim and spacing as Crystal Treasure Box. */
+.glass-theme .site-record-panel.site-summary-card {
+  --accepted-radius: 14px;
+  border-radius: var(--accepted-radius);
+}
+.glass-theme .site-record-heading {
+  margin: 0 0 12px;
+  font-size: var(--site-settings-stats-size, 14px);
+  font-weight: var(--site-settings-title-weight, 700);
+}
+.glass-theme .site-record-grid {
+  --site-stat-columns: 2;
+  --site-stat-grid-gap: 10px;
+}
+.glass-theme .site-record-cell {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 36px; padding: 4px 12px; box-sizing: border-box;
+  border: 1px solid var(--crystal-border, rgba(255,255,255,.6));
+  border-radius: var(--site-control-radius); box-shadow: inset 0 1px 3px rgba(40,50,85,.06);
+  font-size: 14px;
+}
+.glass-theme .site-record-cell img { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.glass-theme .site-record-cell > .site-stat-value {
+  flex: none; font-size: 20px; font-weight: 700; line-height: 1.2;
+}
+@media (max-width: 620px) {
+  .glass-theme .site-record-heading { margin-bottom: 10px; }
+  .glass-theme .site-record-grid { --site-stat-grid-gap: 8px; }
+  .glass-theme .site-record-cell {
+    gap: 5px; padding-inline: 8px; font-size: 12px;
+  }
+  .glass-theme .site-record-cell img { width: 22px; height: 22px; }
+  .glass-theme .site-record-cell > .site-stat-value { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .glass-theme .site-record-grid { --site-stat-columns: 1; }
+}
+
+/* Square fullscreen controls reuse the neutral glass action material. */
+.glass-theme .site-card.glass-action.site-operation.site-fullscreen-button {
+  --glass-action-fill: var(--crystal-fill);
+  flex: 0 0 44px; z-index: 20; width: 44px; height: 44px !important;
+  min-height: 44px !important; padding: 0 !important;
+  color: var(--site-text); font-size: 25px !important; line-height: 1 !important;
+}
+.glass-theme .site-card.glass-action.site-operation.site-fullscreen-button[hidden] {
+  display: none !important;
+}
+
+/* Simulator event switches share the site's priority gradient. */
+.glass-theme .site-toggle-control.site-event-toggle > .liquid_glass-cover {
+  background: var(--site-primary-fill);
+}
+.glass-theme .site-card.glass-action.site-operation.site-action-compact {
+  flex: none; width: auto; height: 36px !important; min-height: 36px !important;
+  padding: 4px 12px !important;
 }

@@ -75,9 +75,7 @@ button,a { font-family:inherit; touch-action:manipulation; }
 #tab-hexa-visual .v-event-close:focus-visible { outline:2px solid #783c3b; outline-offset:2px; }
 #tab-hexa-visual .v-event-settings { margin-top:20px; }
 .glass-theme #tab-hexa-visual .v-event-settings .site-toggle-control,
-.glass-theme #tab-hexa-visual #v-event-info.site-operation { box-sizing:border-box; height:36px !important; min-height:36px !important; }
 .glass-theme #tab-hexa-visual .v-event-settings .site-toggle-control > .liquid-surface-content { height:100%; min-height:0; padding:4px 10px; }
-.glass-theme #tab-hexa-visual #v-event-info.site-operation { padding:4px 12px !important; }
 @media (min-width:601px) {
     #tab-hexa-visual .visual-container { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:16px; }
     #tab-hexa-visual .visual-container > * { grid-column:1 / -1; min-width:0; }

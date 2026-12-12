@@ -1,116 +1,113 @@
 <!DOCTYPE html>
+
 <html lang="zh-TW" class="site-theme glass-theme">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
 <title>HEXA屬性模擬器｜楓之谷M 也許有用的工具</title>
+
 <meta name="description" content="楓之谷M HEXA屬性模擬器">
+
 <meta property="og:title" content="HEXA屬性模擬器｜楓之谷M 也許有用的工具">
+
 <meta property="og:description" content="楓之谷M HEXA屬性模擬器">
+
 <meta property="og:type" content="website">
+
 <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/hexa-stat/">
+
 <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/hexa-stat/">
+
 <link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
+
 <script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
-<link rel="stylesheet" href="style.css?v=20261201-standalone1">
+
+<link rel="stylesheet" href="style.css?v=event-colors1">
+
 <link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
+
 <link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
-<link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
+
+<link rel="stylesheet" href="../assets/css/site-components.css?v=20261212-event-colors">
+
 <link rel="stylesheet" href="../assets/css/calculator-components.css?v=20261201-hexa-standalone1">
+
 <link rel="stylesheet" href="../assets/css/simulator-settings.css?v=20261201-hexa-standalone1">
-<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261201-hexa-standalone1">
+
+<link rel="stylesheet" href="../assets/css/tool-shell.css?v=20261212-mobile-hint-inset">
+
 <script src="../assets/js/site-analytics.js?v=20261201-hexa-standalone1" data-site-analytics-surface="hexa"></script>
+
+<link rel="stylesheet" href="local-hexa.css?v=event-colors1">
 </head>
+
 <body class="standalone-tool hexa-tool"><main class="container">
+
 <header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">HEXA屬性模擬器</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+
     <div id="tab-hexa-visual" class="hexa-workspace active">
-        <div class="visual-container">
-            <div class="visual-header-top">
-                <div class="v-fragment-text">
-                    <img src="../assets/hexa/icon_靈魂艾爾達斯碎片.png" class="frag-icon" alt="碎片">
-                    累積使用靈魂艾爾達碎片：<span id="v-fragments">0</span>
-                </div>
-            </div>
 
-            <div class="v-core-title">屬性核心I (<span id="v-clicks">0</span>/20)</div>
-
-            <div class="visual-box">
-                <img src="../assets/hexa/icon_HEXA矩陣_紫.png" class="hexa-img" alt="主屬性">
-                <div class="v-content">
-                    <div class="v-header-row">
-                        <div>
-                            <div class="v-title-main">主要屬性</div>
-                            <div class="v-stat-name">最大傷害增加</div>
-                        </div>
-                        <div class="v-prob" id="vprob-a">強化機率：35%</div>
-                    </div>
-                    <div class="v-bar" id="vbar-a"></div>
-                </div>
-            </div>
-
-            <div class="visual-box">
-                <img src="../assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="附屬性">
-                <div class="v-content">
-                    <div class="v-header-row">
-                        <div>
-                            <div class="v-title-sub">附加屬性</div>
-                            <div class="v-stat-name">無視防禦率(%)增加</div>
-                        </div>
-                        <div class="v-prob" id="vprob-b">強化機率：32.5%</div>
-                    </div>
-                    <div class="v-bar" id="vbar-b"></div>
-                </div>
-            </div>
-
-            <div class="visual-box">
-                <img src="../assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="附屬性">
-                <div class="v-content">
-                    <div class="v-header-row">
-                        <div>
-                            <div class="v-title-sub">附加屬性</div>
-                            <div class="v-stat-name">最終傷害(%)增加</div>
-                        </div>
-                        <div class="v-prob" id="vprob-c">強化機率：32.5%</div>
-                    </div>
-                    <div class="v-bar" id="vbar-c"></div>
-                </div>
-            </div>
-
-            <div class="visual-controls">
-                <div class="v-control-group">
-                    <button class="v-btn-reset" id="btn-reset-v" onclick="resetVisual()" disabled style="opacity: 0.5; cursor: not-allowed;">重置</button>
-                    <span class="v-reset-tracker">重製次數：<span id="v-reset-count" style="font-weight:bold; color:#FF9500; font-size:16px;">0</span></span>
-                </div>
-                <div class="v-control-group">
-                    <button class="v-btn-10x" id="btn-enhance-10x" onclick="clickVisualEnhance10x()">強化10次</button>
-                    <button class="v-btn" id="btn-enhance-1" onclick="clickVisualEnhance()">強化</button>
-                </div>
-            </div>
-            <aside class="v-event-notice" id="v-event-notice" hidden aria-labelledby="v-event-title">
-                <button type="button" class="v-event-close" aria-label="關閉活動說明" onclick="toggleVisualHexaEventNotice()">×</button>
-                <h3 id="v-event-title">HEXA屬性主要強化機率增加</h3>
-                <div class="v-event-divider" aria-hidden="true"></div>
-                <p>2087年12月04日12:04~ 2087年12月04日12:04<br>5級以上HEXA主要屬性的強化機率增加20%！</p>
-            </aside>
-
+        <div class="local-hexa-stage-tools site-stage-tools">
+            <button id="local-hexa-fullscreen" type="button" aria-label="全螢幕顯示模擬器" title="全螢幕" class="site-fullscreen-button site-button glass-action site-operation glass-surface site-card site-interactive" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content" aria-hidden="true">⛶</span></button>
+        </div>
+        <div class="local-hexa-stage" aria-busy="true">
+            <span class="local-hexa-loading" role="status">載入模擬器…</span>
+            <iframe id="local-hexa-scene" src="local-runtime/scene.html?v=compact-button-width" width="1282" height="721" title="HEXA 屬性模擬器" allow="autoplay"></iframe>
+            <button id="local-hexa-exit-fullscreen" type="button" aria-label="離開全螢幕" title="離開全螢幕" hidden class="site-fullscreen-button site-button glass-action site-operation glass-surface site-card site-interactive" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content" aria-hidden="true">×</span></button>
         </div>
         <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input v-event-settings"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
+
             <div class="settings-title">
+
                 <span>⚙️ HEXA 屬性模擬器設定</span>
-                <button type="button" class="btn-sound" id="btn-mute-v" onclick="toggleMute()" aria-pressed="false">🔊 音效：開啟</button>
-            </div>
-            <div class="setting-row">
-                <label class="site-toggle-control" for="v-event-enabled"><input type="checkbox" id="v-event-enabled" onchange="toggleVisualHexaEvent()">HEXA屬性加倍活動</label>
-                <button type="button" class="glass-action site-interactive" id="v-event-info" aria-expanded="false" aria-controls="v-event-notice" onclick="toggleVisualHexaEventNotice()">活動介紹</button>
+
+                <div class="local-hexa-volume">
+                    <button type="button" class="btn-sound" id="btn-mute-v" aria-pressed="false">🔊 音效：開啟</button>
+                    <input type="range" id="local-hexa-volume" min="0" max="100" value="50" aria-label="音效音量">
+                    <output id="local-hexa-volume-value" for="local-hexa-volume">50%</output>
+                </div>
+
             </div>
 
-            <button type="button" class="btn-reset-tr" onclick="resetFragments()">清空碎片與重置次數統計</button>
+            <div class="setting-row local-hexa-controls">
+                <div class="local-hexa-control-group">
+                    <label class="site-toggle-control site-event-toggle" for="v-event-enabled"><input type="checkbox" id="v-event-enabled">HEXA屬性加倍活動</label>
+                    <button type="button" class="glass-action site-interactive site-action-compact" id="v-event-info" aria-expanded="false" disabled>活動介紹</button>
+                </div>
+                <div class="local-hexa-control-group">
+                    <label class="site-toggle-control" for="v-skip-reset"><input type="checkbox" id="v-skip-reset">跳過重製彈跳窗</label>
+                    <label class="site-toggle-control" for="v-skip-enhance"><input type="checkbox" id="v-skip-enhance">跳過強化彈跳窗</label>
+                </div>
+            </div>
+            <div class="stats-text site-summary-card site-record-panel glass-surface site-card site-card-info" id="v-reset-stats">
+                <div class="stats-text">
+                    <div class="site-record-heading">累積紀錄</div>
+                    <div class="site-stat-grid site-record-grid">
+                        <div class="site-record-cell"><span>重置次數</span><output class="site-stat-value" id="v-reset-count">0</output></div>
+                        <div class="site-record-cell">
+                            <img src="local-runtime/source-sprites/icon_Solerdapiece.png" alt="">
+                            <output class="site-stat-value" id="v-spent-count" aria-label="累積使用靈魂艾爾達斯碎片">0</output>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn-reset-tr" id="local-hexa-clear-stats">清空碎片與重置次數統計</button>
+
         </div></div>
+
     </div>
 
+
+
 </main>
+
 <script src="../assets/js/glass.js?v=composite-hover2"></script>
-<script src="../assets/js/hexa-rules.js?v=20261201-standalone1"></script>
-<script src="script.js?v=20261202-shared-theme1"></script>
-<script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
+
+<script src="../assets/js/tool-shell.js?v=20261212-mobile-hints"></script>
+<script src="local-hexa.js?v=mobile-hints2"></script>
+
 </body></html>

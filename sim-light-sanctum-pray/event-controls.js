@@ -23,7 +23,7 @@
     const G = window.GMSMGlass;
     if (G) {
         G.decorateControls(toggle.closest('.setting-row'));
-        G.decorateAction(info);
+        G.decorateAction(info, { kind: 'secondary' });
         G.bindWebsiteInteractions(info.closest('.settings-panel'));
     }
 })();

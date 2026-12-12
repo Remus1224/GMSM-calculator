@@ -154,3 +154,8 @@
 /* Entry icon paint and feedback are shared in site-components.css. */
 /* Backup action paint and geometry belong to site-components.css; placement stays local. */
 .glass-theme #tab-home .data-backup-btn.glass-action { --site-card-width:auto; }
+
+/* The two information entries share the top row on desktop. */
+@media (min-width: 601px) {
+ .glass-theme #tab-home :is(.app-card-notice,.app-card-directory) { grid-column: auto; }
+}

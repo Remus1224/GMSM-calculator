@@ -1,0 +1,87 @@
+.hexa-tool > .container { max-width: 1322px; }
+.local-hexa-stage {
+  position: relative; width: 100%; max-width: 1282px; aspect-ratio: 1282 / 721;
+  margin: 0 auto 18px; overflow: hidden; background: #141920;
+}
+.local-hexa-stage iframe {
+  position: absolute; inset: 0 auto auto 0; display: block; border: 0;
+  width: 1282px; height: 721px; transform-origin: left top;
+}
+
+#tab-hexa-visual > .settings-panel { width: 100%; max-width: 1282px; }
+.hexa-tool #tab-hexa-visual .settings-title { flex-wrap: nowrap; }
+.local-hexa-volume {
+  display: flex; align-items: center; gap: 8px;
+  min-width: 0; margin-inline-start: auto;
+}
+.local-hexa-volume > button { order: -1; flex-shrink: 0; white-space: nowrap; }
+.local-hexa-volume::before {
+  content: ""; align-self: stretch; flex: 0 0 2px;
+  margin: 4px 4px 4px 5px; background: rgb(178 187 237 / 20%);
+}
+.local-hexa-volume input { width: 129px; min-width: 40px; margin: 0; accent-color: var(--site-accent); }
+.local-hexa-volume output { flex: 0 0 4ch; text-align: end; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .hexa-tool #tab-hexa-visual .settings-title {
+    flex-direction: column; align-items: stretch; gap: 8px;
+  }
+  .local-hexa-volume { width: 100%; margin-inline-start: 0; }
+  .local-hexa-volume::before { margin-inline: 2px; }
+  .local-hexa-volume input { flex: 1 1 0; width: auto; min-width: 40px; }
+  .local-hexa-volume output { font-size: 12px; }
+}
+.local-hexa-controls { gap: 8px 16px; }
+.local-hexa-control-group {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  max-width: 100%;
+}
+.local-hexa-control-group > * { white-space: nowrap; }
+
+/* Match the Crystal Treasure Box record section within HEXA settings. */
+#v-reset-stats { margin: 14px 0 0; padding: 16px; }
+@media (max-width: 620px) {
+  #v-reset-stats { margin-top: 12px; padding: 12px; }
+}
+.local-hexa-stage-tools {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 12px auto;
+}
+.local-hexa-stage-tools .site-tool-notices {
+  flex: none; max-width: calc(100% - 56px); margin: 0;
+}
+@media (max-width: 620px) {
+  .local-hexa-stage-tools { gap: 8px; }
+  .local-hexa-stage-tools .site-note-phrase { display: block; }
+}
+.local-hexa-stage:is(:fullscreen, .hexa-fullscreen-fallback) {
+  position: fixed; inset: 0; z-index: 100000;
+  width: 100%; height: 100dvh; max-width: none; margin: 0;
+}
+.local-hexa-stage:is(:fullscreen, .hexa-fullscreen-fallback) iframe {
+  left: 50%; top: 50%;
+}
+#local-hexa-exit-fullscreen {
+  position: absolute; top: max(4px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 1;
+}
+html.hexa-fullscreen-active, html.hexa-fullscreen-active body { overflow: hidden; overscroll-behavior: none; }
+
+.local-hexa-stage.hexa-stage-portrait { aspect-ratio: 735 / 633; }
+.local-hexa-stage.hexa-stage-portrait { overflow: clip; }
+
+.local-hexa-stage[aria-busy="true"] iframe { visibility: hidden; }
+.local-hexa-stage:not([aria-busy="true"]) .local-hexa-loading { display: none; }
+.local-hexa-loading {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #c6d3e4; font-size: 14px;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .local-hexa-stage { aspect-ratio: 735 / 633; }
+}
+
+/* Safari samples fixed surfaces touching its browser bars for their tint. */
+.site-theme:has(> body.hexa-tool),
+.hexa-tool .local-hexa-stage.hexa-fullscreen-fallback {
+  background-color: var(--site-background-base);
+}
+.local-hexa-notice-emphasis { color: var(--site-notice-critical); }

@@ -36,7 +36,17 @@
         if (active) window.scrollTo(0,0); else window.requestAnimationFrame(()=>window.scrollTo(0,fakeFullscreenReturnY));
         updateFullscreenLabel(); requestAnimationFrame(reflowStage); window.setTimeout(reflowStage,80); window.setTimeout(reflowStage,250);
     }
-    function updateFullscreenLabel() { if (!fullscreenToggle) return; const active=isFullscreen(); fullscreenToggle.textContent=active?'離開全螢幕':'全螢幕'; fullscreenToggle.setAttribute('aria-label',active?'離開全螢幕':'全螢幕顯示模擬器'); }
+    const stageTools = document.getElementById('pray-stage-tools');
+    function updateFullscreenLabel() {
+        if (!fullscreenToggle) return;
+        const active = isFullscreen();
+        const holder = active ? stageHost : stageTools;
+        if (fullscreenToggle.parentElement !== holder) holder.append(fullscreenToggle);
+        fullscreenToggle.querySelector('.liquid-surface-content').textContent = active ? '×' : '⛶';
+        const label = active ? '離開全螢幕' : '全螢幕顯示模擬器';
+        fullscreenToggle.setAttribute('aria-label', label);
+        fullscreenToggle.title = label;
+    }
     async function toggleFullscreen() {
         if (!stageHost) return;
         try {
@@ -84,5 +94,13 @@
     if(simulatorFrame&&stageHost){simulatorFrame.addEventListener('load',()=>{stageHost.classList.add('is-loaded');reflowStage();startHandshake()});startHandshake()}
     window.addEventListener('resize',reflowStage,{passive:true});window.addEventListener('orientationchange',()=>setTimeout(reflowStage,50),{passive:true});window.visualViewport?.addEventListener('resize',reflowStage,{passive:true});
     document.addEventListener('fullscreenchange',()=>{updateFullscreenLabel();requestAnimationFrame(reflowStage);window.setTimeout(reflowStage,80)});document.addEventListener('webkitfullscreenchange',()=>{updateFullscreenLabel();requestAnimationFrame(reflowStage);window.setTimeout(reflowStage,80)});
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isFakeFullscreen()) setFakeFullscreen(false);
+    });
+    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => {
+        const notice = document.querySelector('main > .site-tool-notices');
+        if (notice && stageTools) stageTools.prepend(notice);
+        reflowStage();
+    }));
     updateFullscreenLabel();requestAnimationFrame(reflowStage);requestAnimationFrame(fitConsumptionValues);
 })();

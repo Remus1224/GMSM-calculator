@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
  document.querySelectorAll('#tab-home .app-card').forEach(card=>{
   card.classList.add('site-entry','site-menu-entry');
   card.classList.toggle('site-menu-entry-has-badge',card.classList.contains('app-card-has-badge'));
-  card.classList.toggle('site-menu-entry-banner',card.classList.contains('app-card-notice'));
+  card.classList.toggle('site-menu-entry-banner',card.matches('.app-card-notice,.app-card-directory'));
   card.querySelector('.app-info')?.classList.add('site-entry-copy');
   card.querySelector('.app-icon')?.classList.add('site-entry-icon');
   card.querySelector('.app-title')?.classList.add('site-entry-title');
