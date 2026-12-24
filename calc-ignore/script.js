@@ -75,6 +75,12 @@ function toggleIgnoreSign(equip) {
 function calculateIgnore() {
     const items = [], other = [], combined = [], removals = [];
     let inputError = '';
+    const sourceFields = new Map();
+    function trackSource(raw, field) {
+        if (!raw || !field) return;
+        if (!sourceFields.has(raw)) sourceFields.set(raw, []);
+        sourceFields.get(raw).push(field);
+    }
 
     // Parts.EType 升序。同類墜飾以本次面板實測順序作為固定近似。
     const first = ['帽子','套服','手套','鞋子','護肩','腰帶','披風','指揮官力量耳環',
@@ -97,6 +103,7 @@ function calculateIgnore() {
     order.forEach(equip => {
         const input = document.getElementById('input-' + equip);
         if (!input) return;
+        input.classList?.remove('ignore-conflict');
         if (equip.startsWith('預留')) syncIgnoreSignToggle(input);
         const text = input.value.trim().replace(/[−－]/g, '-').replace(/＋/g, '+');
         // 單獨的正負號視為尚未輸入完成，方便手機先切換符號再輸入數字。
@@ -118,6 +125,7 @@ function calculateIgnore() {
             if (equip.startsWith('預留') && raw) removals.push(raw);
             return;
         }
+        trackSource(raw, input);
         if (equip === 'HEXA屬性' || equip === '群星共振') {
             groupNames.push(equip);
             combined.push(raw);
@@ -134,6 +142,10 @@ function calculateIgnore() {
     const arcaneVal = arcaneElem ? parseFloat(arcaneElem.value) : 0;
     groupNames.push("航海師", "神秘冥界");
     combined.push(absolabVal * 1000, arcaneVal * 1000);
+    for (const radio of [absolabElem, arcaneElem]) {
+        trackSource(Number(radio?.value) * 1000, radio);
+    }
+    document.querySelectorAll?.('input[type="radio"].ignore-conflict').forEach(el => el.classList.remove('ignore-conflict'));
     const sources = [...items, ...other];
     // 預留欄沒有來源名稱。只移除唯一匹配，避免跨組誤扣。
     const unmatched = [];
@@ -141,6 +153,10 @@ function calculateIgnore() {
     for (const raw of removals) {
         const matches = [...sources, ...combined].filter(value => value === raw).length;
         if (matches > 1 || removed.has(raw)) {
+            if (matches > 1 && !inputError) {
+                for (const field of sourceFields.get(raw)) field.classList?.add('ignore-conflict');
+                inputError = `找到 ${matches} 個 ${pct(raw)} 的無視防禦來源，無法判斷要移除哪一項。請先清空預留欄的負數，再清空要移除的紅框欄位或調整套組。`;
+            }
             inputError ||= '請清空對應欄位或調整套組';
             break;
         }

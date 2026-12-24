@@ -53,6 +53,23 @@ for(const name of vm.runInContext('equipments',ctx)){
   const id='input-'+name;
   fields.set(id,{id,type:'text',value:'',parentElement:{querySelector:()=>null}});
 }
+const marked = new Set();
+for (const field of [...fields.values(), ...radios]) {
+  field.classList = {
+    add(name){ if(name==='ignore-conflict') marked.add(field); },
+    remove(name){ if(name==='ignore-conflict') marked.delete(field); }
+  };
+}
+ctx.document.querySelectorAll = () => [...marked].filter(field=>radios.includes(field));
+assert(Number.isNaN(run({帽子:4,套服:4,鞋子:4,腰帶:4,HEXA屬性:4,預留1:-4},0,12)));
+assert.match(result.innerText,/找到 5 個 4%/);
+assert.deepEqual(marked,new Set(['帽子','套服','鞋子','腰帶','HEXA屬性'].map(key=>fields.get('input-'+key))));
+assert(Number.isNaN(run({帽子:4,預留2:-4},0,4)));
+assert.equal(marked.size,2);
+assert(marked.has(radios.find(r=>r.name==='arcane' && r.checked)));
+assert.equal(run({帽子:4,預留2:-4}),0);
+assert.equal(marked.size,0);
+
 function run(values,absolab=0,arcane=0){
   ctx.clearIgnore();
   for(const [key,value] of Object.entries(values)){
@@ -141,6 +158,6 @@ const start=source.indexOf('const equipCategories =');
 const end=source.indexOf('function getPersistedCalculatorControls(');
 assert(start>=0 && end>start);
 assert.equal(crypto.createHash('sha256').update(source.slice(start,end).trim()).digest('hex'),
-  '3129703eb3695113e8b6057a89fc400001374e8211e3f5d1a3aa018fb7e83b7d',
+  '5939bf568fed2e771875b53a1fc2d00f46410997918033739e87c884fbc9a0c7',
   'Review ignore calculation changes against measured panel values');
 console.log('PASS ignore standalone: '+cases.length+' measured panels, source removal, validation, legacy saves, reset, menu and backup');

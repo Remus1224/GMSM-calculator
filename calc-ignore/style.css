@@ -344,3 +344,16 @@ button,input,select,a { font-family:inherit; }
 .glass-theme #tab-ignore :is(.absolab-group,.arcane-group) .site-radio-option,
 .glass-theme #tab-ignore :is(.absolab-group,.arcane-group) .site-radio-option > .liquid-surface-content,
 .glass-theme #tab-ignore :is(.absolab-group,.arcane-group) .site-radio-text {width:100%;}
+
+/* 預留欄無法唯一對應時，框出可移除的來源。 */
+#tab-ignore input.ignore-conflict:not([type="radio"]),
+#tab-ignore .site-radio-option input.ignore-conflict:checked + .site-radio-text {
+    outline: 2px solid #e63946 !important;
+    outline-offset: -2px;
+}
+#tab-ignore:has(.ignore-conflict) #result-ignore {
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+}
