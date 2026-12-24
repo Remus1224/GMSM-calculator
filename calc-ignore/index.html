@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/calc-ignore/">
 <link rel="icon" href="../assets/site/icon_尼尼葉.png" type="image/png">
 <script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
-<link rel="stylesheet" href="style.css?v=20261202-standalone1">
+<link rel="stylesheet" href="style.css?v=20261225-ignore12">
 <link rel="stylesheet" href="../assets/css/site-theme.css?v=20261201-hexa-standalone1">
 <link rel="stylesheet" href="../assets/css/glass.css?v=20261201-hexa-standalone1">
 <link rel="stylesheet" href="../assets/css/site-components.css?v=20261201-hexa-standalone1">
@@ -29,6 +29,10 @@
                 <div class="section-title ignore-input-header">
                     <span class="ignore-input-title">自訂數值輸入區</span>
                     <span class="ignore-input-notice site-note-glow-breath"><span class="ignore-input-notice-icon" aria-hidden="true">i</span><span>雙排星火無視請先自行加總</span></span>
+                </div>
+                <div id="ignore-legacy-notice" class="site-summary-inset" hidden>
+                    <span role="status">已保留舊版負數，標示「原值」的欄位不計入總無視。要反推扣除，請在「預留」欄輸入負數。修改該欄或清除重置會移除原值。</span>
+                    <button type="button" class="site-button">知道了</button>
                 </div>
                 <div class="grid-container" id="equip-grid" style="flex: 1; margin-top: 10px;"></div>
             </div>
@@ -81,18 +85,26 @@
                 <div class="ignore-result-surface"><div class="result-box result-gradient" id="result-ignore" aria-live="polite">總無視防禦：0.00%</div></div>
 
                 <button onclick="clearIgnore()" class="btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">清除重置</span></button>
-                <aside class="ignore-bug-notice" aria-labelledby="ignore-bug-title">
-                    <strong id="ignore-bug-title">⚠ HEXA 無視防禦已知 BUG</strong>
-                    <p>依目前實測，納入 HEXA 屬性的無視防禦後，本計算機結果可能與遊戲內面板出現小幅差異。（遊戲版本2026/06，測試）</p>
-                </aside>
             </div>
         </div>
+        <details class="ignore-guide site-summary-inset">
+            <summary class="site-button-text">無視防禦怎麼算？</summary>
+            <div class="ignore-explanation">
+                <p><strong>一般乘法公式</strong>　1 − (1 − 既有無視) × (1 − 新增無視)</p>
+                <p>每一步都帶入上一列的遊戲結果。點選來源，查看遊戲如何捨去小數。</p>
+                <p>依序計算裝備、活動和預留欄，最後將兩套裝、HEXA 屬性與群星共振加總後一起計算。</p>
+                <div class="ignore-step-head"><span>來源</span><span>代入目前數值</span><span>一般乘法</span><span>遊戲結果</span></div>
+                <div id="ignore-steps"></div>
+            </div>
+            <p>想看卸下裝備後的結果，清空該欄即可。預留欄輸入負值會移除唯一相符的來源，找不到時則反推估算。</p>
+            <p class="ignore-precision">面板只顯示到小數點後兩位。逐步取整時，裝備結算順序不同可能讓結果與遊戲面板相差 0.01 個百分點。</p>
+        </details>
     </div>
 
 
 </main>
 <script src="../assets/js/glass.js?v=composite-hover2"></script>
-<script src="controls.js?v=20261202-standalone1"></script>
-<script src="script.js?v=20261202-standalone1"></script>
+<script src="controls.js?v=20261221-ignore10"></script>
+<script src="script.js?v=20261225-ignore12"></script>
 <script src="../assets/js/tool-shell.js?v=20261005-shared-cleanup3"></script>
 </body></html>
