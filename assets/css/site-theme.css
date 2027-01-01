@@ -142,3 +142,27 @@
   background-image:var(--site-mobile-atmosphere); background-repeat:no-repeat;
  }
 }
+
+/* Paint the same atmosphere on the root canvas behind the mobile viewport. */
+@media (max-width: 820px) and (orientation: portrait), (hover: none) and (pointer: coarse) {
+ .site-theme.site-mobile-canvas {
+  background-color:var(--site-background-base);
+  --site-canvas-atmosphere:var(--site-mobile-atmosphere,var(--site-wide-atmosphere));
+  background-image:
+   linear-gradient(to bottom,var(--site-background-base),transparent 80px),
+   var(--site-canvas-atmosphere);
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+ }
+ .site-theme.site-mobile-canvas[data-theme="dark"] {
+  --site-canvas-atmosphere:var(--site-night-atmosphere);
+ }
+ .site-theme.site-mobile-canvas > body {
+  background-color:transparent;
+  background-image:none;
+ }
+ .site-theme.site-mobile-canvas > body::before {
+  content:none;
+ }
+}

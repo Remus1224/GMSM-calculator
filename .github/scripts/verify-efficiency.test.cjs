@@ -887,7 +887,7 @@ for (const width of requested ? [Number(requested)] : widths) test('Efficiency /
     const source=()=>p.getAttribute('#characterOriginalImageLink','href');
     const prepare=async()=>{
       await p.evaluate(async state=>{
-        const blob=await (await fetch('battle-share-example.png')).blob();
+        const blob=await (await fetch('assets/battle-share-example.png')).blob();
         const img=new Image();img.src=URL.createObjectURL(blob);await img.decode();
         await GMSMPlayerStateBridgeV01.importState(state,{ability:{id:'original',blob,img}});
         URL.revokeObjectURL(img.src);
@@ -917,9 +917,9 @@ for (const width of requested ? [Number(requested)] : widths) test('Efficiency /
       assert.equal(await p.isVisible('#gmsmBossCapResults'),false);
       await p.click('button[data-gmsm-view=compare]');
     };
-    const send=async kind=>kind==='upload'?p.setInputFiles('#fileInput',{name:'new.png',mimeType:'image/png',buffer:await (await p.request.get(new URL('battle-stable-example.png',url).href)).body()}):p.evaluate(async kind=>{
+    const send=async kind=>kind==='upload'?p.setInputFiles('#fileInput',{name:'new.png',mimeType:'image/png',buffer:await (await p.request.get(new URL('assets/battle-stable-example.png',url).href)).body()}):p.evaluate(async kind=>{
       const data=new DataTransfer();
-      const blob=await (await fetch('battle-stable-example.png')).blob();
+      const blob=await (await fetch('assets/battle-stable-example.png')).blob();
       data.items.add(new File([blob],'new.png',{type:'image/png'}));
       if(kind==='drop'){
         document.querySelector('#dropZone').dispatchEvent(new DragEvent('drop',{dataTransfer:data,bubbles:true,cancelable:true}));
@@ -1008,7 +1008,7 @@ for (const width of requested ? [Number(requested)] : widths) test('Efficiency /
     await p.click('button[data-gmsm-view=compare]');
     await restore(base);await flush(p);
     const send=()=>p.setInputFiles('#fileInput',{name:'new.png',mimeType:'image/png',buffer:png});
-    const png=await (await p.request.get(new URL('battle-stable-example.png',url).href)).body();
+    const png=await (await p.request.get(new URL('assets/battle-stable-example.png',url).href)).body();
     await send();await p.waitForSelector('#recognizeBtn:enabled');
     await flush(p);
     const read=()=>p.evaluate(async()=>{
@@ -1124,7 +1124,7 @@ for (const width of requested ? [Number(requested)] : widths) test('Efficiency /
     await checkTrialLock(false);
   });
   // Inject only the worker's text. Use the production parser, UI and IndexedDB.
-  const samplePng=await (await p.request.get(new URL('battle-stable-example.png',url).href)).body();
+  const samplePng=await (await p.request.get(new URL('assets/battle-stable-example.png',url).href)).body();
   const startReplacement=async()=>{
     await p.reload();await ready();await restore(base);await flush(p);
     await checkSetup(false);

@@ -1,3 +1,14 @@
+/* Keep focus on editable fields from resizing the page in iOS Safari. */
+@layer mobileInputFocus {
+  @media (max-width: 820px), (hover: none) and (pointer: coarse) {
+    #gmsm-efficiency-calculator :is(
+      input:not([readonly]):not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"], [type="button"]),
+      select, textarea:not([readonly])
+    ) {
+      font-size: 16px !important;
+    }
+  }
+}
 
 html.gmsm-site-preview #gmsm-efficiency-calculator {
   --gmsm-surface: var(--site-button);
