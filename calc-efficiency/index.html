@@ -1099,21 +1099,26 @@
         </section>
         <section class="gmsm-boss-cap" aria-labelledby="gmsmBossCapTitle">
           <div class="gmsm-boss-cap-heading">
-          <h3 id="gmsmBossCapTitle">對 BOSS 的單擊上限試算</h3>
+          <h3 id="gmsmBossCapTitle">對 BOSS 的有效單擊上限</h3>
           <div class="gmsm-boss-cap-target" aria-live="polite">目前 BOSS <strong id="gmsmBossCapTarget">尚未選擇</strong></div>
           </div>
           <p class="gmsm-boss-cap-field-note"><strong class="site-tool-notice" data-severity="critical">單擊上限依角色面板估算，實際上限可能略有差異。</strong></p>
-<p class="gmsm-boss-cap-field-note">有效單擊上限 ≈ 面板最大傷害 × 防禦後倍率。下方各列分別對應不同的技能無視與破壞防具條件。</p>
+<p class="gmsm-boss-cap-field-note">有效單擊上限 ≈ 面板最大傷害 × 防禦後倍率。這是每一擊最多能顯示的傷害。若提高角色面板的最大傷害，同樣防禦條件下的上限也會提高。下方各列分別對應不同的技能無視與破壞防具條件。</p>
           <p id="gmsmBossCapStatus" role="status"></p>
           <dl id="gmsmBossCapResults" class="site-stat-grid site-record-grid gmsm-info-cards" aria-live="polite" hidden>
             <div class="site-record-cell site-summary-card"><dt>一般攻擊（無額外無視）</dt><dd class="site-stat-value" id="gmsmBossCapCurrent">—</dd></div>
             <div class="site-record-cell site-summary-card"><dt>技能額外無視</dt><dd class="site-stat-value" id="gmsmBossCapWithSkill">—</dd></div>
             <div class="site-record-cell site-summary-card"><dt>技能額外無視＋破壞防具</dt><dd class="site-stat-value" id="gmsmBossCapWithArmor">—</dd></div>
           </dl>
+          <p class="gmsm-boss-cap-field-note"><strong>這招還會打頂嗎？</strong> 把戰鬥分析中同一招的「最高一擊」和對應條件的上限比較。如果已經打頂，這筆紀錄只能確認它碰到目前的上限。</p>
           <div class="gmsm-boss-cap-disclosures">
           <details class="gmsm-upgrade-formulas gmsm-boss-cap-explanation">
             <summary class="site-button">傷害上限說明</summary>
             <div class="gmsm-upgrade-formula-content">
+              <section class="gmsm-cap-explanation-part">
+              <h4>提高上限後，這招還會打頂嗎？</h4>
+              <p>假設目前上限是 1 億，技能最高一擊也顯示 1 億。把上限提高到 1.2 億後，同一招可能打出 1.05 億，也可能碰到 1.2 億的新上限。這兩種情況在原本的戰鬥分析都只會顯示 1 億。</p>
+              </section>
               <section class="gmsm-cap-explanation-part">
               <h4>為什麼打王時的上限會變低？</h4>
               <p>打王時，BOSS 會擋掉一部分傷害。<br>你的無視防禦越高，BOSS 能擋掉的傷害就越少，所以更容易接近面板最大傷害。</p>
