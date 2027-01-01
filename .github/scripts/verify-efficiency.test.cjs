@@ -1119,8 +1119,11 @@ for (const width of requested ? [Number(requested)] : widths) test('Efficiency /
     await restore(base);await wait();await tab('ied');
     await reset('#gmsmAdvancedDirect [data-reset-character]');
     await restore(base);await wait();await p.click('[data-ux-character-reupload]');
+    await checkSetup(true);await p.locator('#clearBtn').waitFor({state:'visible',timeout:4000});
     await press('#clearBtn',false);await p.click('#cancelCharacterReplacement');await checkCap(800927699);
-    await p.click('[data-ux-character-reupload]');await reset('#clearBtn');
+    await p.click('[data-ux-character-reupload]');
+    await checkSetup(true);await p.locator('#clearBtn').waitFor({state:'visible',timeout:4000});
+    await reset('#clearBtn');
     await checkTrialLock(false);
   });
   // Inject only the worker's text. Use the production parser, UI and IndexedDB.
