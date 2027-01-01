@@ -1,0 +1,1377 @@
+#gmsm-efficiency-calculator [data-ux-battle-add-row] { display: none; }
+/* UX2-R6.21: Battle presentation only. Keep mobile and Compare layouts intact. */
+.gmsm-battle-context { display: none; }
+.gmsm-screenshot-language-note { display: none; }
+#gmsm-efficiency-calculator [data-ux-battle-reset] { display: none; }
+
+.ux-battle-name-notice[hidden] { display: none !important; }
+#gmsm-efficiency-calculator #uxBattleSection .ux-battle-advanced-suite[hidden] { display: none !important; }
+#gmsm-efficiency-calculator #uxBattleSection:not(.ux-battle-diagnostic-mode) :is(.ux-battle-diagnostics,.ux-battle-pair-comparison,.manual-calibration,.ux-battle-source,.battle-dev-tools) { display: none !important; }
+#gmsm-efficiency-calculator #uxBattleSection:not(.ux-battle-diagnostic-mode) .ux-battle-preview-details :is(#battleDebugPanel,#battleNameDebugPanel) { display: none !important; }
+#gmsm-efficiency-calculator #uxBattleSection:not(.ux-battle-diagnostic-mode) :is(.ux-battle-data-management,.ux-battle-evidence-details) > summary { display: none !important; }
+.ux-battle-name-notice { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; color: #a65b00; font-size: 12px; }
+.ux-battle-name-notice button, .ux-battle-name-review-tag { border: 1px solid #ddb77e; border-radius: 7px; background: #fff6e5; color: #925000; cursor: pointer; padding: 4px 7px; font-size: 11px; white-space: nowrap; }
+.ux-battle-name-notice button:focus-visible, .ux-battle-name-review-tag:focus-visible { outline: 2px solid var(--ux4-accent); outline-offset: 2px; }
+@media (min-width: 701px) {
+  #gmsm-efficiency-calculator #uxBattleSection:not(.ux-battle-diagnostic-mode) .ux-battle-data-management { border: 0; padding: 0; background: transparent; }
+  #gmsm-efficiency-calculator #uxBattleSection:not(.ux-battle-diagnostic-mode) .ux-battle-evidence-details { margin: 0 !important; border: 0 !important; padding: 0 !important; background: transparent !important; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-advanced-body { display: grid; gap: 10px; }
+  #gmsm-efficiency-calculator #uxBattleSection :is(.ux-battle-data-management,.ux-battle-diagnostics) { border: 1px solid var(--ux4-line); border-radius: 10px; padding: 10px 12px; background: var(--ux4-surface); }
+  #gmsm-efficiency-calculator #uxBattleSection :is(.ux-battle-data-management,.ux-battle-diagnostics) > summary { font-size: 13px; font-weight: 700; color: var(--ux4-text); cursor: pointer; }
+  #gmsm-efficiency-calculator #uxBattleSection :is(.ux-battle-data-management,.ux-battle-diagnostics):not([open]) > :not(summary) { display: none !important; }
+  #gmsm-efficiency-calculator #uxBattleSection :is(.ux-battle-management-body,.ux-battle-diagnostics-body) { display: grid; gap: 8px; margin-top: 10px; min-width: 0; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-advanced-help { margin: 8px 0; color: var(--ux4-muted); font-size: 12px; line-height: 1.6; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-pair-status { margin: 10px 0; font-size: 12px; line-height: 1.6; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-pair-status[data-state="ok"] { color: #148453; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-pair-status[data-state="danger"] { color: #c43b4d; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-pair-comparison #battleDualSummary :is(.battle-dual-pairing-note,.battle-dual-summary-title) { display: none !important; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-preview-details #battlePreviewWrap { display: none !important; }
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-needed-details li { margin: 6px 0; font-size: 12px; line-height: 1.6; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-name-notice { flex: 1 1 170px; margin: 0 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-skill { flex-wrap: wrap; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-name-review-tag { flex: 0 0 auto; padding: 3px 6px; font-size: 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-manual-skill-picker { grid-column: 1 / span 2 !important; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-manual-skill-picker select { width: 100% !important; min-width: 0; height: 32px !important; padding: 5px 8px !important; font-size: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor[data-manual-skill-mode="database"] label:has([data-mb-name]) { display: none !important; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--ux4-soft); color: var(--ux4-text); font-size: 12px; line-height: 1.6; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-note > div:first-child { flex: 1; min-width: 0; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-note strong { display: block; font-size: 12px; margin: 0; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-note span { color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-actions { display: flex; align-items: flex-start; justify-content: flex-end; gap: 8px; flex: 0 0 auto; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-more { flex: 0 1 auto; min-width: 0; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-more p { margin: 12px 0 0; overflow-wrap: anywhere; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-more p b { display: block; margin-bottom: 4px; color: var(--ux4-text); }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-note:has(details[open]) > div:first-child { flex-basis: 100%; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-actions:has(details[open]), #gmsm-efficiency-calculator .gmsm-screenshot-language-more[open] { flex: 1 1 100%; }
+  #gmsm-efficiency-calculator .gmsm-screenshot-language-actions button { flex: 0 0 auto; min-height: 32px; margin: 0; white-space: nowrap; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection {
+    --battle-grid: minmax(190px,1.6fr) 64px repeat(4,minmax(82px,.85fr)) 54px 50px minmax(108px,1fr) 58px;
+    --battle-surface: var(--ux4-surface);
+    --battle-input: var(--ux4-raised);
+    --battle-head: var(--ux4-soft);
+    --battle-line: var(--ux4-line);
+    padding: 20px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection > .ux-workspace-heading {
+    margin-bottom: 12px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload {
+    margin: 0 0 14px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .gmsm-battle-context {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 0 0 12px;
+    color: var(--ux4-muted);
+    font-size: 12px;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-context label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    color: var(--ux4-text);
+    font-weight: 600;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #gmsmBattleJobSelect {
+    width: 190px;
+    min-height: 36px !important;
+    height: 36px !important;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--battle-line);
+    border-radius: 9px;
+    background: var(--battle-input);
+    color: var(--ux4-text);
+    font-size: 13px;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-upload-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 12px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-drop-zone {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+    align-content: start;
+    gap: 6px;
+    min-height: 112px !important;
+    padding: 10px 14px !important;
+    border: 1px solid var(--battle-line) !important;
+    border-radius: 12px !important;
+    background: var(--battle-surface) !important;
+    color: var(--ux4-text);
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .gmsm-battle-burst-zone {
+    border-color: var(--ux4-line-strong) !important;
+    background: linear-gradient(135deg,var(--ux4-accent-soft),var(--ux4-soft)) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-step {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: max-content !important;
+    min-width: 38px !important;
+    height: 22px !important;
+    padding: 2px 7px !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-drop-zone strong {
+    font-size: 15px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-drop-zone > span:not(.battle-pair-step),
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-drop-zone > small {
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5;
+    color: var(--ux4-muted);
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin: 8px 0 6px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-actions > button {
+    flex: 0 0 auto !important;
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairAnalyzeBtn {
+    background: linear-gradient(135deg,var(--btn-grad-1,#9ceafe),var(--btn-grad-2,#c88ddd)) !important;
+    color: var(--btn-text,#1d1d1f) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairStatus.neutral {
+    margin: 8px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--ux4-muted);
+    font-size: 12px;
+    text-align: left !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .gmsm-manual-entry {
+    width: auto !important;
+    min-height: 30px !important;
+    margin-top: 2px !important;
+    padding: 5px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ux4-accent) !important;
+    font-size: 12px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip[hidden],
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-view[hidden] {
+    display: none !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-view:not([hidden]) {
+    display: block !important;
+    background: var(--battle-surface) !important;
+    border-color: var(--battle-line) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip {
+    grid-template-columns: .7fr .85fr 1.25fr 1fr .6fr 1.2fr !important;
+    margin: 0 0 12px !important;
+    border-color: var(--battle-line) !important;
+    background: var(--battle-surface) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip > span {
+    min-height: 62px !important;
+    padding: 11px 13px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip b {
+    font-variant-numeric: tabular-nums;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-skill-table {
+    max-height: none;
+    overflow: visible !important;
+    scrollbar-gutter: auto;
+    border-color: var(--battle-line) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-table { min-width: 920px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-head,
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-row {
+    grid-template-columns: var(--battle-grid) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    min-height: 38px;
+    background: var(--battle-head) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-row {
+    min-height: 44px;
+    background: var(--battle-surface) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-head > span,
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-row > * {
+    padding: 7px 6px;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-compact-head,.ux-battle-compact-row) > :nth-child(n+2):nth-child(-n+8) { text-align: right; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-compact-row .ux-battle-cap-pill {
+    justify-self: center;
+    max-width: none;
+    width: 100%;
+    white-space: normal;
+    font-size: 10px !important;
+    line-height: 1.4;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-edit-cell { text-align: center; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-row-edit {
+    min-height: 32px !important;
+    font-size: 11px !important;
+    border: 1px solid var(--battle-line) !important;
+    border-radius: 8px !important;
+    background: var(--battle-input) !important;
+    color: var(--ux4-accent) !important;
+    box-shadow: none !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(button,select,input):focus-visible {
+    outline: 2px solid var(--ux4-accent) !important;
+    outline-offset: 2px;
+  }
+
+  /* Session entry must expose the runtime header/add control, while row correction stays focused. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .manual-battle-editor {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr)) auto;
+    align-items: end;
+    gap: 10px;
+    padding: 14px !important;
+    background: var(--battle-surface) !important;
+    color: var(--ux4-text);
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .manual-battle-editor > b { grid-column: 1 / -1; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .manual-battle-editor label { display: grid; gap: 5px; font-size: 12px; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .manual-battle-editor :is(input,select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 9px;
+    border: 1px solid var(--battle-line);
+    background: var(--battle-input);
+    color: var(--ux4-text);
+    font-size: 13px;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .battle-row:not(.manual-battle-editor) {
+    display: block !important;
+    padding: 12px !important;
+    background: var(--battle-surface) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] :is(.battle-row-side,.battle-row-details,.battle-row-meta,.battle-row-primary-metrics) { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 10px;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor label { display: grid; gap: 5px; min-width: 0; font-size: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor label:has([data-mb-name]) { grid-column: 1 / -1; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] :is(label:has([data-mb-canonical]),[data-mb-clear]) { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing .manual-battle-row-editor input {
+    width: 100% !important;
+    min-width: 0;
+    background: var(--battle-input) !important;
+    color: var(--ux4-text) !important;
+    border-color: var(--battle-line) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection > .ux-battle-rows-details.ux-editing {
+    display: block !important;
+    visibility: visible !important;
+    content-visibility: visible !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] #battleRows > .ux-battle-edit-target {
+    display: block !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-name-reference {
+    grid-column: 1 / -1;
+    color: var(--ux4-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    padding: 0 2px 4px;
+  }
+
+
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-cap-context,.ux-battle-cap-detail) {
+    margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--battle-line); border-radius: 14px;
+    background: var(--battle-surface); color: var(--ux4-text); font-size: 12px;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-cap-context-head,.ux-battle-cap-detail > div,.ux-battle-boss-confirm,.ux-battle-cap-notice) {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-cap-context-values {
+    display: flex; gap: 24px; flex-wrap: wrap; margin: 8px 0; color: var(--ux4-muted);
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-cap-context-values strong { color: var(--ux4-text); margin-left: 6px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-boss-field { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-boss-field select {
+    flex: 1; min-width: 0; height: 36px; margin: 0; background: var(--battle-input); color: var(--ux4-text); border: 1px solid var(--battle-line); border-radius: 9px; font-size: 12px;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-boss-confirm { margin-top: 9px; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-cap-context,.ux-battle-cap-detail,.ux-battle-cap-notice) .ghost { padding: 5px 10px; font-size: 12px; min-height: 30px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-cap-context p { margin: 8px 0 0; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-cap-notice { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--ux4-accent); background: var(--battle-surface); color: var(--ux4-text); font-size: 12px; border-radius: 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-cap-detail p { margin: 8px 0; line-height: 1.7; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-cap-detail-actions { justify-content: flex-start; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-reason-button { border: 1px solid var(--battle-line); border-radius: 7px; background: var(--battle-input); color: var(--ux4-text); padding: 5px 7px; font-size: 11px; white-space: nowrap; cursor: pointer; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-reason-button,.ux-battle-boss-field select):focus-visible { outline: 2px solid var(--ux4-accent); outline-offset: 2px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-cap-notice,.ux-battle-cap-detail)[hidden] { display: none !important; }
+
+
+  /* R6.21 edit7: shared Compare tokens and one compact pre-upload context surface. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection > .ux-workspace-heading { padding-bottom: 0 !important; border-bottom: 0 !important; margin-bottom: 10px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext {
+    display: grid !important; grid-template-columns: 240px minmax(0,1fr); gap: 7px 16px;
+    padding: 10px 12px !important; margin: 0 0 12px !important; background: var(--ux4-soft) !important;
+    border-color: var(--ux4-line) !important; text-align: left !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-cap-context-head { grid-column: 1 / -1; gap: 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .gmsm-battle-context {
+    display: flex !important; grid-column: 1; grid-row: 2; align-items: center; margin: 0 !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext .gmsm-battle-context label {
+    display: flex !important; flex-direction: row !important; gap: 10px; align-items: center; margin: 0 !important; font-size: 12px; color: var(--ux4-text); text-align: left !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext #gmsmBattleJobSelect { width: 184px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext #gmsmBattleJobHint { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-boss-field {
+    grid-column: 2; grid-row: 2; display: flex !important; flex-direction: row !important; justify-content: flex-start !important;
+    margin: 0 !important; gap: 10px; text-align: left !important; color: var(--ux4-text); white-space: nowrap;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext .ux-battle-boss-field select {
+    width: 100% !important; max-width: none !important; min-height: 36px !important; padding: 6px 10px !important;
+    color: var(--ux4-text) !important; background: var(--ux4-raised) !important; border-color: var(--ux4-line) !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > :is(.ux-battle-cap-context-values,.ux-battle-boss-confirm,p) { grid-column: 1 / -1; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload { padding: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload > summary { min-height: 28px !important; padding: 4px 0 8px !important; margin: 0 !important; color: var(--ux4-accent) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-step { background: var(--ux4-accent-soft) !important; color: var(--ux4-accent) !important; border: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-drop-zone > small { background: var(--ux4-soft) !important; color: var(--ux4-muted) !important; padding: 3px 8px !important; border-radius: 8px; width: max-content; max-width: 100%; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(.ux-battle-cap-context,.ux-battle-cap-detail,.ux-battle-cap-notice,.battle-pair-actions) .ghost { color: var(--ux4-text) !important; background: var(--ux4-soft) !important; border: 1px solid var(--ux4-line) !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairAnalyzeBtn:disabled { background: var(--ux4-soft) !important; color: var(--ux4-muted) !important; border: 1px solid var(--ux4-line) !important; opacity: .7 !important; filter: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-advanced-suite { margin: 8px 0 0 !important; padding: 0 !important; border-top: 1px solid var(--ux4-line) !important; min-height: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-advanced-suite > summary { min-height: 30px !important; padding: 7px 2px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-advanced-suite:not([open]) > .ux-battle-advanced-body { display: none !important; }
+
+
+  /* R6.21 edit8: concise scope copy and a unified action toolbar. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection > .ux-workspace-heading :is(p,.ux-battle-ready-badge) { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-cap-context-head { align-items: center !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-cap-context-head > b { font-size: 13px; font-weight: 650; line-height: 1.5; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext :is(.gmsm-battle-context label,.ux-battle-boss-field) { align-items: center !important; line-height: 1.5 !important; font-weight: 500; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext #gmsmBattleJobSelect { box-sizing: border-box !important; height: 36px !important; min-height: 36px !important; padding: 6px 10px !important; line-height: normal !important; text-align: left !important; font-weight: 500 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleRoleRequirement { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload > summary[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-actions > .gmsm-manual-entry {
+    width: auto !important; min-height: 38px !important; padding: 8px 14px !important; margin: 0 !important;
+    border: 1px solid var(--ux4-line) !important; border-radius: 10px !important; background: var(--ux4-soft) !important;
+    color: var(--ux4-text) !important; font-size: 13px !important; font-weight: 500; box-shadow: none !important;
+  }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-actions > .gmsm-manual-entry:hover { background: var(--ux4-accent-soft) !important; border-color: var(--ux4-line-strong) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .battle-pair-status.neutral { line-height: 1.6; }
+
+
+  /* R6.21 edit9: reuse Compare's BOSS picker; keep pending actions visible and interactive. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition { flex: 1; min-width: 0; margin: 0 !important; background: var(--ux4-raised) !important; border-color: var(--ux4-line) !important; text-align: left; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition > summary { padding: 6px 12px !important; min-height: 42px !important; height: 42px !important; display: flex !important; align-items: center; gap: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition > summary > span { flex: 1; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition .gmsm-boss-picker-panel { background: var(--ux4-raised) !important; border-color: var(--ux4-line) !important; color: var(--ux4-text); z-index: 90 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext { position: relative; overflow: visible !important; z-index: 3; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossTrigger:focus-visible { outline: 2px solid var(--ux4-accent); outline-offset: 2px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleConfirmBoss:not([hidden]) { display: inline-flex !important; align-items: center; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleConfirmBoss[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail:not([hidden]) { display: block !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(#uxBattleCapDetail,#uxBattleCapContext) button:not([hidden]) { position: relative; pointer-events: auto !important; visibility: visible !important; }
+
+
+  /* edit12: same-row expansions reuse original runtime editors without cloning. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-inline-row[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-inline-row > td { text-align: left !important; padding: 10px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-inline-row :is(.ux-battle-cap-detail,.ux-battle-rows-details.ux-editing) { display: block !important; visibility: visible !important; content-visibility: visible !important; margin: 0; width: 100%; box-sizing: border-box; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-inline-row .ux-battle-cap-detail[hidden] { display: none !important; }
+
+  /* R6.21 edit10: content-sized native desktop table, fully expanded. Mobile markup is retained. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip { display: grid !important; gap: 0 !important; border: 1px solid var(--battle-line); border-radius: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip small { display: block; margin-bottom: 4px; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table { display: table !important; table-layout: auto !important; border-collapse: collapse; width: 100% !important; min-width: 0 !important; max-width: 100%; color: var(--ux4-text); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(thead,tbody) { display: table-row-group !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table tr { display: table-row !important; background: var(--battle-surface) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(th,td) { display: table-cell !important; width: auto !important; min-width: 0 !important; padding: 8px 4px !important; vertical-align: middle !important; border-bottom: 1px solid var(--battle-line); font-size: clamp(10px,1vw,12px) !important; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.5; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table th { background: var(--battle-head); color: var(--ux4-muted); font-weight: 500; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table td:nth-child(n+2):nth-child(-n+8) { white-space: nowrap; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(th,td):first-child { width: 1% !important; text-align: left; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(th,td):nth-child(n+9) { text-align: center; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table .ux-battle-compact-skill { display: flex !important; align-items: center; gap: 7px; min-width: 0; width: max-content; max-width: clamp(12rem,22vw,20rem); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table .ux-battle-compact-skill > span { flex: 0 0 auto; padding: 3px 6px; background: var(--ux4-accent-soft); color: var(--ux4-accent); border-radius: 7px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table .ux-battle-compact-skill b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; font-size: inherit !important; font-weight: 500; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(.ux-battle-reason-button,.ux-battle-row-edit) { white-space: normal !important; padding: 5px 6px !important; font-size: inherit !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--battle-line); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-confirm { display: grid !important; gap: 8px; margin: 10px 0; padding: 10px; border: 1px solid var(--battle-line); border-radius: 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-confirm label { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; text-align: left; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-confirm input[type="number"] { width: 130px; background: var(--battle-input); color: var(--ux4-text); border: 1px solid var(--battle-line); border-radius: 7px; padding: 6px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-confirm input[type="checkbox"] { width: auto; }
+
+  /* edit14: compact focused correction; authoritative runtime form remains intact. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] > summary { padding: 8px 10px !important; font-size: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-target { padding: 8px 10px !important; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-target > :is(.battle-row-main,.battle-row-meta,.battle-row-side) { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor { grid-template-columns: repeat(6,minmax(0,1fr)) !important; gap: 7px !important; padding: 8px !important; align-items: end; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor label { gap: 3px !important; font-size: 11px !important; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor label:has([data-mb-name]) { grid-column: span 3 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-name-reference { grid-column: span 3 !important; padding: 0 !important; font-size: 10px !important; line-height: 1.5 !important; align-self: center; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor input { height: 32px !important; min-height: 32px !important; padding: 5px 7px !important; font-size: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] [data-mb-delete] { grid-column: 1 / span 2 !important; min-height: 30px !important; padding: 5px 8px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-footer { margin: 0 !important; padding: 0 10px 8px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-footer button { min-height: 32px !important; padding: 5px 14px !important; min-width: 100px !important; font-size: 12px !important; }
+
+  /* edit15: compact evidence, shared correction actions, and sample acknowledgement. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairAnalyzeBtn:is(:enabled,:disabled) { border-left: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairAnalyzeBtn { border: 0 !important; border-left: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairAnalyzeBtn:is(:hover,:focus-visible) { border-left: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairAnalyzeBtn::before { content: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor label:has([data-mb-name]) { grid-column: span 2 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] [data-mb-name] { max-width: calc(var(--battle-name-ch,34) * 1ch); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-name-reference { grid-column: span 4 !important; white-space: normal !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] [data-mb-delete] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-edit-footer { display: flex !important; justify-content: flex-end; align-items: center; gap: 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection [data-ux-battle-delete-row]:not([hidden]) { display: inline-flex !important; align-items: center; justify-content: center; color: #dc586d !important; border: 1px solid #ffd0d8 !important; background: var(--battle-input) !important; min-width: 100px; min-height: 32px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection [data-ux-battle-delete-row][hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail { padding: 8px 10px !important; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail p { margin: 5px 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-player-confirm { display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 6px 10px !important; padding: 7px 8px !important; margin: 6px 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-player-confirm label { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px !important; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-sample-label input[type="checkbox"] { width: 14px !important; min-width: 14px !important; height: 14px !important; min-height: 14px !important; padding: 0 !important; margin: 0 !important; flex: 0 0 14px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail button { width: auto !important; min-width: 0 !important; min-height: 30px !important; padding: 5px 9px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-cap-detail-actions { justify-content: flex-start !important; gap: 8px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail :is([data-battle-confirm-error],.ux-battle-cap-detail-actions):empty { display: none !important; }
+
+
+  /* edit16: one correction surface, actions beside the final numeric field. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-correction-layout { display: grid !important; grid-template-columns: minmax(0,1fr) 100px; gap: 8px; align-items: end; padding: 8px 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-rows-body { padding: 0 !important; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-target { padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor { padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-footer { flex-direction: column-reverse; align-items: stretch; align-self: end; gap: 6px; padding: 0 !important; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-edit-footer button { width: 100px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload { width: 100%; margin-top: 10px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload > summary { display: flex !important; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; min-height: 42px !important; padding: 10px 14px !important; border: 1px solid var(--battle-line); border-radius: 12px; background: var(--battle-head); color: var(--ux4-text) !important; list-style: none; cursor: pointer; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload > summary::after { content: "展開 ▾"; color: var(--ux4-accent); font-size: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload[open] > summary::after { content: "收合 ▴"; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload > summary::-webkit-details-marker { display: none; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head [data-ux-battle-reupload] { display: none !important; }
+
+  /* edit17: separate desktop topics with shared Compare glass surfaces. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection > .ux-workspace-heading { margin: 0 0 12px !important; padding: 0 4px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(#uxBattleCapContext,#uxBattleResultCard,.gmsm-battle-upload,.ux-battle-advanced-suite) { border: 1px solid var(--battle-line) !important; border-radius: 18px !important; background: var(--battle-surface) !important; box-shadow: 0 10px 28px rgba(53,45,100,.06) !important; margin: 0 0 16px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext { padding: 16px 18px !important; row-gap: 10px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-cap-context-values { grid-column: 1 !important; grid-row: 3; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-boss-confirm { grid-column: 2 !important; grid-row: 3; align-self: center; font-size: 12px; justify-content: flex-end; text-align: right; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleRoleReview { grid-column: 1 / -1; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleResultCard { padding: 0 !important; overflow: visible !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleResultCard[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleResultCard .ux-battle-session-strip { margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--battle-line) !important; border-radius: 18px 18px 0 0 !important; padding: 12px 16px !important; background: transparent !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleResultCard .ux-battle-player-view { padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head { padding: 12px 18px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(th,td):first-child { padding-left: 18px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table :is(th,td):last-child { padding-right: 18px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-fluid-table .ux-battle-inline-row > td:first-child { padding: 6px 12px 10px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload { padding: 14px 18px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload > summary { border: 0 !important; background: transparent !important; padding: 0 !important; min-height: 30px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-upload[open] > summary:not([hidden]) { margin-bottom: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-advanced-suite { padding: 12px 18px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-data-review { margin: 8px 0 0; border: 1px solid var(--battle-line); border-radius: 10px; background: var(--battle-input); padding: 8px 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-view > .ux-battle-data-review { margin: 12px 18px 16px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-data-review > summary { font-size: 12px; font-weight: 500; color: var(--ux4-text); cursor: pointer; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-data-review p { font-size: 12px; color: var(--ux4-muted); margin: 8px 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 8px 12px; margin-top: 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-fields > div { display: grid; gap: 3px; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-fields strong { font-size: 12px; overflow-wrap: anywhere; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-fields small { font-size: 11px; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-rows > section { padding: 10px 0; border-top: 1px solid var(--battle-line); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-rows > section > b { font-size: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-rows > section > small { display: block; font-size: 11px; color: var(--ux4-muted); margin-top: 4px; overflow-wrap: anywhere; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-sample-label input[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; display: inline-block !important; border: 1px solid #777487 !important; border-radius: 3px !important; background: var(--battle-input) !important; box-shadow: none !important; outline-offset: 2px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-sample-label input[type="checkbox"]:checked { border-color: var(--ux4-accent) !important; background-color: var(--ux4-accent) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-size: 12px 12px !important; background-position: center !important; background-repeat: no-repeat !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-sample-label input[type="checkbox"]::before, #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-sample-label input[type="checkbox"]::after { content: none !important; }
+
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-cap-context-values { grid-column: 1 / -1 !important; gap: 8px 22px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext .ux-battle-cap-context-values > .ux-battle-boss-confirm { margin: 0 0 0 auto !important; font-size: 12px; justify-content: flex-end; }
+
+  /* edit18: compact status, in-card notice, and image evidence review. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext .ux-battle-cap-context-values > .ux-battle-boss-confirm { margin: 0 !important; justify-content: flex-start; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossConfirmation[data-applied="true"] { color: var(--ux4-success) !important; font-weight: 500; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossConfirmation[data-applied="false"] { color: var(--ux4-danger) !important; font-weight: 500; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice { width: auto !important; max-width: none !important; box-sizing: border-box; padding: 9px 18px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ux4-danger) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice::before, #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice::after { content: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection [data-ux-battle-reset] { display: inline-flex !important; color: var(--ux4-danger) !important; width: auto !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-images { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-images[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-images figure { margin: 0; min-width: 0; border: 1px solid var(--battle-line); border-radius: 10px; overflow: hidden; background: var(--battle-head); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-images figcaption { padding: 7px 10px; font-size: 11px; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-images canvas { display: block; width: 100%; height: auto; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-files { display: flex; flex-wrap: wrap; gap: 6px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-files:empty { display: none; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-files button { font-size: 11px; min-height: 28px; width: auto !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-files button[aria-pressed="true"] { color: var(--ux4-accent); border-color: var(--ux4-accent); }
+
+  /* edit19: full-width original evidence and centered pending text. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-review-images { grid-template-columns: minmax(0,1fr) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice { justify-content: center !important; text-align: center !important; }
+
+  /* edit21: one actionable role prompt and readable result evidence. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleSkillCount { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice[data-shared-role="true"] { position: relative; min-height: 44px; padding: 12px 132px 12px 14px !important; margin: 0 18px 12px !important; border: 1px solid var(--battle-line) !important; border-radius: 10px !important; background: linear-gradient(90deg,rgba(220,88,109,.08),rgba(220,88,109,.03)) !important; justify-content: flex-start !important; text-align: left !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice[data-shared-role="true"] > span { position: relative; z-index: 1; pointer-events: none; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice[data-shared-role="true"] > button { position: absolute; inset: 0; width: 100% !important; height: 100%; display: flex !important; justify-content: flex-end; align-items: center; padding: 10px 14px !important; border: 0 !important; border-radius: 10px !important; background: transparent !important; box-shadow: none !important; color: var(--ux4-danger) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice[data-shared-role="true"] > button::after { content: "→"; margin-left: 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapNotice[data-shared-role="true"] > button:hover { background: rgba(220,88,109,.06) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-metrics { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 8px 0; margin: 4px 0; border-top: 1px solid var(--battle-line); border-bottom: 1px solid var(--battle-line); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-metrics > span { display: grid; gap: 3px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-metrics small { color: var(--ux4-muted); font-size: 11px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-metrics strong { font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-basis { color: var(--ux4-muted); font-size: 11px; margin: 6px 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapDetail .ux-battle-detail-basis > summary { cursor: pointer; }
+
+  /* edit22: compact toolbar messages and content-sized summary columns. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-upload-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px 16px; margin-top: 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .ux-battle-upload-toolbar .battle-pair-actions { grid-column: 2; grid-row: 1; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .ux-battle-upload-toolbar #battlePairStatus { grid-column: 1; grid-row: 1; text-align: left !important; margin: 0 !important; min-width: 0; overflow-wrap: anywhere; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head { display: grid !important; grid-template-columns: max-content minmax(0,1fr) max-content; align-items: center; gap: 10px 16px; padding: 10px 18px !important; min-height: 54px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head > .ux-battle-player-actions { grid-column: 3; grid-row: 1; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head > #uxBattleCapNotice { grid-column: 2; grid-row: 1; min-width: 0; padding: 0 !important; margin: 0 !important; min-height: 0; text-align: center !important; flex-wrap: wrap; overflow-wrap: anywhere; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head > #uxBattleCapNotice[data-shared-role="true"] { position: static; border: 0 !important; background: transparent !important; justify-content: center !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head > #uxBattleCapNotice[data-shared-role="true"] > span { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head > #uxBattleCapNotice[data-shared-role="true"] > button { position: static; inset: auto; width: auto !important; height: auto; min-height: 30px !important; padding: 6px 10px !important; border: 1px solid var(--battle-line) !important; background: rgba(220,88,109,.04) !important; justify-content: center; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip { grid-template-columns: repeat(5,max-content) minmax(0,1fr) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip > span { min-width: 0 !important; width: auto !important; padding: 0 16px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip > span:first-child { padding-left: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip > span:last-child { padding-right: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-session-strip b { max-width: none !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+
+  /* edit26: optional post-OCR profession check. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--battle-line); color: var(--ux4-danger); font-size: 12px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-trigger { display: inline-flex !important; align-items: center; gap: 10px; color: var(--ux4-danger) !important; font-weight: 500; background: rgba(220,88,109,.05) !important; border: 1px solid var(--battle-line) !important; border-radius: 9px; padding: 7px 10px !important; cursor: pointer; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory p { margin: 7px 0; color: var(--ux4-muted); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory ul { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 7px 0; padding-left: 18px; color: var(--ux4-text); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-content > div { display: flex; flex-wrap: wrap; gap: 6px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory button { width: auto !important; min-height: 30px !important; padding: 5px 10px !important; font-size: 11px; }
+
+  /* edit27: explicit advisory button, collapsed by default. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-trigger:hover { border-color: var(--ux4-danger) !important; background: rgba(220,88,109,.09) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-trigger:focus-visible { outline: 2px solid var(--ux4-accent); outline-offset: 2px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-trigger small { font-size: 10px; font-weight: 400; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-arrow { display: inline-block; transition: transform .15s; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-trigger[aria-expanded="true"] .ux-battle-job-advisory-arrow { transform: rotate(180deg); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-content[hidden] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleJobAdvisory .ux-battle-job-advisory-content { padding-top: 3px; }
+
+  /* edit28: compact manual session entry with original runtime controls. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] > summary { padding: 8px 10px !important; font-size: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .ux-battle-correction-layout { display: block !important; padding: 8px 10px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .ux-battle-rows-body { padding: 0 !important; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows { display: block !important; padding: 0 !important; gap: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .manual-battle-editor { grid-template-columns: minmax(140px,1.2fr) minmax(100px,.8fr) repeat(2,minmax(0,1fr)) !important; gap: 8px !important; padding: 0 0 8px !important; margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--battle-line) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .manual-battle-editor > :is(b,.mb-add) { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .manual-battle-editor label { gap: 3px !important; font-size: 11px !important; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .manual-battle-editor :is(input,select) { height: 32px !important; min-height: 32px !important; padding: 5px 8px !important; font-size: 12px !important; border-radius: 8px; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .battle-row:not(.manual-battle-editor) { padding: 8px 0 !important; margin: 0 !important; border: 0 !important; border-bottom: 1px solid var(--battle-line) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .battle-row > .battle-row-main { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor { grid-template-columns: repeat(6,minmax(0,1fr)) 100px !important; gap: 6px 8px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor label { gap: 3px !important; font-size: 11px !important; margin: 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor label:has([data-mb-name]) { grid-column: 1 / span 2 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor [data-mb-name] { max-width: calc(var(--battle-name-ch,34) * 1ch); }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .ux-battle-name-reference { grid-column: 3 / span 4 !important; padding: 0 !important; margin: 0 !important; font-size: 10px !important; align-self: end; overflow-wrap: anywhere; white-space: normal !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor input { height: 32px !important; min-height: 32px !important; padding: 5px 8px !important; font-size: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor [data-mb-delete] { grid-column: 7 !important; grid-row: 1 / span 2 !important; align-self: end; width: 100px !important; min-height: 32px !important; height: 32px; padding: 5px 10px !important; font-size: 11px; color: var(--ux4-danger) !important; border-color: rgba(220,88,109,.25) !important; background: rgba(220,88,109,.04) !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .ux-battle-edit-footer { display: flex !important; justify-content: flex-end !important; align-items: center; gap: 6px; padding: 0 !important; margin: 8px 0 0 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .ux-battle-edit-footer button { width: auto !important; min-width: 100px; min-height: 32px !important; padding: 5px 12px !important; font-size: 11px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] [data-ux-battle-add-row]:not([hidden]) { display: inline-flex !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .ux-battle-edit-footer button[hidden] { display: none !important; }
+
+  /* edit29: remove inherited empty-state height/radio space; explicit canonical skill picker. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .battle-empty.manual-battle-editor { min-height: 0 !important; place-items: stretch !important; align-items: end !important; text-align: left !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] #battleRows > .battle-row > input[type="radio"] { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor .ux-battle-manual-skill-picker { grid-column: 1 / span 2 !important; width: 100%; min-width: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor .ux-battle-manual-skill-picker select { height: 32px !important; min-height: 32px !important; width: 100% !important; min-width: 0; padding: 5px 8px !important; font-size: 12px !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor[data-manual-skill-mode="database"] label:has([data-mb-name]) { display: none !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor[data-manual-skill-mode="custom"] label:has([data-mb-name]) { grid-column: 3 / span 2 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="session"] .manual-battle-row-editor[data-manual-skill-mode="custom"] .ux-battle-name-reference { grid-column: 5 / span 2 !important; }
+
+  /* edit36: both shared issues stay between the title and clear action. */
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head:has(#uxBattleNameNotice:not([hidden])) { grid-template-columns: max-content minmax(0,1fr) minmax(0,1fr) max-content; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-player-head:has(#uxBattleNameNotice:not([hidden])) > .ux-battle-player-actions { grid-column: 4; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleNameNotice { grid-column: 3; grid-row: 1; min-width: 0; margin: 0; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(#uxBattleNameNotice button,.ux-battle-fluid-table .ux-battle-row-edit.ux-battle-name-review-tag) { border-color: #ddb77e !important; background: #fff6e5 !important; color: #925000 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .ux-battle-name-reference { grid-column: 3 / span 4 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor[data-manual-skill-mode="custom"] label:has([data-mb-name]) { grid-column: 3 / span 2 !important; }
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-rows-details.ux-editing[data-edit-scope="row"] .manual-battle-row-editor[data-manual-skill-mode="custom"] .ux-battle-name-reference { grid-column: 5 / span 2 !important; }
+}
+
+/* edit70: complete sequential guidance with a conflict-proof outer glow. */
+@keyframes gmsmBattlePrerequisiteBreath {
+  0%,100% {
+    box-shadow: 0 0 0 1px rgba(156,234,254,.72), 0 0 10px 3px rgba(167,211,246,.24), 0 0 20px 6px rgba(189,164,229,.10);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(156,234,254,.96), 0 0 17px 5px rgba(167,211,246,.46), 0 0 30px 9px rgba(200,141,221,.22);
+  }
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker {
+  border-radius: 10px;
+  animation: gmsmBattlePrerequisiteBreath 1.9s ease-in-out infinite;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker > summary {
+  width: 100% !important;
+  box-sizing: border-box;
+  border-color: #a7d3f6 !important;
+  background: linear-gradient(135deg,rgba(156,234,254,.13),rgba(178,188,238,.10),rgba(200,141,221,.10)) !important;
+  color: var(--ux4-accent) !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition[data-step-active="true"] {
+  border-color: #a7d3f6 !important;
+  background: linear-gradient(135deg,rgba(156,234,254,.13),rgba(178,188,238,.10),rgba(200,141,221,.10)) !important;
+  animation: gmsmBattlePrerequisiteBreath 1.9s ease-in-out infinite;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition[data-step-active="true"] > summary {
+  width: 100% !important;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .gmsm-battle-context[data-guidance-step="job"] {
+  align-items: flex-start !important;
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .gmsm-battle-context[data-guidance-step="job"] #gmsmBattleJobHint {
+  display: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossConfirmation[data-applied="false"] {
+  color: var(--ux4-muted) !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext:has(#uxBattleBossCondition[data-step-active="true"]) #uxBattleBossConfirmation[data-attention="true"] {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding: 3px 8px;
+  border: 1px solid rgba(178,188,238,.48);
+  border-radius: 999px;
+  background: linear-gradient(90deg,rgba(156,234,254,.20),rgba(189,164,229,.18),rgba(200,141,221,.16));
+  color: #725cbd !important;
+  font-weight: 650;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-cap-context-values {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+  gap: 14px !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-boss-confirm {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  justify-content: flex-start !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-missing-job="true"] #battlePairAnalyzeBtn {
+  display: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled {
+  animation: gmsmBattlePrerequisiteBreath 1.9s ease-in-out infinite;
+}
+#gmsm-efficiency-calculator .ux-battle-progress-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#gmsm-efficiency-calculator #uxBattleProgressBossAction:not([hidden]) {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 30px !important;
+  padding: 5px 10px !important;
+  border-color: rgba(178,188,238,.48) !important;
+  background: linear-gradient(90deg,rgba(156,234,254,.16),rgba(200,141,221,.14)) !important;
+  color: #725cbd !important;
+  animation: none !important;
+}
+
+/* Place prerequisite text where the player performs the next action. */
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .gmsm-battle-context #gmsmBattleJobHint {
+  display: none !important;
+}
+#gmsm-efficiency-calculator .gmsm-action-job-hint {
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 11px;
+  border: 1px solid rgba(178,188,238,.52);
+  border-radius: 999px;
+  background: linear-gradient(90deg,rgba(156,234,254,.22),rgba(189,164,229,.20),rgba(200,141,221,.17));
+  color: #725cbd;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .ux-battle-upload-toolbar #gmsmBattleActionJobHint {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-missing-job="true"] .ux-battle-upload-toolbar #battlePairStatus {
+  display: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader:not([data-missing-job="true"]) #gmsmBattleActionJobHint {
+  display: none !important;
+}
+#gmsm-efficiency-calculator #gmsmCompareActionJobHint {
+  margin-top: 10px;
+}
+#gmsm-efficiency-calculator #gmsmCompareActionJobHint[hidden] {
+  display: none !important;
+}
+
+/* edit68: one visible next-step message and matching glow target. */
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .gmsm-battle-context #gmsmBattleJobHint {
+  display: none !important;
+}
+#gmsm-efficiency-calculator .gmsm-action-step-hint {
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 11px;
+  border: 1px solid rgba(178,188,238,.52);
+  border-radius: 999px;
+  background: linear-gradient(90deg,rgba(156,234,254,.22),rgba(189,164,229,.20),rgba(200,141,221,.17));
+  color: #725cbd;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .ux-battle-upload-toolbar #gmsmBattleActionHint {
+  display: inline-flex !important;
+  align-items: center;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader .ux-battle-upload-toolbar #battlePairStatus {
+  display: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone {
+  border-color: #a7d3f6 !important;
+  background: linear-gradient(135deg,rgba(156,234,254,.13),rgba(178,188,238,.10),rgba(200,141,221,.10)) !important;
+  animation: gmsmBattlePrerequisiteBreath 1.9s ease-in-out infinite;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled {
+  border-color: #a7d3f6 !important;
+  animation: gmsmBattlePrerequisiteBreath 1.9s ease-in-out infinite;
+}
+
+/* edit70: render the breathing light on an independent layer. Several legacy
+   controls intentionally own an !important box-shadow, which suppresses a
+   keyframe that animates the element's box-shadow directly. */
+@keyframes gmsmBattleOuterGlowBreath {
+  0%,100% {
+    opacity: .42;
+    transform: scale(.995);
+    box-shadow:
+      0 0 0 1px rgba(156,234,254,.74),
+      0 0 13px 3px rgba(167,211,246,.38),
+      0 0 24px 6px rgba(178,188,238,.20);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.008);
+    box-shadow:
+      0 0 0 2px rgba(156,234,254,.98),
+      0 0 18px 5px rgba(167,211,246,.62),
+      0 0 30px 8px rgba(178,188,238,.42),
+      0 0 42px 11px rgba(189,164,229,.30),
+      0 0 54px 14px rgba(200,141,221,.20);
+  }
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+) {
+  position: relative;
+  isolation: isolate;
+  animation: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+)::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: gmsmBattleOuterGlowBreath 1.85s ease-in-out infinite;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  #uxBattleCapContext,
+  .gmsm-battle-upload,
+  #battlePairUploader,
+  .battle-pair-upload-grid,
+  .ux-battle-upload-toolbar,
+  .battle-pair-actions
+) {
+  overflow: visible !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+    .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+    #uxBattleBossCondition[data-step-active="true"],
+    #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+    #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+    #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+  )::after {
+    animation: none;
+    opacity: .78;
+    box-shadow: 0 0 0 2px rgba(156,234,254,.90), 0 0 24px 7px rgba(189,164,229,.32), 0 0 38px 11px rgba(200,141,221,.18);
+  }
+}
+
+/* edit77: the large Compare drop zone glows on its own box, without a rear layer. */
+@property --gmsmCompareDropGlow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: .24;
+}
+@keyframes gmsmCompareDropBreath {
+  0%,100% { --gmsmCompareDropGlow: .24; }
+  50% { --gmsmCompareDropGlow: .88; }
+}
+
+/* edit75: continue the same aligned five-color guidance for missing role data and Compare. */
+#gmsm-efficiency-calculator.gmsm-r621-desktop[data-battle-role-required="true"] #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker > summary,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn
+)::after {
+  content: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+:is(
+  #gmsm-efficiency-calculator.gmsm-r621-desktop[data-battle-role-required="true"] #uxBattleCapNotice[data-shared-role="true"] button[data-battle-role-edit],
+  #gmsm-efficiency-calculator.gmsm-r621-desktop[data-compare-guidance-step="job"] #jobSetup .gmsm-job-picker > summary
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible !important;
+  animation: none !important;
+  filter: none !important;
+  border-color: #a7d3f6 !important;
+}
+:is(
+  #gmsm-efficiency-calculator.gmsm-r621-desktop[data-battle-role-required="true"] #uxBattleCapNotice[data-shared-role="true"] button[data-battle-role-edit],
+  #gmsm-efficiency-calculator.gmsm-r621-desktop[data-compare-guidance-step="job"] #jobSetup .gmsm-job-picker > summary
+)::after {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 7px rgba(156,234,254,.74),
+    0 0 13px rgba(167,211,246,.52),
+    0 0 20px rgba(178,188,238,.36),
+    0 0 27px rgba(189,164,229,.25),
+    0 0 34px rgba(200,141,221,.16) !important;
+  animation: gmsmBattleAlignedGlowBreath 1.85s ease-in-out infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    #gmsm-efficiency-calculator.gmsm-r621-desktop[data-battle-role-required="true"] #uxBattleCapNotice[data-shared-role="true"] button[data-battle-role-edit],
+    #gmsm-efficiency-calculator.gmsm-r621-desktop[data-compare-guidance-step="job"] #jobSetup .gmsm-job-picker > summary
+  )::after {
+    animation: none !important;
+    opacity: .58;
+  }
+}
+
+/* edit77 final override: large Compare drop zone uses its own border box only. */
+#gmsm-efficiency-calculator.gmsm-r621-desktop[data-compare-guidance-step="image"] .ux-character-source {
+  overflow: visible !important;
+}
+
+#gmsm-efficiency-calculator.gmsm-r621-desktop[data-compare-guidance-step="analyze"] #dropZone {
+  display: none !important;
+}
+
+/* edit73 final cascade: the original border line is the only animation. */
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+) {
+  animation: gmsmBattleFrameLineBreath 1.85s ease-in-out infinite !important;
+  filter: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+)::after {
+  content: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+    .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+    #uxBattleBossCondition[data-step-active="true"],
+    #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+    #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+    #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+  ) {
+    animation: none !important;
+    --gmsm-guidance-frame: rgba(167,211,246,.88);
+  }
+}
+
+/* edit73: one breathing frame only—no inner tint and no outer glow layer. */
+@property --gmsm-guidance-frame {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(167,211,246,.68);
+}
+@keyframes gmsmBattleFrameLineBreath {
+  0%,100% { --gmsm-guidance-frame: rgba(156,234,254,.52); }
+  25% { --gmsm-guidance-frame: rgba(167,211,246,.88); }
+  50% { --gmsm-guidance-frame: rgba(189,164,229,.96); }
+  75% { --gmsm-guidance-frame: rgba(200,141,221,.82); }
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+) {
+  animation: gmsmBattleFrameLineBreath 1.85s ease-in-out infinite !important;
+  filter: none !important;
+  will-change: auto;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+)::after {
+  content: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker > summary {
+  border-color: var(--gmsm-guidance-frame) !important;
+  background: var(--battle-input) !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleBossCondition[data-step-active="true"] {
+  border-color: var(--gmsm-guidance-frame) !important;
+  background: var(--ux4-raised) !important;
+  box-shadow: none !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone {
+  border-color: var(--gmsm-guidance-frame) !important;
+  background: linear-gradient(135deg,var(--ux4-accent-soft),var(--ux4-soft)) !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone {
+  border-color: var(--gmsm-guidance-frame) !important;
+  background: var(--battle-surface) !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled {
+  border: 1px solid var(--gmsm-guidance-frame) !important;
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+    .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+    #uxBattleBossCondition[data-step-active="true"],
+    #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+    #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+    #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+  ) {
+    animation: none !important;
+    --gmsm-guidance-frame: rgba(167,211,246,.88);
+  }
+}
+
+/* edit72: keep the content calm; breathe only from the existing frame edge. */
+@keyframes gmsmBattleFrameBreath {
+  0%,100% {
+    opacity: .48;
+    transform: scale(.995);
+    box-shadow:
+      0 0 6px rgba(156,234,254,.36),
+      0 0 12px rgba(167,211,246,.20),
+      0 0 18px rgba(178,188,238,.12);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.008);
+    box-shadow:
+      0 0 8px rgba(156,234,254,.78),
+      0 0 14px rgba(167,211,246,.58),
+      0 0 20px rgba(178,188,238,.42),
+      0 0 27px rgba(189,164,229,.30),
+      0 0 34px rgba(200,141,221,.20);
+  }
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+) {
+  animation: none !important;
+  filter: none !important;
+  will-change: auto;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+)::after {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: gmsmBattleFrameBreath 1.85s ease-in-out infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+    .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+    #uxBattleBossCondition[data-step-active="true"],
+    #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+    #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+    #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+  )::after {
+    animation: none !important;
+    opacity: .78;
+    box-shadow: 0 0 9px rgba(156,234,254,.60), 0 0 20px rgba(189,164,229,.28);
+  }
+}
+
+/* edit71: glow the original control edge; do not draw a second outline. */
+@keyframes gmsmBattleControlBreath {
+  0%,100% {
+    filter:
+      drop-shadow(0 0 3px rgba(156,234,254,.34))
+      drop-shadow(0 0 6px rgba(167,211,246,.22))
+      drop-shadow(0 0 9px rgba(178,188,238,.12));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 6px rgba(156,234,254,.76))
+      drop-shadow(0 0 10px rgba(167,211,246,.58))
+      drop-shadow(0 0 15px rgba(178,188,238,.42))
+      drop-shadow(0 0 20px rgba(189,164,229,.32))
+      drop-shadow(0 0 26px rgba(200,141,221,.24));
+  }
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+) {
+  animation: gmsmBattleControlBreath 1.85s ease-in-out infinite !important;
+  will-change: filter;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+)::after {
+  content: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+    .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker,
+    #uxBattleBossCondition[data-step-active="true"],
+    #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+    #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+    #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+  ) {
+    animation: none !important;
+    filter: drop-shadow(0 0 7px rgba(156,234,254,.58)) drop-shadow(0 0 15px rgba(189,164,229,.28));
+  }
+}
+
+/* edit74 final cascade: aligned outer glow on the element that owns the border. */
+@keyframes gmsmBattleAlignedGlowBreath {
+  0%,100% { opacity: .28; }
+  50% { opacity: .94; }
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker > summary,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible !important;
+  animation: none !important;
+  filter: none !important;
+  border-color: #a7d3f6 !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+  .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker > summary,
+  #uxBattleBossCondition[data-step-active="true"],
+  #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+  #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+  #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+)::after {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 7px rgba(156,234,254,.74),
+    0 0 13px rgba(167,211,246,.52),
+    0 0 20px rgba(178,188,238,.36),
+    0 0 27px rgba(189,164,229,.25),
+    0 0 34px rgba(200,141,221,.16) !important;
+  animation: gmsmBattleAlignedGlowBreath 1.85s ease-in-out infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection :is(
+    .gmsm-battle-context[data-guidance-step="job"] .gmsm-job-picker > summary,
+    #uxBattleBossCondition[data-step-active="true"],
+    #battlePairUploader[data-guidance-step="images"][data-burst-ready="false"] #battleBurstPairDropZone,
+    #battlePairUploader[data-guidance-step="images"][data-baseline-ready="false"] #battleBaselinePairDropZone,
+    #battlePairUploader[data-guidance-step="analyze"] #battlePairAnalyzeBtn:enabled
+  )::after {
+    animation: none !important;
+    opacity: .58;
+  }
+}
+
+
+/* R6.21-C3-R2 — persistent player-visible battle efficiency baseline */
+#battleEfficiencyBaselineStatus.battle-efficiency-baseline-status {
+  display:flex; align-items:center; gap:10px; margin:10px 0 12px; padding:10px 12px;
+  border:1px solid rgba(124,92,231,.16); border-radius:12px; background:rgba(124,92,231,.035);
+}
+#battleEfficiencyBaselineStatus .battle-efficiency-baseline-icon {
+  display:grid; place-items:center; width:26px; height:26px; flex:0 0 26px; border-radius:999px;
+  background:rgba(124,92,231,.10); color:#6f50d8; font-weight:900;
+}
+#battleEfficiencyBaselineStatus > span:last-child {display:grid; gap:2px; min-width:0;}
+#battleEfficiencyBaselineStatus small {font-size:9px; color:var(--text-muted); font-weight:700;}
+#battleEfficiencyBaselineStatus strong {font-size:11px; color:var(--text-main);}
+#battleEfficiencyBaselineStatus em {font-size:9px; line-height:1.45; color:var(--text-muted); font-style:normal;}
+#battleEfficiencyBaselineStatus.ok {border-color:rgba(40,170,110,.24); background:rgba(40,170,110,.055);}
+#battleEfficiencyBaselineStatus.ok .battle-efficiency-baseline-icon {background:rgba(40,170,110,.12); color:#16875c;}
+#battleEfficiencyBaselineStatus.warn {border-color:rgba(220,145,50,.25); background:rgba(220,145,50,.06);}
+#battleEfficiencyBaselineStatus.warn .battle-efficiency-baseline-icon {background:rgba(220,145,50,.12); color:#a66a13;}
+[data-theme="dark"] #battleEfficiencyBaselineStatus.battle-efficiency-baseline-status {background:rgba(20,24,36,.35);}
+
+/* R6.21-C3-R3 — baseline audit visibility; presentation only, no threshold changes. */
+#battleEfficiencyBaselineAudit.battle-efficiency-baseline-audit {
+  margin: -4px 0 12px; border: 1px solid rgba(124,92,231,.14); border-radius: 12px;
+  background: rgba(255,255,255,.34); overflow: hidden;
+}
+#battleEfficiencyBaselineAudit > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 12px; cursor:pointer;
+  color:var(--text-main); font-size:10px; font-weight:800; list-style:none;
+}
+#battleEfficiencyBaselineAudit > summary::-webkit-details-marker {display:none;}
+#battleEfficiencyBaselineAudit > summary::after {content:'＋'; color:#7655d8; font-size:12px; font-weight:900;}
+#battleEfficiencyBaselineAudit[open] > summary::after {content:'−';}
+#battleEfficiencyBaselineAudit > summary small {font-size:8.7px; color:var(--text-muted); font-weight:600; text-align:right;}
+#battleEfficiencyBaselineAudit .battle-efficiency-baseline-audit-body {padding:0 12px 12px; border-top:1px solid rgba(124,92,231,.09);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-intro,
+#battleEfficiencyBaselineAudit .battle-baseline-audit-legacy {display:grid; gap:3px; padding:10px 0;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-intro b,
+#battleEfficiencyBaselineAudit .battle-baseline-audit-legacy b {font-size:9.5px; color:var(--text-main);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-intro span,
+#battleEfficiencyBaselineAudit .battle-baseline-audit-legacy span {font-size:8.8px; line-height:1.5; color:var(--text-muted);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-chips {display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-chip {display:inline-flex; align-items:center; gap:6px; padding:5px 8px; border-radius:999px; background:rgba(124,92,231,.06); color:var(--text-muted); font-size:8.6px;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-chip b {font-weight:750;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-chip em {display:grid; place-items:center; min-width:18px; height:18px; padding:0 4px; border-radius:999px; background:rgba(124,92,231,.10); color:var(--text-main); font-style:normal; font-weight:850;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-chip.ok {background:rgba(40,170,110,.055);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-chip.danger {background:rgba(215,73,73,.055);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-list {display:grid; gap:7px;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row {padding:9px 10px; border:1px solid rgba(120,130,180,.14); border-radius:10px; background:rgba(255,255,255,.44);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row-head {display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row-head > span {display:grid; gap:2px; min-width:0;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row-head b {font-size:9.5px; color:var(--text-main);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row-head small {font-size:8.4px; color:var(--text-muted);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row-head > strong {font-size:8.5px; color:#8b641c; white-space:nowrap;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row.ok .battle-baseline-audit-row-head > strong {color:#16875c;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row.danger .battle-baseline-audit-row-head > strong {color:#b33b3b;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-metrics {display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:7px; padding-top:7px; border-top:1px solid rgba(120,130,180,.10);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-metrics span {font-size:8.4px; color:var(--text-muted);}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-metrics b {color:var(--text-main); font-weight:750;}
+#battleEfficiencyBaselineAudit .battle-baseline-audit-row p {margin:6px 0 0; font-size:8.5px; line-height:1.5; color:var(--text-muted);}
+[data-theme="dark"] #battleEfficiencyBaselineAudit.battle-efficiency-baseline-audit,
+[data-theme="dark"] #battleEfficiencyBaselineAudit .battle-baseline-audit-row {background:rgba(20,24,36,.34);}
+@media(max-width:760px){#battleEfficiencyBaselineAudit > summary{align-items:flex-start;flex-direction:column;}#battleEfficiencyBaselineAudit > summary::after{position:absolute;right:14px;}#battleEfficiencyBaselineAudit > summary small{text-align:left;padding-right:20px;}}
+
+/* C3-R6: Battle HEXA context shares current C1 levels but freezes a per-session snapshot. */
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection #uxBattleCapContext > .ux-battle-hexa-context {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 2px 0 0;
+  border-top: 1px solid var(--battle-line);
+  padding-top: 10px;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-context > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ux4-text);
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-context > summary::-webkit-details-marker { display: none; }
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-context > summary > span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-context > summary small {
+  color: var(--ux4-muted);
+  font-size: 11px;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-context > summary strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-body {
+  display: grid;
+  gap: 10px;
+  padding: 8px 0 2px;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 9px 11px;
+  border: 1px solid var(--battle-line);
+  border-radius: 10px;
+  background: var(--battle-input);
+  color: var(--ux4-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-note .ghost { flex: 0 0 auto; }
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px 10px;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 72px;
+  grid-template-areas: "label input" "meta input" "validation validation";
+  align-items: center;
+  gap: 3px 10px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--battle-line);
+  border-radius: 10px;
+  background: var(--battle-surface);
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row.is-changed {
+  border-color: rgba(112,82,221,.42);
+  background: color-mix(in srgb, var(--battle-input) 82%, rgba(112,82,221,.08));
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > span:first-child {
+  grid-area: label;
+  min-width: 0;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > span:first-child b,
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > span:first-child small { display: block; }
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > span:first-child b { font-size: 12px; overflow-wrap: anywhere; }
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > span:first-child small { margin-top: 2px; font-size: 10px; color: var(--ux4-muted); }
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > input {
+  grid-area: input;
+  width: 72px !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  padding: 5px 8px !important;
+  margin: 0 !important;
+  text-align: center;
+  border-radius: 8px !important;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row > em {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  min-width: 0;
+  color: var(--ux4-muted);
+  font-size: 10px;
+  font-style: normal;
+}
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-row.is-changed > em span:last-child { color: var(--ux4-accent); font-weight: 650; }
+#gmsm-efficiency-calculator.gmsm-r621-desktop #uxBattleSection .ux-battle-hexa-validation {
+  grid-area: validation;
+  min-height: 0;
+  color: var(--ux4-danger);
+  font-size: 10px;
+}
+@media (max-width: 780px) {
+  #gmsm-efficiency-calculator #uxBattleSection .ux-battle-hexa-grid { grid-template-columns: 1fr; }
+}

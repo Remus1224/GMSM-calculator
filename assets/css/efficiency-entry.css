@@ -1,0 +1,14 @@
+.site-entry-icon.aurora-rays {
+    position: relative;
+    isolation: isolate;
+  }
+  .site-entry-icon.aurora-rays::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14%;
+    background: url("../menu/icon_極限屬性計算機.png") center / 108% 108% no-repeat;
+    mask-image: radial-gradient(circle closest-side, transparent 67%, black 81%);
+    pointer-events: none;
+    z-index: 1;
+  }
