@@ -5,6 +5,7 @@
 /* ========================================== */
 
 const menuToolBadgeConfig = {
+    'calc-efficiency': {elementId:'menu-badge-calc-efficiency',version:'2027-01-02'},
     'hexa-visual': {
         elementId: 'menu-badge-hexa-visual',
         version: '2026-12-02'

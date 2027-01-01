@@ -1,4 +1,4 @@
-const latestNoticeVersion = '2026-12-12';
+const latestNoticeVersion = '2027-01-02';
 const noticeReadStorageKey = 'gmsm-notice-last-read';
 function updateNoticeUnreadBadge() {
     const badge = document.getElementById('notice-unread-badge');
