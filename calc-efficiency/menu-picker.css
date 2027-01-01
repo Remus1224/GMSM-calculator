@@ -1,0 +1,54 @@
+#gmsm-efficiency-calculator .gmsm-menu-picker { position: relative; display: block; min-width: 0; width: 100%; margin: 0; border: 0; padding: 0; background: transparent; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > .gmsm-native-menu { display: none !important; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px !important; padding: 6px 10px !important; margin: 0 !important; box-sizing: border-box; border: 1px solid var(--ux4-line,#ddd9ef) !important; border-radius: 10px; background: var(--ux4-raised,#fff) !important; color: var(--ux4-text,#28243f); cursor: pointer; list-style: none; text-align: left; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary::-webkit-details-marker { display: none; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary > span:first-child { flex: 1; min-width: 0; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary small { display: block; font-size: 10px; line-height: 1.3; color: var(--ux4-muted,#77718a); }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary strong { display: block; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary > span:last-child { font-size: 12px; color: var(--ux4-accent,#7655d9); }
+#gmsm-efficiency-calculator .gmsm-menu-picker[open] > summary { border-color: var(--ux4-accent,#7655d9) !important; }
+#gmsm-efficiency-calculator .gmsm-menu-picker[open] > summary > span:last-child { transform: rotate(180deg); }
+#gmsm-efficiency-calculator .gmsm-menu-picker > summary:focus-visible { outline: 2px solid var(--ux4-accent,#7655d9); outline-offset: 2px; }
+#gmsm-efficiency-calculator .gmsm-menu-picker.is-disabled > summary { opacity: .55; cursor: default; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > .gmsm-menu-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 110; box-sizing: border-box; width: max(100%,260px); max-width: calc(100vw - 32px); padding: 10px; border: 1px solid var(--ux4-line,#ddd9ef); border-radius: 12px; background: var(--ux4-raised,#fff); color: var(--ux4-text,#28243f); box-shadow: 0 12px 32px rgba(44,34,78,.15); }
+#gmsm-efficiency-calculator .gmsm-menu-picker > .gmsm-menu-panel.align-right { left: auto; right: 0; }
+#gmsm-efficiency-calculator .gmsm-menu-panel > input[type="search"] { display: block; width: 100% !important; max-width: none !important; min-height: 32px !important; height: 32px !important; box-sizing: border-box; padding: 5px 8px !important; margin: 0 0 8px !important; border: 1px solid var(--ux4-line,#ddd9ef); border-radius: 8px; background: var(--ux4-surface,#faf9ff); color: var(--ux4-text,#28243f); font-size: 12px !important; }
+#gmsm-efficiency-calculator .gmsm-menu-options { max-height: min(340px,45vh); overflow-y: auto; overscroll-behavior: contain; }
+#gmsm-efficiency-calculator .gmsm-menu-group-title { display: block; padding: 8px 7px 4px; font-size: 11px; color: var(--ux4-muted,#77718a); }
+#gmsm-efficiency-calculator .gmsm-menu-options button[role="option"] { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; box-sizing: border-box; padding: 6px 8px; margin: 2px 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--ux4-text,#28243f); text-align: left; font-size: 12px; cursor: pointer; box-shadow: none; }
+#gmsm-efficiency-calculator .gmsm-menu-options button[aria-selected="true"] { background: var(--ux4-accent-soft,#eeebff); color: var(--ux4-accent,#7655d9); }
+#gmsm-efficiency-calculator .gmsm-menu-options button[aria-selected="true"]::after { content: "✓"; }
+#gmsm-efficiency-calculator .gmsm-menu-options button:hover, #gmsm-efficiency-calculator .gmsm-menu-options button:focus-visible { border-color: var(--ux4-accent,#7655d9); outline: none; }
+#gmsm-efficiency-calculator .gmsm-menu-panel [hidden] { display: none !important; }
+#gmsm-efficiency-calculator .gmsm-menu-panel > p { margin: 8px; font-size: 12px; color: var(--ux4-muted,#77718a); }
+
+/* edit41: opaque top-layer menus escape clipping and card stacking contexts. */
+#gmsm-efficiency-calculator .gmsm-menu-picker { --gmsm-menu-surface: #fff; --gmsm-menu-group-bg: #f0ebff; }
+[data-theme="dark"] #gmsm-efficiency-calculator .gmsm-menu-picker { --gmsm-menu-surface: #192236; --gmsm-menu-group-bg: #302948; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > .gmsm-menu-panel { background: var(--gmsm-menu-surface) !important; }
+#gmsm-efficiency-calculator .gmsm-menu-picker > .gmsm-menu-panel[popover] { position: fixed; inset: auto; margin: 0; }
+#gmsm-efficiency-calculator .gmsm-job-picker > summary small { display: none !important; }
+#gmsm-efficiency-calculator .gmsm-menu-options .gmsm-menu-group-title { margin: 8px 0 5px; padding: 8px 10px; border-radius: 7px; border-bottom: 1px solid var(--ux4-line,#ddd9ef); background: var(--gmsm-menu-group-bg); color: var(--ux4-accent,#7655d9); font-size: 13px !important; font-weight: 700 !important; }
+#gmsm-efficiency-calculator .gmsm-menu-options button[role="option"] { padding-left: 14px; font-weight: 400 !important; }
+#gmsm-efficiency-calculator .gmsm-battle-context label { white-space: nowrap; }
+
+/* edit43: clear purple category bands, with smaller width and spacing. */
+#gmsm-efficiency-calculator .gmsm-skill-picker > summary { min-height: 32px !important; max-width: 260px; padding: 5px 9px !important; }
+#gmsm-efficiency-calculator .gmsm-skill-picker > summary small { display: none !important; }
+#gmsm-efficiency-calculator .gmsm-skill-picker > .gmsm-menu-panel { width: 260px; padding: 8px; }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options { max-height: min(238px,calc(45vh - 60px)); }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options .gmsm-menu-group-title { margin: 4px 0 2px; padding: 4px 8px; border-radius: 6px; border-top: 0; border-bottom: 1px solid var(--ux4-line,#ddd9ef); background: var(--gmsm-menu-group-bg); color: var(--ux4-accent,#7655d9); font-size: 12px !important; font-weight: 700 !important; line-height: 16px; }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options button[role="option"] { min-height: 24px !important; height: auto !important; padding: 2px 8px !important; margin: 0 !important; line-height: 18px !important; border-radius: 6px; }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options button[data-placeholder="true"] { min-height: 26px; padding: 2px 8px; background: transparent; color: var(--ux4-muted,#77718a); }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options button[data-placeholder="true"]::after { content: none; }
+
+/* edit45: the accepted compact layout also applies to professions. */
+#gmsm-efficiency-calculator .gmsm-job-picker > summary { min-height: 32px !important; max-width: 260px; padding: 5px 9px !important; }
+#gmsm-efficiency-calculator .gmsm-job-picker > .gmsm-menu-panel { width: 260px; padding: 8px; }
+#gmsm-efficiency-calculator .gmsm-job-picker .gmsm-menu-options { max-height: min(238px,calc(45vh - 60px)); }
+#gmsm-efficiency-calculator .gmsm-job-picker .gmsm-menu-options .gmsm-menu-group-title { margin: 4px 0 2px; padding: 4px 8px; border-radius: 6px; border-top: 0; border-bottom: 1px solid var(--ux4-line,#ddd9ef); background: var(--gmsm-menu-group-bg); color: var(--ux4-accent,#7655d9); font-size: 12px !important; font-weight: 700 !important; line-height: 16px; }
+#gmsm-efficiency-calculator .gmsm-job-picker .gmsm-menu-options button[role="option"] { min-height: 24px !important; height: auto !important; padding: 2px 8px !important; margin: 0 !important; line-height: 18px !important; border-radius: 6px; }
+#gmsm-efficiency-calculator .gmsm-menu-picker { --gmsm-custom-bg: #e8f7f3; --gmsm-custom-text: #0f766e; --gmsm-custom-line: #b9ddd5; }
+[data-theme="dark"] #gmsm-efficiency-calculator .gmsm-menu-picker { --gmsm-custom-bg: #15493d; --gmsm-custom-text: #a6efda; --gmsm-custom-line: #397c68; }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options button[data-custom="true"] { margin-top: 6px !important; border-color: var(--gmsm-custom-line) !important; background: var(--gmsm-custom-bg) !important; color: var(--gmsm-custom-text) !important; font-weight: 600 !important; }
+#gmsm-efficiency-calculator .gmsm-skill-picker .gmsm-menu-options button[data-custom="true"]:is(:hover,:focus-visible) { border-color: var(--gmsm-custom-text) !important; }

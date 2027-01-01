@@ -66,6 +66,44 @@
     }
   }
 
+  const efficiencyFeatures = new Set(["ability_compare", "whole_battle", "equipment_compare", "ignore_defense", "max_damage", "hit_cap"]);
+  const efficiencyOcrResults = new Set(["success", "partial", "failure", "cancelled"]);
+  const efficiencyResources = new Set(["bahamut", "report_pdf"]);
+  const efficiencyRecorded = new Set();
+  function efficiency(kind, value) {
+    if (pageSurface !== "efficiency") return false;
+    let eventName, params = {};
+    let dedupe = kind;
+    if (kind === "first_result" && efficiencyFeatures.has(value)) {
+      eventName = "efficiency_first_result";
+      params.feature = value;
+    } else if (kind === "feature" && efficiencyFeatures.has(value)) {
+      eventName = "efficiency_feature_use";
+      params.feature = value;
+      dedupe += ":" + value;
+    } else if (kind === "ocr" && efficiencyOcrResults.has(value)) {
+      eventName = "efficiency_ocr_result";
+      params.status = value;
+      dedupe += ":" + value;
+    } else if (kind === "resource" && efficiencyResources.has(value)) {
+      eventName = "efficiency_resource_click";
+      params.resource = value;
+      dedupe += ":" + value;
+    } else return false;
+
+    const key = "gmsm:efficiency:analytics:" + dedupe;
+    if (efficiencyRecorded.has(key)) return false;
+    try { if (sessionStorage.getItem(key)) return false; } catch (_) {}
+    const payload = {tool_id:"calc-efficiency", tool_name:"傷害效益計算機", tool_category:"calculator", tool_surface:"efficiency", ...params};
+    if (isLocalHost(location.hostname)) {
+      // Local verification only. Never initialize or call GA on a local preview.
+      (window.GMSMEfficiencyAnalyticsPreview ||= []).push([eventName, payload]);
+    } else if (!send(eventName, payload)) return false;
+    efficiencyRecorded.add(key);
+    try { sessionStorage.setItem(key, "1"); } catch (_) {}
+    return true;
+  }
+
   function clearCurrent() {
     currentTool = null;
     useRecorded = false;
@@ -306,5 +344,5 @@
     queueMicrotask(restoreVisibleView);
   });
 
-  window.GMSMAnalytics = Object.freeze({ viewMain, viewInfo, use, ready, loadError, drawStats, captureContext, exportImage });
+  window.GMSMAnalytics = Object.freeze({ viewMain, viewInfo, use, ready, loadError, drawStats, captureContext, exportImage, efficiency });
 })();

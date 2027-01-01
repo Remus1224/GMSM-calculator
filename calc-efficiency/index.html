@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="zh-Hant" class="gmsm-site-preview site-theme glass-theme"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>傷害效益計算機｜楓之谷M 也許有用的工具</title>
+  <link rel="icon" href="data:,">
+  <script src="../assets/js/site-theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site-theme.css">
+  <link rel="stylesheet" href="../assets/css/glass.css">
+  <link rel="stylesheet" href="../assets/css/site-components.css?v=search2">
+  <link rel="stylesheet" href="local-components.css">
+  <link rel="stylesheet" href="../assets/css/tool-shell.css">
+  <link rel="stylesheet" href="styles.css?v=shared-phase6">
+  <link rel="stylesheet" href="calculator-ui.css?v=skill-row2">
+  <link rel="stylesheet" href="battle-desktop.css?v=shared-phase3">
+  <link rel="stylesheet" href="menu-picker.css?v=UX5-R621-edit82">
+  <link rel="stylesheet" href="site-integration.css?v=whole-estimate-pending-1">
+  <link rel="stylesheet" href="info-cards.css?v=original-summary-glass">
+  <script src="../assets/js/glass.js"></script>
+  <script src="../assets/js/site-view-switch.js"></script>
+  <script type="module" src="site-controls.js?v=clear-image-2"></script>
+  
+</head>
+<body class="calculator-standalone" style="margin: 0px;">
+  <div id="gmsm-efficiency-calculator" data-gmsm-view="guide" class="gmsm-r1 gmsm-r2-guided gmsm-r3-taskhub gmsm-r4-compact gmsm-r5-polish gmsm-r51-fix gmsm-r6-direct gmsm-r61-manualfirst gmsm-r62-compare gmsm-r63-desktop gmsm-r64-desktop gmsm-r65-desktop gmsm-r66-desktop gmsm-r67-desktop gmsm-r69-desktop gmsm-r610-desktop gmsm-r611-desktop gmsm-r612-desktop gmsm-r613-desktop gmsm-r614-desktop gmsm-r615-desktop gmsm-r616-desktop gmsm-r617-desktop gmsm-r618-desktop gmsm-r619-desktop gmsm-r620-desktop gmsm-r621-desktop"><main class="app-shell">
+    
+
+    <header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">傷害效益計算機</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+    <nav class="gmsm-workflow" aria-label="效益計算機主要功能">
+      <button type="button" data-gmsm-view="guide" aria-current="page"><span>使用說明</span></button>
+      <button type="button" data-gmsm-view="compare" aria-current="false"><span>能力比較</span></button>
+      <button type="button" data-gmsm-view="ied" aria-current="false"><span>無視防禦與大傷</span></button>
+    </nav>
+
+    <section id="gmsmGuide" class="gmsm-guide-workspace" data-gmsm-workspace="guide" aria-labelledby="gmsmGuideTitle">
+      <header class="site-content-heading" data-heading-layout="intro">
+        <div class="site-heading-copy">
+          <span class="site-heading-kicker" hidden>第一次使用</span>
+          <h2 id="gmsmGuideTitle">傷害效益計算機使用說明</h2>
+          <p class="site-tool-notice">第一次使用可以從建立角色資料開始。也可以直接選擇你現在想做的事。</p>
+          <div class="site-heading-actions">
+            <button type="button" class="site-important-action" data-gmsm-action="guide-start">前往能力比較</button>
+          </div>
+        </div>
+        <ol class="gmsm-guide-flow site-stat-grid" aria-label="基本使用流程">
+          <li class="site-record-cell"><span class="site-table-number">1</span><div><strong>建立角色資料</strong><small class="site-tool-notice">上傳截圖或手動輸入，核對後儲存</small></div></li>
+          <li class="site-record-cell"><span class="site-table-number">2</span><div><strong>選技能與目標</strong><small class="site-tool-notice">確認攻擊段、倍率和 BOSS 條件</small></div></li>
+          <li class="site-record-cell"><span class="site-table-number">3</span><div><strong>查看未卡頂傷害增幅</strong><small class="site-tool-notice">找出值得優先比較的裝備屬性</small></div></li>
+        </ol>
+      </header>
+
+      <section class="gmsm-guide-section" aria-labelledby="manual-heading"><h3 id="manual-heading" class="site-section-title">操作手冊</h3>
+<div class="eff-manual manual-tasks"><fieldset aria-label="操作手冊任務"><div class="manual-task-list" role="tablist" aria-label="操作手冊任務">
+<button type="button" role="tab" class="site-view-tab" id="manual-task-0" aria-controls="manual-panel-0" aria-selected="true">事前準備</button>
+<button type="button" role="tab" class="site-view-tab" id="manual-task-5" aria-controls="manual-panel-5" aria-selected="false">試算設定</button>
+<button type="button" role="tab" class="site-view-tab" id="manual-task-1" aria-controls="manual-panel-1" aria-selected="false">裝備比較</button>
+<button type="button" role="tab" class="site-view-tab" id="manual-task-2" aria-controls="manual-panel-2" aria-selected="false">無視與大傷</button>
+<button type="button" role="tab" class="site-view-tab" id="manual-task-3" aria-controls="manual-panel-3" aria-selected="false">傷害上限</button>
+<button type="button" role="tab" class="site-view-tab" id="manual-task-4" aria-controls="manual-panel-4" aria-selected="false">其他</button>
+</div>
+<section class="manual-panel manual-gear-example" id="manual-panel-0" aria-labelledby="manual-task-title-0">
+  <h4 id="manual-task-title-0">事前準備</h4>
+  <p class="manual-secondary">先準備符合平常打王狀態的角色面板，完成截圖、辨識與儲存。</p>
+  <article class="manual-gear-stage">
+    <div><h5>準備角色能力面板</h5>
+      <ol>
+        <li>核對面板有主要攻擊力、攻擊力%、傷害%、BOSS 攻擊力%、致命攻擊傷害%、最終傷害%、最大傷害和無視防禦率。物理角色看物理那組，魔法角色看魔法那組。若要手動輸入，可以直接記下這些數值。</li>
+      </ol>
+      <p>比較換裝時，先穿著目前裝備 A 取面板。</p>
+    </div>
+  </article>
+  <article class="manual-gear-stage">
+    <div>
+      <h5>上傳前，先準備完整遊戲截圖</h5><p class="manual-capture-warning"><strong>截圖前須知</strong>　<span>先吃滿平常打王會用的藥水，並開啟常駐 Buff（包含寵物自動施放的 Buff）。等效果都生效、面板數值穩定後，再截角色能力面板。</span></p>
+      <p>開啟繁體中文的「能力值」畫面。<strong class="manual-essential">手機直接截整個螢幕，電腦擷取完整遊戲畫面</strong>，視窗模式請保留整個遊戲視窗。</p>
+      <p>使用原始截圖，保留能力值分頁、整個面板與周圍畫面。<strong class="site-tool-notice" data-severity="critical">請勿翻拍或只裁出數值表</strong>，以免系統找不到面板，或讀錯小數點與百分號。若要手動輸入，可以直接記下面板數字。</p>
+    </div>
+    <figure><div class="manual-ocr-error-image"><img src="assets/manual-ocr-example-4.png" alt="成功範例｜完整遊戲畫面" loading="lazy"><span class="manual-ocr-error-mark manual-ocr-success-mark" aria-hidden="true">✓</span></div><figcaption><strong>成功範例｜完整遊戲畫面</strong><br>保留遊戲畫面、能力值分頁和整個面板。</figcaption></figure>
+  </article>
+  <article class="manual-gear-stage">
+    <div><h5>前往能力比較，提供角色資料</h5>
+      <p>要上傳截圖就保留「自動辨識」，選好完整的繁體中文角色能力截圖，再按「辨識角色能力」。辨識失敗時，請看本頁下方的「辨識失敗怎麼辦？」。</p>
+      <p>選錯圖時，按「清除圖片」後重新上傳。已儲存的角色數值和試算設定會保留。</p>
+      <p>也可以先選物理或魔法，再按「手動輸入」，填入準備好的面板數值。</p>
+    </div>
+  </article>
+  <article class="manual-gear-stage">
+    <div><h5>核對並儲存角色數值</h5>
+      <p>核對物理或魔法類型，並對照原圖或記下的面板數值。有缺漏就按「補填」，有誤就按「修改」。輸入後按「儲存」。</p>
+      <p>攻擊力與最大傷害填完整整數。百分比欄填 1 代表 1%。</p><p>核對並儲存後，切到「試算設定」選技能並查看增幅。</p>
+    </div>
+    <figure class="manual-demo" inert>
+      <figcaption>範例｜確認角色數值</figcaption>
+      <div class="ux-character-stat site-summary-card manual-demo-tile"><div class="ux-character-stat-heading"><small>魔法攻擊力</small><button type="button" class="site-action-compact site-button manual-demo-button" tabindex="-1" aria-disabled="true">儲存</button></div><input aria-label="魔法攻擊力" class="ux-character-inline-input site-field site-glass-field" type="number" readonly tabindex="-1" value="82119"></div>
+    </figure>
+  </article>
+  <section class="manual-extra-section"><h5>辨識失敗怎麼辦？</h5>
+    <div class="manual-ocr-steps">
+      <p>請先換回完整遊戲畫面的原始截圖。如果面板定位仍然失敗，可改用「整張圖片辨識」。有漏字或誤讀時，對照原圖後補填或修改，再儲存。</p>
+      <div class="manual-ocr-errors">
+      <figure><div class="manual-ocr-error-image"><img src="assets/manual-ocr-example-1.png" alt="失敗範例｜裁掉遊戲畫面" loading="lazy"><span class="manual-ocr-error-mark" aria-hidden="true">×</span></div><figcaption><strong>失敗範例｜裁掉遊戲畫面</strong><br>即使大部分欄名和數字還在，面板邊界或周圍畫面缺失，仍可能讓系統找不到正確區域。</figcaption></figure>
+      <figure><div class="manual-ocr-error-image"><img src="assets/manual-ocr-example-2.png" alt="失敗範例｜用手機翻拍螢幕" loading="lazy"><span class="manual-ocr-error-mark" aria-hidden="true">×</span></div><figcaption><strong>失敗範例｜用手機翻拍螢幕</strong><br>斜拍、反光和螢幕彩紋容易讓小數點、百分號或數字被讀錯。</figcaption></figure>
+      <figure><div class="manual-ocr-error-image"><img src="assets/manual-ocr-example-3.png" alt="失敗範例｜只截能力數值表" loading="lazy"><span class="manual-ocr-error-mark" aria-hidden="true">×</span></div><figcaption><strong>失敗範例｜只截能力數值表</strong><br>只保留表格會失去能力值分頁及周圍畫面，系統可能無法定位。</figcaption></figure>
+    </div>
+    </div>
+  </section>
+</section>
+<section class="manual-panel manual-gear-example" id="manual-panel-1" aria-labelledby="manual-gear-title">
+  <h4 id="manual-gear-title">比較兩件裝備的最終傷害</h4>
+  <p><strong class="manual-essential">先儲存穿著舊裝的角色面板。</strong><span class="manual-secondary">這個例子的面板終傷是 </span><span class="manual-baseline-value">95.5%</span><span class="manual-secondary">。</span></p>
+  <article class="manual-gear-stage">
+    <div>
+      <h5>填寫裝備 A 與 B</h5>
+      <ol>
+        <li><strong class="manual-essential">目前裝備 A</strong> 選「最終傷害%」，填 <strong class="site-tool-notice" data-severity="operation">3</strong>。</li>
+        <li><strong class="manual-essential">新裝備 B</strong> 選「最終傷害%」，填 <strong class="site-tool-notice" data-severity="operation">8</strong>。</li>
+      </ol>
+      <p>計算機會從目前面板扣掉 A，再加上 B。這個例子的終傷會從 95.5% 變成 100.5%。</p>
+    </div>
+    <figure class="manual-demo" inert>
+      <figcaption>範例｜裝備比較</figcaption>
+      <div class="site-summary-card manual-demo-tile"><div class="manual-demo-heading"><strong>A　目前裝備</strong></div><div class="manual-demo-equipment-row"><button type="button" class="site-field site-glass-field manual-demo-select" tabindex="-1" aria-disabled="true">最終傷害% <span aria-hidden="true">⌄</span></button><span class="gmsm-ied-percent-field"><input class="gmsm-equipment-value site-field site-glass-field" type="number" value="3" readonly tabindex="-1"><b>%</b></span></div></div><div class="site-summary-card manual-demo-tile"><div class="manual-demo-heading"><strong>B　新裝備</strong></div><div class="manual-demo-equipment-row"><button type="button" class="site-field site-glass-field manual-demo-select" tabindex="-1" aria-disabled="true">最終傷害% <span aria-hidden="true">⌄</span></button><span class="gmsm-ied-percent-field"><input class="gmsm-equipment-value site-field site-glass-field" type="number" value="8" readonly tabindex="-1"><b>%</b></span></div></div>
+    </figure>
+  </article>
+  <article class="manual-gear-stage">
+    <div>
+      <h5>查看比較結果</h5>
+      <p>換成 B 後，未卡頂傷害增加 <strong class="site-tool-notice" data-severity="operation">2.5575%</strong>，對 BOSS 的單擊上限維持原值。</p>
+      <p>想核對代入值，可以展開結果下方的「計算方式」。</p>
+    </div>
+    <figure class="manual-demo" inert>
+      <figcaption>範例｜比較結果</figcaption>
+      <div class="site-summary-card gmsm-equipment-metric manual-demo-metric"><div class="gmsm-equipment-metric-copy"><span>未卡頂傷害增幅</span><small>依所選技能試算</small></div><strong class="site-stat-value manual-value-highlight" data-tone="success">+2.5575%</strong></div><div class="site-summary-card gmsm-equipment-metric manual-demo-metric"><div class="gmsm-equipment-metric-copy"><span>對 BOSS 的單擊上限增幅</span><small>上限相同</small></div><strong class="site-stat-value" data-tone="neutral">0.0000%</strong></div><small>最終傷害% +5% · 魔王秘藥未啟用</small>
+    </figure>
+  </article>
+</section>
+<section class="manual-panel manual-gear-example" id="manual-panel-2" aria-labelledby="manual-task-title-2">
+  <h4 id="manual-task-title-2">試算無視防禦與大傷</h4>
+  <p><strong class="manual-essential">開啟「無視防禦與大傷」，依實際 BOSS 與難度選擇防禦率，再確認技能額外無視與破壞防具。</strong></p>
+  <article class="manual-gear-stage">
+    <div><h5>替換一個無視防禦來源</h5><ol><li>選「替換」。舊來源填 3，新來源填 5。</li><li>查看對指定 BOSS 的傷害倍率增幅。這個範例的結果是 <strong class="site-tool-notice" data-severity="operation">+1.0520%</strong>。</li></ol><p>新增獨立無視防禦來源時，請按「增加」，再填入新來源的無視防禦率。套裝或 HEXA 合併來源請先核對。</p></div>
+    <figure class="manual-demo manual-demo-ied" inert>
+      <figcaption>範例｜試算無視防禦</figcaption><div class="manual-demo-shell">
+      <div class="manual-demo-heading"><strong>無視防禦效益</strong><div class="site-radio-group gmsm-ied-mode"><div class="site-radio-option"><input id="manual-mode-replace" type="radio" name="manual-ied-mode" checked><label class="site-radio-text" for="manual-mode-replace">替換</label></div><div class="site-radio-option"><input id="manual-mode-add" type="radio" name="manual-ied-mode"><label class="site-radio-text" for="manual-mode-add">增加</label></div></div></div><div class="manual-demo-pair"><label class="manual-demo-input"><span class="gmsm-field-label">原本來源</span><span class="manual-demo-value"><input class="site-field site-glass-field" value="3" readonly tabindex="-1"><small>%</small></span></label><label class="manual-demo-input"><span class="gmsm-field-label">新的來源</span><span class="manual-demo-value"><input class="site-field site-glass-field" value="5" readonly tabindex="-1"><small>%</small></span></label><label class="site-toggle-control manual-demo-armor"><input type="checkbox">破壞防具</label></div><div class="gmsm-advanced-summary site-summary-card"><div class="gmsm-advanced-output"><span>對指定 BOSS 的傷害倍率增幅</span><strong class="site-stat-value">+1.0520%</strong></div></div></div>
+    </figure>
+  </article>
+  <article class="manual-gear-stage">
+    <div><h5>試算增加最大傷害</h5><p>在「增加最大傷害」填 <strong class="site-tool-notice" data-severity="operation">10000000</strong>。這個範例的單擊上限增幅是 <strong class="site-tool-notice" data-severity="operation">+4.45%</strong>。</p><p>打得到新上限時，才能拿到完整增幅。</p></div>
+    <figure class="manual-demo" inert>
+      <figcaption>範例｜試算最大傷害</figcaption><div class="manual-demo-shell">
+      <div class="gmsm-current-panel-title"><strong>最大傷害效益</strong><small>目前 <b class="site-stat-value">224,497,399</b></small></div><label class="manual-demo-input"><span class="gmsm-field-label">增加最大傷害</span><span class="manual-demo-value"><input class="site-field site-glass-field" value="10000000" readonly tabindex="-1"></span></label><div class="gmsm-advanced-summary site-summary-card"><div class="gmsm-advanced-output"><span>最大傷害上限增幅<br><small>224,497,399 → 234,497,399</small></span><strong class="site-stat-value">+4.45%</strong></div></div></div>
+    </figure>
+  </article>
+</section>
+<section class="manual-panel manual-gear-example" id="manual-panel-3" aria-labelledby="manual-task-title-3">
+  <h4 id="manual-task-title-3">怎麼看技能有沒有打到上限？</h4>
+  <p><strong class="manual-essential">先查同一隻 BOSS、同一招技能在實戰條件下的有效單擊上限。</strong></p>
+  <article class="manual-gear-stage">
+    <div><h5>查單擊上限</h5><p>在「無視防禦與大傷」選 BOSS，填技能額外無視，依破壞防具是否生效讀對應的一列。</p><p>例如 BOSS 防禦率 70%、技能額外無視 15%、破壞防具未生效，讀第二列 <strong class="site-tool-notice" data-severity="operation">149,380,569</strong>。</p></div>
+    <figure class="manual-demo" inert>
+      <figcaption>範例｜對 BOSS 的單擊上限</figcaption><div class="manual-demo-shell">
+      <dl class="manual-cap-results site-stat-grid site-record-grid gmsm-info-cards"><div class="site-record-cell site-summary-card"><dt>一般攻擊（無額外無視）</dt><dd class="site-stat-value">136,180,122</dd></div><div class="site-record-cell site-summary-card"><dt>技能額外無視</dt><dd class="site-stat-value manual-value-highlight">149,380,569</dd></div><div class="site-record-cell site-summary-card"><dt>技能額外無視＋破壞防具</dt><dd class="site-stat-value">168,238,351</dd></div></dl></div>
+    </figure>
+  </article>
+  <article class="manual-gear-stage">
+    <div><h5>對照最高與最低一擊</h5><ul><li>最高也低於上限，屬於未卡頂。</li><li>最高碰頂、最低低於上限，屬於部分卡頂。</li><li>連最低也達到上限，屬於穩頂。</li></ul><p>上限是估算值。數字接近時，先核對目標與增益。重測可先移除破壞防具，避免同一場有不同上限。</p></div>
+    
+  </article>
+</section>
+<section class="manual-panel manual-gear-example" id="manual-panel-4" aria-labelledby="manual-task-title-4">
+  <h4 id="manual-task-title-4">常見問題</h4>
+  
+  <article class="manual-gear-stage">
+    <div><h5>辨識有漏字或比較沒有結果</h5><p>改用「補填」或手動輸入，確認角色能力已儲存。未知數值請先核對。再檢查技能倍率、BOSS 設定及裝備 A／B 是否填齊。</p></div>
+    
+  </article>
+  <article class="manual-gear-stage">
+    <div><h5>排名和上次不同</h5><p>核對自訂增加量、技能等級、藥水及 BOSS 條件。要看代入值，可展開各區的「計算方式」。</p></div>
+    
+  </article>
+  <article class="manual-gear-stage">
+    <div><h5>想更換角色</h5><p>本機只保留一份自動存檔。先記下原角色數值。「全部重置」會清除角色資料與試算設定，<strong class="site-tool-notice" data-severity="critical">清除後無法復原</strong>。</p></div>
+    
+  </article>
+
+</section>
+<section class="manual-panel manual-gear-example" id="manual-panel-5" aria-labelledby="manual-task-title-5">
+  <h4 id="manual-task-title-5">試算設定</h4>
+  <p><strong class="manual-essential">角色數值儲存後，回到「能力比較」，設定這次要比較的技能和能力增量。</strong></p>
+  <article class="manual-gear-stage manual-skill-multiplier">
+    <div><h5>設定技能倍率</h5><p>選職業、技能、攻擊段和等級，或直接填技能傷害%。例如 275% × 8 下，只填 275。</p><p>部分能力卡會顯示「請填寫技能傷害%」。請先選技能或填入倍率，再看結果。</p></div>
+    
+  </article>
+  <article class="manual-gear-stage"><div><h5>設定技能額外加成與藥水</h5><p>展開「技能額外加成（選填）」，只填面板未包含的技能專屬傷害和終傷。額外無視到「BOSS 與技能設定」填寫。面板已包含魔王秘藥時，請取消勾選。</p></div></article><article class="manual-gear-stage">
+    <div><h5>查看未卡頂增幅</h5><p>在最終傷害卡按「自訂」，填 1。這個範例的角色試算結果為 <strong class="site-tool-notice" data-severity="operation">+0.5115%</strong>。紅字是設定的能力增加量，藍字是試算傷害增幅，紫字是目前的無視防禦率。展開「計算方式」可核對代入值，按「還原自訂」可恢復預設增加量。</p><p>想比較其他能力，可填入實際能取得的增加量。想反查提升 1% 需要多少能力，可展開對應區塊。</p></div>
+    <figure class="manual-demo" inert>
+      <figcaption>範例｜最終傷害%</figcaption>
+      <div class="site-summary-card manual-demo-tile"><div class="manual-demo-heading"><span>最終傷害%　<b class="manual-demo-increase">增加 1%</b></span><button type="button" class="site-action-compact site-button manual-demo-button" tabindex="-1" aria-disabled="true">自訂</button></div><div class="manual-demo-heading"><strong class="site-stat-value manual-demo-gain">+0.5115%</strong><button type="button" class="site-action-compact site-button manual-demo-button" tabindex="-1" aria-disabled="true">計算方式</button></div></div>
+    </figure>
+  </article>
+  <section class="manual-extra-section"><h5>進階｜整場估算</h5>
+    <ol>
+      <li>完成角色資料後，在「能力比較」勾選「啟用整場估算」。</li><li>關閉整場估算時，藍字顯示<strong class="manual-essential">未卡頂傷害增幅</strong>。開啟後，藍字顯示<strong class="manual-essential">預估整場傷害增幅</strong>。</li>
+      <li><strong class="manual-essential">穩頂傷害占比</strong>填已穩頂技能的傷害占整場總傷的比例。例如兩招穩頂技能分別占整場 20% 與 10%，<strong class="site-tool-notice" data-severity="operation">合計填 30</strong>。沒有穩頂技能就填 0。</li>
+      <li><strong class="manual-essential">這招的有效傷害占比</strong>在手機版縮寫為「占比%」，只用於所選技能的技能傷害%試算。填該技能未打頂的傷害占整場總傷的比例。例如這招占整場 8%，而且每一下都沒打頂，<strong class="site-tool-notice" data-severity="operation">就填 8</strong>。若只有部分打頂且無法拆出未打頂傷害，<strong class="manual-essential">請先留空</strong>。</li>
+      <li>結果是估算。攻擊只有部分打頂、換裝後卡頂狀態改變，或實戰出招與增益覆蓋不同，都會影響結果。</li>
+    </ol>
+  </section>
+</section>
+</fieldset></div></section>
+      <div class="gmsm-guide-research" role="group" aria-label="研究文章與完整報告">
+<div class="manual-research-grid">
+        <a class="manual-research-card" data-efficiency-resource="bahamut" href="https://forum.gamer.com.tw/C.php?bsn=29461&amp;snA=23874" target="_blank" rel="noopener">
+          <span class="manual-research-icon manual-research-bahamut"><img src="assets/bahamut-site-icon.ico" alt="" width="32" height="32" loading="lazy"></span>
+          <span class="manual-research-copy"><small>巴哈姆特 · forum.gamer.com.tw</small><strong>巴哈姆特文章</strong><span>閱讀傷害公式的研究過程、實測與圖證。</span></span>
+          <span class="manual-research-arrow" aria-hidden="true"></span>
+        </a>
+        <a class="manual-research-card" data-efficiency-resource="report_pdf" href="assets/MSM_Bahamut_Final.pdf" target="_blank" rel="noopener">
+          <span class="manual-research-icon manual-research-pdf" aria-hidden="true"><span class="manual-research-paper"></span><b>PDF</b></span>
+          <span class="manual-research-copy"><small>研究文件 · PDF</small><strong>完整研究報告</strong><span>查閱詳細公式推導、實測數據及驗算。</span></span>
+          <span class="manual-research-arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+      </div>
+
+      <details class="gmsm-trial-notes">
+        <summary>注意事項</summary>
+        <ol>
+          <li><strong>角色資料與存檔</strong>　優先用本人登入後開啟的角色能力值。本機保留一份自動存檔，想用別組數字練習可另開瀏覽器設定檔。</li>
+          <li><strong>辨識後核對</strong>　玩家資訊中的部分面板數值可能不會即時更新。辨識後請核對攻擊力與攻擊力%、最大傷害位數和無視防禦率。確實為零才填 0，缺資料請補填。</li>
+          <li><strong>輸入與技能</strong>　固定攻擊力和最大傷害填整數。百分比欄位填 1 代表 1%。多段技能填想比較的那一段倍率，無須乘上打擊次數。</li>
+          <li><strong>百分點怎麼看</strong>　面板終傷從 95.5% 提升到 100.5%，自訂增量填 5。能力卡算出的傷害增幅則是試算結果。</li>
+          <li><strong>技能加成與藥水</strong>　只補填面板未包含的技能專屬傷害、技能終傷和技能無視。同類傷害加成先相加，額外無視另填 BOSS 設定。換職業或技能後請重新核對。面板已包含魔王秘藥時，請勿重複勾選。</li>
+          <li><strong>同條件比較能力</strong>　排名會依自訂增加量、技能倍率及 BOSS 條件改變。比較兩次結果時，先核對這些設定，增加量可填實際取得的數字。</li>
+          <li><strong>裝備 A／B</strong>　面板保留穿著目前裝備 A 的能力。A 填舊裝提供的能力，B 填新裝提供的能力，計算機先扣 A 再加 B。換裝若改變套裝效果，也要核對失去及新增的能力。</li>
+          <li><strong>比較結果沒出現</strong>　先確認角色數值已儲存，再依序檢查技能倍率、BOSS 設定，以及 A／B 的能力與數值是否填齊。</li>
+          <li><strong>怎麼判斷卡頂</strong>　用同一招的最高與最低傷害對照有效單擊上限。最高未到上限是未卡頂，只有部分攻擊達到上限是部分卡頂，最低也達到上限是穩頂。</li>
+          <li><strong>換裝後的上限</strong>　比較裝備時，分開看未卡頂傷害增幅與有效單擊上限增幅。只有打得到提高後的新上限，才能拿到完整的上限增幅。</li>
+          <li><strong>無視防禦與替換</strong>　新增或替換無視時，先確認填的是獨立來源，替換的舊來源須已包含在角色面板。套裝、HEXA 屬性與群星共振可能合併，請依實際組合核對。裝備比較與無視防禦及大傷會共用 BOSS 與技能設定。</li>
+          <li><strong>破壞防具的生效時間</strong>　生效和空窗期可分開試算。如果效果只覆蓋部分戰鬥，請依當時有沒有生效選單擊上限結果。</li>
+          <li><strong>單擊上限與實戰</strong>　有效單擊上限以面板最大傷害與防禦後倍率估算。面板無視和技能無視各用 100% 減掉，再把剩餘比例相乘。破壞防具生效時也乘上它的剩餘比例。乘完再取位，例如 47.821% 只留 47.8%。依 BOSS、難度與測試設定選防禦力，等級相同也可能不同。小怪和符文也可能影響實測。</li>
+          <li><strong>數值很接近時</strong>　兩套配置的預估收益若差距很小，技能命中次數、爆發時機和卡頂狀態都可能影響結果。可用常打的 BOSS 和慣用技能再核對。若要重測，盡量固定時長與增益流程。</li>
+          <li><strong>研究範圍</strong>　能力與裝備增幅以所選技能、同一目標和對應的試算設定為準。六轉配點與兩場戰鬥分析屬延伸研究，目前尚未納入公開計算流程。</li>
+                  <li><strong>固定條件與實戰差異</strong>　試算以固定面板、技能、BOSS 防禦與增益條件做比較，可視為打樁式估算。實際打王時，走位、停手、攻擊落空、轉階段及隊友增益都可能改變整場收益。</li>
+          <li><strong>傷害增幅與實際跳字</strong>　能力比較估算同一技能、同一目標及相同條件下的傷害增幅。要預測實際每擊傷害，還需要用對應目標的實測資料校準。換 BOSS、攻擊段或測試條件後，請用對應的紀錄核對。</li>
+          <li><strong>非官方模型</strong>　傷害公式與上限模型依玩家實測整理，未取得官方完整結算規則。不同職業、技能特殊機制或版本更新後，可能需要重新驗證。</li>
+          <li><strong>數字顯示精度</strong>　面板與戰鬥分析的顯示值可能已經取整。即使代入相同畫面數字，估算結果仍可能與遊戲內的完整傷害有些差異。</li>
+          <li><strong>使用試算結果</strong>　結果供比較與規劃參考。換裝、購買或消耗強化資源前，請以遊戲內說明及自己的實戰紀錄核對。</li>
+        </ol>
+      </details>
+    </section>
+
+    <div id="gmsmDesktopSetupGrid" class="gmsm-desktop-setup-grid" data-site-space="cards"></div>
+
+    <dialog id="manualAttackChoice" aria-labelledby="manualAttackTitle">
+      <form method="dialog">
+        <strong id="manualAttackTitle">手動輸入前，請選擇主要攻擊類型</strong>
+        <button class="site-button site-operation" value="physical">物理</button>
+        <button class="site-button site-operation" value="magic">魔法</button>
+        <button class="site-button" value="cancel">取消</button>
+      </form>
+    </dialog>
+    <section id="gmsmDirectCompareIntro" class="gmsm-direct-intro gmsm-glass-panel" data-gmsm-workspace="compare" aria-labelledby="gmsmDirectTitle">
+      <div class="gmsm-direct-title">
+        <h2 id="gmsmDirectTitle">主要攻擊類型</h2>
+        <p class="calculator-setup-hint">上傳截圖可自動辨識，也可以自己選物理或魔法。</p>
+      </div>
+      <div id="gmsmDirectJobMount" class="gmsm-direct-job"><select id="attackTypeSelect" aria-label="主要攻擊類型"><option value="">自動辨識</option><option value="physical">物理</option><option value="magic">魔法</option></select></div>
+    </section>
+
+    <section id="gmsmStart" class="gmsm-start-screen" aria-labelledby="gmsmStartTitle">
+      <section class="gmsm-preflight gmsm-glass-panel" aria-labelledby="gmsmStartTitle">
+        <div class="gmsm-preflight-copy">
+          <h2 id="gmsmStartTitle">開始前準備</h2>
+        </div>
+        <ul class="gmsm-preflight-list" aria-label="開始分析前需要的資料">
+          <li data-kind="required"><span class="gmsm-preflight-mark">✓</span><span><b>角色能力</b><small>必要</small></span></li>
+          <li data-kind="optional"><span class="gmsm-preflight-mark">＋</span><span><b>BOSS無視防禦率</b><small>特定比較需要</small></span></li>
+        </ul>
+      </section>
+
+      <div class="gmsm-prepare-grid">
+        <section class="gmsm-analysis-setup gmsm-glass-primary" aria-labelledby="gmsmSetupTitle">
+          <div class="gmsm-section-number"><span>1</span><div><small>設定</small><h2 id="gmsmSetupTitle">職業與 BOSS</h2></div></div>
+          <div id="gmsmJobMount"><section id="jobSetup" class="ux-job-setup is-required" hidden inert aria-labelledby="jobSetupTitle">
+            <div class="ux-job-setup-copy"><span class="ux-job-kicker">職業</span><h2 id="jobSetupTitle">選擇職業</h2></div>
+            <div class="ux-job-setup-controls"><label>職業<select id="jobSelect"><option value="">請選擇職業</option></select></label><div class="ux-job-attack-summary"><span>主要攻擊</span><strong id="jobAttackTypeDisplay">自動判定</strong></div></div>
+            <div id="jobSetupStatus" class="ux-job-setup-status">尚未選擇</div>
+          </section></div>
+          <div class="gmsm-boss-context">
+            <div class="gmsm-boss-heading"><div><span class="gmsm-context-label">目標</span><strong>BOSS</strong></div><span class="gmsm-required-pill">必要</span></div>
+            <div class="gmsm-label-with-help"><span>BOSS無視防禦率</span><button id="gmsmDefenseHelp" class="gmsm-help-dot" type="button" aria-expanded="false" aria-controls="gmsmDefenseHelpText" aria-label="說明 BOSS無視防禦率">?</button><span id="gmsmDefenseHelpText" class="gmsm-inline-help" hidden>這是 BOSS 的固定戰鬥數值，選擇 BOSS 後會自動帶入。</span></div>
+            <input id="gmsmStartDefense" type="hidden" value="">
+          </div>
+          <div id="gmsmSetupStatus" class="gmsm-setup-status" role="status" aria-live="polite">尚未設定</div>
+        </section>
+
+        <section class="gmsm-provide-data gmsm-glass-panel" aria-labelledby="gmsmProvideTitle">
+          <div class="gmsm-section-number"><span>2</span><div><small>資料</small><h2 id="gmsmProvideTitle">提供資料</h2></div></div>
+          <div class="gmsm-data-source" data-gmsm-data-card="character">
+            <div class="gmsm-source-main"><div class="gmsm-source-title"><span>角色能力</span><em>必要</em></div></div>
+            <strong id="gmsmCharacterDataStatus" class="gmsm-source-status">尚未提供</strong>
+            <div class="gmsm-source-actions"><button type="button" data-gmsm-action="character" class="gmsm-primary-action">上傳截圖</button><button type="button" id="gmsmManualCharacterBtn" class="gmsm-secondary-action">手動輸入</button></div>
+          </div>
+          <p class="gmsm-privacy">僅在瀏覽器內辨識</p>
+        </section>
+      </div>
+
+      <section class="gmsm-result-hub gmsm-glass-panel" aria-labelledby="gmsmUnlockTitle">
+        <div class="gmsm-result-hub-heading"><div class="gmsm-section-number"><span>3</span><div><small>結果</small><h2 id="gmsmUnlockTitle">可用分析</h2></div></div><p id="gmsmResultHubSummary">等待必要資料</p></div>
+        <div class="gmsm-result-tools">
+          <button id="gmsmUnlockCompare" type="button" data-gmsm-action="compare" disabled><span><b>能力比較</b><small>屬性效益</small></span><strong id="gmsmCompareStatus">未解鎖</strong></button>
+        </div>
+      </section>
+    </section>
+    <div class="gmsm-context-strip"><button type="button" data-gmsm-action="job"><span id="gmsmMiniJob">尚未選職業</span> <small>變更</small></button><span id="gmsmMiniStatus">準備中</span><button type="button" id="gmsmMiniNext" class="gmsm-mini-next">下一步</button><button type="button" data-gmsm-view="start">回到準備</button></div>
+
+<nav class="ux-section-nav gmsm-legacy-nav" aria-label="計算流程，可自由切換">
+      <button type="button" data-ux-scroll="character">角色資料</button>
+      <button type="button" data-ux-scroll="compare">能力比較</button>
+      
+    </nav>
+
+    <div id="uxPlayerStatusStrip" class="ux-player-status-strip gmsm-legacy-nav" aria-label="資料狀態">
+      <span>職業 <b id="uxPlayerJobStatus">尚未選擇</b></span>
+      <span>角色 <b id="uxPlayerCharacterStatus">尚未載入</b></span>
+      <span>無增傷基準 <b id="uxPlayerBaselineStatus">尚未完成</b></span>
+      <span>完整爆發 <b id="uxPlayerBurstStatus">尚未完成</b></span>
+      <span class="ux-player-context">計算 <b id="uxPlayerContextStatus">正式資料</b></span>
+    </div>
+
+    <section id="uxDataOverview" class="ux-data-overview gmsm-legacy-nav" aria-label="目前資料">
+      <div class="ux-overview-heading">
+        <div><h2>目前資料</h2></div>
+        <span id="uxOverallStatus" class="ux-status-chip neutral">等待資料</span>
+      </div>
+      <div class="ux-overview-grid">
+        <article class="ux-overview-card"><span>角色資料</span><strong id="uxCharacterOverview">尚未載入</strong><small id="uxCharacterOverviewSub">可上傳截圖或直接手動輸入</small></article>
+        <article class="ux-overview-card"><span>完整爆發</span><strong id="uxBattleOverview">尚未載入</strong><small id="uxBattleOverviewSub">用於技能占比與六轉效益</small></article>
+        <article class="ux-overview-card"><span>無增傷基準</span><strong id="uxBaselineOverview">尚未配對</strong><small id="uxBaselineOverviewSub">選用；提高卡頂判定可信度</small></article>
+        <article class="ux-overview-card"><span>計算情境</span><strong id="uxContextOverview">正式角色資料</strong><small id="uxContextOverviewSub">可另外模擬最大傷害</small></article>
+      </div>
+    </section>
+
+    <details class="ux-top-tech-note">
+      <summary>版本與計算說明</summary>
+      <div class="site-sync-note">目前執行版本：v0.17。核心計算與正式資料路徑維持不變；完整爆發戰鬥資料用於技能占比、卡頂與六轉效益。詳細驗證資訊僅供進階檢查。</div>
+    </details>
+
+    <section id="quickStart" class="quick-start gmsm-start gmsm-legacy-nav" aria-labelledby="quickStartTitle">
+      <div class="quick-start-heading"><div><span class="step">02</span><h2 id="quickStartTitle">你想先做什麼？</h2></div><p>擇一開始即可，隨時可以補上其他資料。</p></div>
+      <div class="quick-start-paths">
+        <article class="quick-start-path" data-quick-start-path="character"><h3>比較角色能力</h3><p>上傳角色能力截圖，確認數值後查看各項提升。</p><span id="quickStartCharacterStatus" class="quick-start-status">從角色能力截圖開始。</span><button type="button" class="ghost small-button" data-quick-start-action="character">前往角色資料</button></article>
+        
+        
+      </div>
+    </section>
+
+    <section class="card upload-card gmsm-info-cards">
+      <div class="section-heading">
+        <div><span class="step">1</span><h2>角色能力</h2><span class="ux-section-subtitle">截圖或手動輸入</span></div>
+      </div><div class="gmsm-character-alternative"><span>也可直接輸入</span><button type="button" data-gmsm-action="manual-character">手動輸入</button></div>
+
+      <aside class="gmsm-screenshot-language-note" aria-label="角色截圖語言說明">
+        <div><strong>截圖語言：繁體中文</strong></div>
+        <details class="gmsm-screenshot-language-more"><summary class="site-button">其他語言說明 / Languages</summary>
+<p lang="en"><b>English</b>Sorry, automatic recognition currently works best with Traditional Chinese screenshots. Around 20% of this site's players use other languages, but full support for multiple languages requires substantial development and testing. For now, please switch the in-game language to Traditional Chinese (繁體中文), take screenshots of the data you need, and upload them for recognition. If you need help, contact me on Discord or via an in-game note.</p>
+<p lang="zh-Hans"><b>简体中文</b>抱歉，自动识别目前以繁体中文截图为主。网站约有 20% 的玩家使用其他语言，但要完整支持多种语言，仍需要大量开发与测试。因此，请先在游戏内切换为繁体中文，截取所需数据后再上传识别。如果操作上遇到困难，欢迎通过 Discord 或游戏内便条纸联系我。</p>
+<p lang="th"><b>ไทย</b>ขออภัย ขณะนี้ระบบอ่านข้อความจากภาพทำงานได้ดีที่สุดกับภาพหน้าจอภาษาจีนตัวเต็ม ผู้เล่นประมาณ 20% ที่ใช้เว็บไซต์นี้ใช้ภาษาอื่น แต่การรองรับหลายภาษาอย่างเต็มรูปแบบต้องใช้เวลาในการพัฒนาและทดสอบอีกมาก ในระหว่างนี้ โปรดเปลี่ยนภาษาในเกมเป็นภาษาจีนตัวเต็ม (繁體中文) ถ่ายภาพหน้าจอข้อมูลที่ต้องการ แล้วอัปโหลดเพื่อให้ระบบอ่านข้อมูล หากพบปัญหา สามารถติดต่อฉันผ่าน Discord หรือข้อความในเกมได้</p>
+<p lang="es"><b>Español</b>Lo siento, el reconocimiento automático funciona mejor con capturas en chino tradicional. Alrededor del 20% de los jugadores que usan este sitio utilizan otros idiomas, pero ofrecer compatibilidad completa con varios idiomas requiere mucho trabajo de desarrollo y pruebas. Por ahora, cambia el idioma del juego a chino tradicional (繁體中文), toma capturas de los datos que necesitas y súbelas para el reconocimiento. Si tienes dificultades, puedes contactarme por Discord o mediante una nota dentro del juego.</p>
+<p lang="ko"><b>한국어</b>죄송합니다. 현재 자동 인식은 번체 중국어 스크린샷에서 가장 잘 작동합니다. 이 사이트를 이용하는 플레이어의 약 20%가 다른 언어를 사용하지만, 여러 언어를 완전히 지원하려면 많은 개발과 테스트가 필요합니다. 우선 게임 내 언어를 번체 중국어(繁體中文)로 변경한 뒤, 필요한 정보의 스크린샷을 찍어 업로드해 주세요. 이용 중 어려움이 있다면 Discord 또는 게임 내 쪽지로 연락해 주세요.</p>
+<p lang="zh-Hant"><b>繁體中文</b>抱歉，自動辨識目前以繁體中文截圖為主。網站約有 20% 的玩家使用其他語言，但要完整支援多種語言，仍需要大量開發與測試。因此，請先在遊戲內切換為繁體中文，截取所需資料後再上傳辨識。若操作上遇到困難，歡迎透過 Discord 或遊戲內便條紙聯絡我。</p>
+</details>
+      </aside>
+      <div id="characterBuffReminder" class="site-record-cell site-summary-card glass-surface site-card site-card-info site-tool-notices">
+        <span class="liquid_glass-cover" aria-hidden="true"></span>
+        <span class="liquid_glass-sharp" aria-hidden="true"></span>
+        <span class="liquid_glass-reflect" aria-hidden="true"></span>
+        <div class="liquid-surface-content site-tool-notice site-note-breath" data-severity="critical">
+        <strong>截圖前須知</strong>
+        <p>先吃滿平常打王會用的藥水，啟用常駐 Buff（包含寵物自動施放的 Buff）。等效果都生效後，再截角色能力面板。</p>
+        </div>
+      </div>
+      <label id="dropZone" class="drop-zone" for="fileInput">
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" class="gmsm-file-input" aria-label="選擇角色能力截圖">
+        <div class="upload-icon">＋</div>
+        <strong>貼上、拖曳或選擇角色能力截圖</strong>
+        <span>PNG / JPG / WEBP</span><small class="gmsm-drop-hint">也可直接 Ctrl + V 貼上截圖</small>
+      </label>
+
+      <div class="toolbar">
+        <label>裁切模式
+          <select id="cropMode">
+            <option value="auto">自動：偵測角色能力面板（推薦）</option>
+            <option value="full">整張圖片辨識（面板定位失敗時使用）</option>
+          </select>
+        </label>
+        <button id="recognizeBtn" class="primary site-important-action" disabled="">開始辨識</button>
+        <button id="clearCharacterImageBtn" class="site-action-compact" type="button">清除圖片</button>
+        <button type="button" id="clearBtn">全部重置</button>
+        <button id="battleExperimentBtn" class="ghost" type="button">直接使用戰鬥資料</button>
+      </div>
+      <div id="panelStatus" class="panel-status neutral"></div>
+      <div class="simulation-context" id="simulationContext">
+        <label><input id="maxDamageSimulationEnabled" type="checkbox"> 啟用最大傷害模擬</label>
+        <span class="simulation-formal">正式最大傷害：<output id="simulationFormalMaxDamage">未知</output></span>
+        <label>模擬最大傷害 <input id="maxDamageSimulationValue" type="number" min="0" step="1" placeholder="留白不視為 0" disabled=""></label>
+        <span id="simulationContextStatus">情境：正式角色資料</span>
+      </div>
+
+      <div id="imageArea" class="image-area hidden">
+        <div class="preview-box"><div class="preview-title character-preview-title"><span>原始圖片 <a id="characterOriginalImageLink" target="_blank" rel="noopener" hidden>開啟原圖</a></span></div><canvas id="sourceCanvas"></canvas></div>
+        <div class="preview-box"><div class="preview-title">文字辨識區域（定位／放大／增強）</div><canvas id="ocrCanvas"></canvas></div>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-row"><span id="progressText">準備辨識…</span><strong id="progressPct">0%</strong></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p class="hint">首次使用會下載繁體中文辨識模型。</p>
+      </div>
+      <div id="errorBox" class="alert error hidden"></div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="section-heading">
+        <div><span class="step">2</span><h2>角色能力</h2><span class="ux-section-subtitle">目前數值</span></div>
+        <div id="gmsmCharacterJobMount" class="gmsm-character-job-mount" aria-label="目前職業"></div>
+        <div id="recognitionSummary" class="summary-pill"></div>
+      </div>
+      <div id="characterOcrReviewNotice" class="character-ocr-review-notice" hidden>
+        <p id="characterOcrReviewText" role="status"></p>
+        <button id="characterOcrFillMissing" type="button" class="ghost">前往補填</button>
+      </div>
+
+      <div class="attack-type-panel">
+        <div>
+          <strong id="attackTypeStatus">等待辨識</strong>
+          <span id="attackTypeHint">系統會依辨識到的攻擊組自動判定；你仍可手動切換。</span>
+          <span id="viewProfileStatus" class="profile-status">畫面設定：等待辨識</span>
+        </div>
+      </div>
+
+      <div id="fieldsGrid" class="fields-grid"></div>
+      <details class="debug-panel"><summary>查看辨識原始文字</summary><pre id="rawText"></pre></details>
+    </section>
+
+    <section id="gmsmCompareEmpty" class="gmsm-empty-workspace" hidden><span class="gmsm-eyebrow">能力比較</span><h2>先加入角色能力</h2><p>上傳截圖或手動輸入即可開始。</p><div><button type="button" data-gmsm-action="character" class="gmsm-primary-action">加入角色能力</button></div></section><section id="calcSection" class="card hidden">
+      <div class="section-heading">
+        <div><span class="step">2</span><h2>未卡頂傷害增幅</h2><span class="ux-section-subtitle">辨識後自動更新</span></div>
+        <span class="badge blue">即時計算</span>
+      </div>
+
+      <section id="equipmentStableCard" aria-labelledby="equipmentStableTitle" hidden>
+        <div class="gmsm-equipment-stable-content">
+          <div class="gmsm-equipment-stable-heading">
+            <h3 id="equipmentStableTitle">穩頂傷害占比設定</h3>
+            <label class="site-toggle-control" for="equipmentStableEnabled"><input id="equipmentStableEnabled" type="checkbox" aria-controls="equipmentStableControls quickEfficiencyGrid equipmentStableOutcome">啟用整場估算</label>
+            <div id="equipmentStableControls" class="gmsm-equipment-stable-controls" hidden>
+              <label class="gmsm-ied-percent-field" aria-label="手動輸入穩頂傷害占比">
+                <input id="equipmentStableShareNumber" aria-label="穩頂傷害占比（%）" type="number" min="0" max="100" step="0.01" placeholder="必填，請輸入 0～100" aria-describedby="equipmentStableShareHint" inputmode="decimal" disabled><b aria-hidden="true">%</b>
+              </label>
+            </div>
+          </div>
+          <p id="equipmentStableShareHint" aria-live="polite">預設比較未卡頂時的傷害增幅。啟用後，可估算<strong class="site-tool-notice" data-severity="operation">整場戰鬥的傷害增幅</strong>。</p>
+          <details id="battleShareGuide" class="site-summary-inset" hidden>
+            <summary class="site-button-text">傷害占比取得說明</summary>
+              <p><strong class="site-tool-notice" data-severity="critical">測試前建議先移除破壞防具。生效期間單擊上限會提高，即使每一擊都打頂，最大和最小傷害也可能不同。</strong></p>
+              <div class="battle-guide-layout">
+              <div class="battle-example battle-example-stable">
+              <img src="battle-stable-example.png" width="1442" height="752" loading="lazy" alt="三個穩頂技能佔有率分別為 26.10%、14.85%、14.82%，各技能的最大和最小傷害相同。">
+              <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </div>
+              <div class="battle-guide-copy">
+                <strong>哪些技能要加起來？</strong>
+                <p>看每一招的最大和最小傷害。兩個數字都達到該招的單擊上限，就把橘框內的佔有率算進去。</p>
+                <strong>假設整場只有圖中三招穩頂</strong>
+                <div class="battle-share-total"><span>26.10% ＋ 14.85% ＋ 14.82% ＝</span><strong class="site-stat-value">55.77%</strong></div>
+                <p>上方填 <strong class="site-tool-notice" data-severity="operation">55.77</strong>。其他頁還有穩頂技能，也要一起加總。</p>
+              </div>
+              </div>
+            </details>
+          <p id="equipmentStableShareWarning" class="gmsm-equipment-stable-warning" hidden><strong class="site-tool-notice" data-severity="critical">部分攻擊打頂，或換裝後打頂的技能有變化，都可能影響整場估算。</strong></p>
+        </div>
+      </section>
+
+      <section id="quickEfficiencySection" class="gmsm-quick-efficiency" aria-labelledby="quickEfficiencyTitle">
+        <div class="gmsm-quick-efficiency-heading">
+          <div><h3 id="quickEfficiencyTitle">未卡頂傷害增幅</h3>
+<p id="quickEstimateDescription">比較各項能力增加後，所選技能的未卡頂傷害增幅。</p></div>
+          <section class="skill-multiplier-controls" aria-label="本次比較條件">
+            <div id="skillMultiplierLookup" class="skill-multiplier-lookup-fields">
+              <label>職業 <select id="skillMultiplierJob" data-site-search></select></label>
+              <div id="skillMultiplierChoices" class="skill-multiplier-choices">
+                <label><span class="wide-label">技能與攻擊段</span><span class="short-label">技能</span> <select id="skillMultiplierSkill"></select></label>
+                <label id="skillMultiplierLevelField" hidden><span class="wide-label">技能等級</span><span class="short-label">等級</span> <select id="skillMultiplierLevel" disabled></select></label>
+              </div>
+            </div>
+            <label id="gmsmSkillDamageField" class="skill-multiplier-value"><span><span class="wide-label">技能傷害%</span><span class="short-label">傷害%</span></span>
+              <input id="skillDamage" type="number" step="1" min="1" inputmode="numeric" value="" placeholder="請輸入">
+            </label>
+            <label id="quickSkillShareField" class="skill-multiplier-value" hidden>
+              <span><span class="wide-label">這招的有效傷害占比%</span><span class="short-label">占比%</span></span>
+              <input id="quickSkillShare" type="number" min="0" max="100" step="0.01" data-quick-skill-share inputmode="decimal" placeholder="選填" aria-describedby="quickSkillShareHint">
+            </label>
+            <div id="quickComparisonTools">
+              <label class="site-toggle-control" title="BOSS 攻擊力 +50%。面板已包含魔王秘藥時，請勿重複勾選"><input type="checkbox" id="quickBossPotion">魔王秘藥</label>
+              <button type="button" id="resetQuickDeltas" class="site-button site-action-compact" title="百分比還原為 +1%，固定攻擊力還原為 +100">還原自訂</button>
+            </div>
+            <p id="quickPotionHint" class="skill-multiplier-hint" hidden><strong class="site-tool-notice" data-severity="critical">魔王秘藥已加計 BOSS 攻擊力 50%。若面板已包含此效果，請取消勾選。</strong></p>
+            <p id="skillMultiplierHint" class="skill-multiplier-hint" role="status">技能說明寫 500%，就填 500。多段技能請填想比較的那一段。</p>
+            <p id="quickSkillShareHint" class="skill-multiplier-hint" hidden><span id="quickSkillShareLimit"></span></p>
+            <details id="skillBattleShareGuide" class="site-summary-inset" hidden>
+              <summary class="site-button-text">技能有效傷害占比說明</summary>
+              <p><strong class="site-tool-notice" data-severity="critical">測試前建議先移除破壞防具。生效期間單擊上限會提高，即使每一擊都打頂，最大和最小傷害也可能不同。</strong></p>
+              <div class="battle-guide-layout">
+              <div class="battle-example">
+                <img src="battle-share-example.png" width="1442" height="752" loading="lazy" alt="戰鬥分析局部截圖，橘色框標示各技能佔有率。">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+              </div>
+              <div class="battle-guide-copy">
+                <strong>只看你選的那一招</strong>
+                <p>在「戰鬥分析」選 BOSS，對照這招的單擊上限。以下三招都以 <strong>187.36M</strong> 為例。</p>
+                <p class="battle-guide-case"><strong>穩頂｜兔子座 VI</strong><br>每一擊都打頂，填 <strong class="site-tool-notice" data-severity="operation">0</strong>。</p>
+                <p class="battle-guide-case"><strong>未卡頂｜老鷹座</strong><br>最高傷害也沒打頂，照橘框填 <strong class="site-tool-notice" data-severity="operation">4.52</strong>。</p>
+                <p class="battle-guide-case"><strong>部分卡頂｜鏡之蜘蛛</strong><br>只有部分攻擊打頂。假設一半的傷害沒打頂：</p>
+                <div class="battle-share-total"><span>3.02% × 50% ＝</span><strong class="site-stat-value">1.51%</strong></div>
+                <p>這個例子填 <strong class="site-tool-notice" data-severity="operation">1.51</strong>。無法估計時可留空。</p>
+              </div>
+              </div>
+            </details>
+          </section>
+        </div>
+        <details id="manualSkillBonus" class="site-summary-inset skill-bonus-disclosure">
+          <summary class="site-button-text">技能額外加成<span id="manualBonusSummary">（選填）</span></summary>
+          <div class="manual-bonus-fields">
+            <label><span id="manualDamageLabel">技能專屬傷害%</span><input id="manualSkillDamage" class="site-field site-glass-field" type="text" inputmode="decimal" placeholder="預設 0%" aria-describedby="manualBonusError"></label>
+            <label>技能最終傷害%<input id="manualSkillFinal" class="site-field site-glass-field" type="text" inputmode="decimal" placeholder="預設 0%" aria-describedby="manualBonusError"></label>
+          </div>
+          <p id="manualBonusError" class="site-tool-notice" data-severity="critical" role="alert" hidden></p>
+          <p>只填角色面板未包含的技能加成，同類加成先相加。能力比較與裝備比較共用，切換職業或技能時會清空。</p>
+          <details id="manualBonusGuide" class="site-summary-inset skill-bonus-disclosure">
+            <summary class="site-button-text">技能額外加成怎麼填？</summary>
+            <div class="battle-guide-layout">
+              <img loading="lazy" src="assets/sia-ray-core-60.png" width="618" height="253" alt="施亞強化光線核心 60 級，最終傷害增加 120%、魔法傷害增加 10%、無視防禦率 15%">
+              <div class="battle-guide-copy">
+                <strong>以施亞的「強化光線」60 級為例</strong>
+                <p>魔法傷害增加 10% → 技能專屬魔法傷害填 <b class="site-tool-notice" data-severity="operation">10</b></p>
+                <p>最終傷害增加 120% → 技能最終傷害填 <b class="site-tool-notice" data-severity="operation">120</b></p>
+                <p>無視防禦率 15% → 技能額外無視防禦率填 <b class="site-tool-notice" data-severity="operation">15</b></p>
+              </div>
+            </div>
+            <p>額外無視請到「BOSS 與技能設定」填寫。物理職業請看「物理傷害增加」。依自己的核心等級與技能說明填寫，沒有加成就留白。</p>
+          </details>
+        </details>
+        <div id="quickEfficiencyMissing" hidden>
+          <p id="quickEfficiencyMissingText" role="status"></p>
+          <button id="quickEfficiencyFillMissing" type="button" class="ghost">前往補填</button>
+        </div>
+        <div id="gearSearchGuide" class="gear-search-guide site-summary-inset" hidden>
+          <details id="gearSearchDisclosure" open>
+          <summary class="site-button-text">怎麼看能力效益？</summary>
+          <p class="gear-search-priority">怎麼看能力效益？</p>
+          <div class="gear-search-cap-explanation">
+            <div>
+              <h4>先看卡片上的顏色</h4>
+              <p><strong class="site-tool-notice" data-severity="critical">紅字</strong> 是你打算增加的能力。</p>
+              <p><strong class="gear-search-gain">藍字</strong> <span id="quickGainMeaning">是所選技能未卡頂時的傷害增幅。</span></p>
+              <p class="gear-search-desktop-ied-key"><strong>紫字</strong> 是目前的無視防禦率，並非傷害增幅。</p>
+            </div>
+            <div>
+              <h4>最終傷害增加後，能多打多少？</h4>
+
+              <p id="gearSearchExample" aria-live="polite" hidden>換算範例｜最終傷害 <strong id="gearSearchExampleChange" class="site-tool-notice" data-severity="critical"></strong>，未卡頂時約多打 <strong id="gearSearchExampleGain" class="gear-search-gain"></strong>。</p>
+            </div>
+            <div>
+              <h4>這招有沒有打頂？</h4>
+              <p><strong>未卡頂</strong>　提升後每一擊仍低於上限，能拿到完整增幅。</p>
+              <p><strong>部分卡頂</strong>　只有沒打頂的攻擊還能提高，最多到上限。</p>
+              <p><strong>穩頂</strong>　每一擊都打頂。想再提高單擊上限，可試算最大傷害或無視防禦。</p>
+            </div>
+            <div>
+              <h4>單招增幅怎麼換算成整場？</h4>
+              <p aria-live="polite"><span id="wholeExampleText"></span> <strong id="wholeExampleResult" class="gear-search-gain"></strong></p>
+              <p>試算把這招的增幅套用到其他未卡頂傷害。各招倍率不同，結果會有差異。</p>
+              <p>「技能傷害%」只算這一招，請另外填這招的有效傷害占比。</p>
+            </div>
+          </div>
+          <p class="gear-search-desktop-limit"><strong id="quickGainNotice" class="site-tool-notice" data-severity="critical">依所選技能試算未卡頂傷害增幅，部分卡頂或穩頂時，實戰增幅可能較低。</strong></p>
+          </details>
+        </div>
+        <p id="quickWholeEstimateHint" hidden><strong class="site-tool-notice" data-severity="operation">藍字是預估整場增幅</strong>。點「計算方式」查看未卡頂增幅。</p>
+        <div id="quickEfficiencyGrid" class="gmsm-quick-efficiency-grid" data-whole-estimate="false" aria-live="polite"></div>
+        <section id="quickEfficiencyFormula" aria-labelledby="quickEfficiencyFormulaTitle" hidden>
+          <h4 id="quickEfficiencyFormulaTitle"></h4>
+          <div class="gmsm-formula-part">
+            <h4>計算公式</h4>
+            <p id="quickEfficiencyFormulaRule" class="gmsm-formula-example"></p>
+            <p id="quickEfficiencyWholeFormulaRule" class="gmsm-formula-example" hidden></p>
+          </div>
+          <div class="gmsm-formula-part gmsm-formula-substitution">
+            <h4>代入數值</h4>
+            <p id="quickEfficiencyFormulaExample" class="gmsm-formula-example" aria-live="polite"></p>
+            <p id="quickEfficiencyWholeFormulaExample" class="gmsm-formula-example" aria-live="polite" hidden></p>
+          </div>
+        </section>
+        <details id="gearSearchPriority" class="site-summary-inset" hidden>
+          <summary class="site-button-text" title="展開或收合完整增幅排名"><span id="gainRankSummary" aria-live="polite"></span></summary>
+          <div id="gainRankList"></div>
+        </details>
+        <details id="quickEfficiencyDetails" hidden>
+          <summary class="site-button">未卡頂傷害提升 1%，需要多少能力？</summary>
+          <div class="gear-search-equivalence">
+            <p>任選一項，增加下方數值即可。 <strong class="site-tool-notice" data-severity="critical">僅比較未卡頂時的傷害效益，不考慮最大傷害上限。</strong></p>
+            <ul id="gearSearchRows" class="gear-search-options" aria-label="未卡頂傷害增加 1% 所需能力"></ul>
+            <p id="gearSearchEmpty" hidden>目前資料不足，無法換算。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="equipmentCompareSection" class="gmsm-equipment-compare" aria-labelledby="equipmentCompareTitle">
+        <div class="gmsm-equipment-compare-heading">
+          <div><span class="gmsm-eyebrow">裝備比較</span><h3 id="equipmentCompareTitle">目前裝備 A → 新裝備 B</h3><p>百分比填 1 代表 1%。切換物理或魔法時，裝備能力會自動對應，數值保留。 A 填目前裝備提供的能力，B 填新裝備提供的能力。</p></div>
+          <span id="equipmentCompareStatus" class="gmsm-equipment-status" hidden></span>
+        </div>
+        <div id="equipmentConditions">
+          <div class="equipment-boss-field"><span id="equipmentBossLabel">BOSS 防禦率</span>
+            <details id="equipmentBoss" class="gmsm-boss-picker">
+              <summary class="site-button" aria-labelledby="equipmentBossLabel equipmentBossName equipmentBossValue"><span><strong id="equipmentBossName">請選擇 BOSS</strong></span><b id="equipmentBossValue">尚未設定</b></summary>
+              <div class="gmsm-boss-picker-panel"></div>
+            </details>
+          </div>
+          <label><span>技能額外無視防禦率<span class="equipment-ied-unit"> %</span></span><input type="text" id="equipmentSkillIed" inputmode="decimal" placeholder="預設 0%"></label>
+          <div class="equipment-toggles">
+          <label class="site-toggle-control"><input type="checkbox" id="equipmentArmor">破壞防具</label>
+          <label class="site-toggle-control" title="BOSS 攻擊力 +50%。面板已包含魔王秘藥時，請勿重複勾選"><input type="checkbox" id="equipmentBossPotion">魔王秘藥</label>
+          </div>
+        </div>
+        <div class="gmsm-equipment-columns">
+          <article class="gmsm-equipment-card" data-equipment-side="A">
+            <header><span>A</span><div><strong>目前裝備</strong><small>已包含在角色能力內</small></div></header>
+            <div id="equipmentARows" class="gmsm-equipment-rows"></div>
+            <button id="addEquipmentARow" type="button" class="ghost small-button">＋ 新增能力</button>
+          </article>
+          <article class="gmsm-equipment-card" data-equipment-side="B">
+            <header><span>B</span><div><strong>新裝備</strong><small>想換上的能力</small></div></header>
+            <div id="equipmentBRows" class="gmsm-equipment-rows"></div>
+            <button id="addEquipmentBRow" type="button" class="ghost small-button">＋ 新增能力</button>
+          </article>
+        </div>
+        <div id="equipmentCompareResult" class="site-summary-card">
+          <div id="equipmentCompareOutput" class="gmsm-equipment-result" aria-live="polite">
+          <span class="gmsm-equipment-result-label">比較結果</span>
+          <strong>輸入裝備能力後自動比較</strong>
+
+          </div>
+        </div>
+        <div id="equipmentCompareMetrics" hidden>
+          <div id="equipmentStableOutcome" hidden>
+            <div class="site-summary-card gmsm-equipment-metric gmsm-equipment-stable-result">
+              <div class="gmsm-equipment-metric-copy"><span>預估整場傷害增幅</span></div>
+              <strong id="equipmentStableGain" class="site-stat-value" aria-live="polite">—</strong>
+            </div>
+            <p class="site-tool-notice">試算假設原本穩頂的攻擊換裝後仍能打到新上限，其他攻擊未卡頂。換裝前後若跨過上限，實戰增幅可能不同。</p>
+          </div>
+          <div class="gmsm-equipment-metrics-grid" data-site-space="cards">
+            <div class="site-summary-card gmsm-equipment-metric">
+              <div class="gmsm-equipment-metric-copy"><span>未卡頂傷害增幅</span><small id="equipmentUncappedNote"></small></div>
+              <strong id="equipmentUncappedGain" class="site-stat-value" aria-live="polite"></strong>
+            </div>
+            <div class="site-summary-card gmsm-equipment-metric">
+              <div class="gmsm-equipment-metric-copy"><span id="equipmentCapLabel">最大傷害上限增幅</span><small id="equipmentCapNote"></small></div>
+              <strong id="equipmentCapGain" class="site-stat-value" aria-live="polite"></strong>
+            </div>
+          </div>
+          <p id="equipmentComparisonChanges"></p>
+          <div id="equipmentBoundaryRow" class="site-summary-inset" aria-live="polite" hidden>
+            <span><span id="equipmentAdviceLabel">裝備效益分界點</span> <strong id="equipmentBoundaryRatio" class="site-tool-notice" data-severity="operation"></strong></span>
+            <span id="equipmentStableBoundary"></span>
+          </div>
+        </div>
+        <details id="equipmentMath" class="gmsm-upgrade-formulas">
+            <summary class="site-button">計算方式</summary>
+            <p>角色面板已包含 A。先扣除 A，再套用 B。無視防禦按來源替換，並計入兩個分頁共用的 BOSS 與技能設定。</p>
+            <div class="equipment-math-guide">
+              <p>未卡頂增幅 ≈（換裝傷害倍率 × 防禦修正倍率 − 1）× 100%</p>
+              <p>上限增幅 ≈（最大傷害倍率 × 防禦修正倍率 − 1）× 100%</p>
+              <p>整場增幅 ≈ 未卡頂增幅 × 未卡頂占比 ＋ 上限增幅 × 穩頂占比。</p>
+              <p>填好裝備後，這裡會顯示代入數值。啟用整場估算並填入穩頂占比後，可查看整場增幅。</p>
+            </div>
+            <div class="equipment-math-values">
+            <p id="equipmentMathBase"></p>
+            <p id="equipmentMathCap"></p>
+            <p id="equipmentMathWhole"></p>
+            </div>
+            <p>單擊上限依面板估算。整場估算假設穩頂技能換裝後仍能打頂，其他傷害仍未卡頂。</p>
+          </details>
+      </section>
+      
+
+
+
+      <details class="gmsm-advanced-compare-wrap gmsm-legacy-advanced-compare" open hidden aria-hidden="true">
+        <summary>舊版進階比較</summary>
+      <div class="calc-v09-layout">
+        <div class="context-panel">
+          <h3>比較條件</h3>
+          <p class="muted compact">設定提升方案後即可比較。</p>
+          <div id="gmsmContextGuide" class="gmsm-context-guide" role="status" aria-live="polite"><span class="gmsm-context-guide-icon" aria-hidden="true">!</span><div><strong>尚缺必要資料</strong><span>請先回到準備頁完成設定。</span></div></div>
+          <div class="context-grid">
+            <select id="targetType" hidden aria-hidden="true"><option value="boss" selected>BOSS</option></select>
+          </div>
+
+          <details class="advanced-settings">
+            <summary>進階技能設定（有核心／技能額外乘區時再填）</summary>
+            <div class="context-grid advanced-grid">
+              <label>技能額外物理／魔法傷害 (%)
+                <input id="skillMagicDamage" type="number" step="0.01" value="0">
+              </label>
+              <label>技能最終傷害 (%)
+                <input id="skillFinalDamage" type="number" step="0.01" value="0">
+              </label>
+              <label>技能／核心額外無視防禦率 (%)
+                <input id="skillIED" type="number" step="0.01" min="0" max="100" value="0">
+                <span class="input-help">可在此加入角色面板外的無視防禦率來源。</span>
+              </label>
+            </div>
+          </details>
+
+          <div id="calcContextStatus" class="calc-context-status neutral">等待能力辨識結果。</div>
+          <div class="baseline-box">
+            <div class="baseline-title">目前角色基準</div>
+            <div id="baselineSummary" class="baseline-summary">辨識完成後會整理這次公式實際使用的能力。</div>
+          </div>
+        </div>
+
+        <div class="compare-panel">
+          <div class="compare-heading">
+            <div>
+              <h3>進階單項比較</h3>
+              <p class="muted compact">需要比較無視防禦、最大傷害或單一進階能力時使用。</p>
+              <p class="percent-point-note">百分比能力的「+10」代表 <strong>+10 個百分點</strong>，例如 137.48% → 147.48%，不是乘以 1.10。</p>
+            </div>
+            <div class="compare-actions">
+              <button id="resetCompareRows" class="ghost small-button" type="button">重設範例</button>
+              <button id="addCompareRow" class="ghost small-button" type="button">＋ 新增方案</button>
+            </div>
+          </div>
+          <div id="compareRows" class="compare-rows"></div>
+          <button id="calculateBtn" class="primary calculate-all" type="button">計算進階方案</button>
+        </div>
+      </div>
+
+      <div class="cap-settings-wrap">
+        <details class="cap-settings" open="">
+            <summary>最大傷害與卡頂</summary>
+            <div class="battle-calibration">
+              <div class="battle-upload-column">
+                <section id="battlePairUploader" class="battle-pair-uploader" aria-label="兩場戰鬥分析上傳">
+                  <aside class="gmsm-screenshot-language-note" aria-label="戰鬥截圖語言說明">
+                    <div><strong>截圖語言：繁體中文</strong></div>
+                    <div class="gmsm-screenshot-language-actions"><details class="gmsm-screenshot-language-more"><summary class="site-button">其他語言說明 / Languages</summary>
+<p lang="en"><b>English</b>Sorry, automatic recognition currently works best with Traditional Chinese screenshots. Around 20% of this site's players use other languages, but full support for multiple languages requires substantial development and testing. For now, please switch the in-game language to Traditional Chinese (繁體中文), take screenshots of the data you need, and upload them for recognition. If you need help, contact me on Discord or via an in-game note.</p>
+<p lang="zh-Hans"><b>简体中文</b>抱歉，自动识别目前以繁体中文截图为主。网站约有 20% 的玩家使用其他语言，但要完整支持多种语言，仍需要大量开发与测试。因此，请先在游戏内切换为繁体中文，截取所需数据后再上传识别。如果操作上遇到困难，欢迎通过 Discord 或游戏内便条纸联系我。</p>
+<p lang="th"><b>ไทย</b>ขออภัย ขณะนี้ระบบอ่านข้อความจากภาพทำงานได้ดีที่สุดกับภาพหน้าจอภาษาจีนตัวเต็ม ผู้เล่นประมาณ 20% ที่ใช้เว็บไซต์นี้ใช้ภาษาอื่น แต่การรองรับหลายภาษาอย่างเต็มรูปแบบต้องใช้เวลาในการพัฒนาและทดสอบอีกมาก ในระหว่างนี้ โปรดเปลี่ยนภาษาในเกมเป็นภาษาจีนตัวเต็ม (繁體中文) ถ่ายภาพหน้าจอข้อมูลที่ต้องการ แล้วอัปโหลดเพื่อให้ระบบอ่านข้อมูล หากพบปัญหา สามารถติดต่อฉันผ่าน Discord หรือข้อความในเกมได้</p>
+<p lang="es"><b>Español</b>Lo siento, el reconocimiento automático funciona mejor con capturas en chino tradicional. Alrededor del 20% de los jugadores que usan este sitio utilizan otros idiomas, pero ofrecer compatibilidad completa con varios idiomas requiere mucho trabajo de desarrollo y pruebas. Por ahora, cambia el idioma del juego a chino tradicional (繁體中文), toma capturas de los datos que necesitas y súbelas para el reconocimiento. Si tienes dificultades, puedes contactarme por Discord o mediante una nota dentro del juego.</p>
+<p lang="ko"><b>한국어</b>죄송합니다. 현재 자동 인식은 번체 중국어 스크린샷에서 가장 잘 작동합니다. 이 사이트를 이용하는 플레이어의 약 20%가 다른 언어를 사용하지만, 여러 언어를 완전히 지원하려면 많은 개발과 테스트가 필요합니다. 우선 게임 내 언어를 번체 중국어(繁體中文)로 변경한 뒤, 필요한 정보의 스크린샷을 찍어 업로드해 주세요. 이용 중 어려움이 있다면 Discord 또는 게임 내 쪽지로 연락해 주세요.</p>
+<p lang="zh-Hant"><b>繁體中文</b>抱歉，自動辨識目前以繁體中文截圖為主。網站約有 20% 的玩家使用其他語言，但要完整支援多種語言，仍需要大量開發與測試。因此，請先在遊戲內切換為繁體中文，截取所需資料後再上傳辨識。若操作上遇到困難，歡迎透過 Discord 或遊戲內便條紙聯絡我。</p>
+</details><button type="button" class="ghost small-button" data-ux-battle-edit>手動輸入 / Manual</button></div>
+                  </aside>
+                  <div class="battle-pair-upload-grid">
+                    <label id="battleBaselinePairDropZone" class="battle-pair-drop-zone" for="battleBaselinePairInput">
+                      <input id="battleBaselinePairInput" type="file" accept="image/png,image/jpeg,image/webp" multiple="" class="gmsm-file-input" aria-label="選擇無增傷基準截圖">
+                      <span class="battle-pair-step">1</span>
+                      <strong>無增傷基準</strong>
+                      <span>先選擇未開主要增傷技能的戰鬥分析截圖</span>
+                      <small id="battleBaselinePairFiles">尚未選擇圖片</small>
+                    </label>
+                    <label id="battleBurstPairDropZone" class="battle-pair-drop-zone" for="battleBurstPairInput">
+                      <input id="battleBurstPairInput" type="file" accept="image/png,image/jpeg,image/webp" multiple="" class="gmsm-file-input" aria-label="選擇完整爆發截圖">
+                      <span class="battle-pair-step">2</span>
+                      <strong>完整爆發</strong>
+                      <span>選擇平常爆發會使用的完整戰鬥分析截圖</span>
+                      <small id="battleBurstPairFiles">尚未選擇圖片</small>
+                    </label>
+                  </div>
+                  <div class="battle-pair-actions">
+                    <button id="battlePairAnalyzeBtn" class="primary" type="button" disabled="">請先選擇戰鬥圖片</button>
+                    <button id="battlePairResetBtn" class="ghost" type="button">清除戰鬥分析與圖片</button>
+                  </div>
+                  <div id="battlePairStatus" class="battle-pair-status neutral">單場完整爆發僅供本場卡頂判定；六轉精確效益與配點順序需有效的未卡頂基準校準。</div>
+                <button type="button" data-ux-battle-edit="" class="gmsm-action-link gmsm-manual-entry">沒有截圖？手動建立戰鬥資料</button></section>
+                <label id="battleDropZone" class="battle-drop-zone" for="battleFileInput">
+                  <input id="battleFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple="" class="gmsm-file-input" aria-label="選擇同場戰鬥截圖">
+                  <span class="battle-upload-icon">＋</span>
+                  <strong>一次上傳同一場戰鬥分析的 1～8 張截圖</strong>
+                  <small>可混合手機完整截圖與影片截圖；每張會獨立定位／標準化，尺寸與裁切範圍不必一致</small>
+                </label>
+                <div id="battleFileList" class="battle-file-list"></div>
+                <div class="battle-actions">
+                  <button id="battleRecognizeBtn" class="primary" type="button" disabled="">辨識全部圖片</button>
+                  <button id="battleClearBtn" class="ghost" type="button" disabled="">清除戰鬥資料</button>
+                </div>
+                <div id="battleStatus" class="battle-status neutral">尚未上傳戰鬥分析。可一次選取多張同場截圖。</div>
+                <div class="battle-dual-calibration">
+                  <div class="battle-dual-heading">
+                    <span><strong>兩場戰鬥分析｜目前卡頂驗證</strong><small>先保存無增傷基準，再載入完整爆發。完整爆發同時提供技能占比與效益權重。</small></span>
+                    <span class="battle-dual-pill">尚待配對</span>
+                  </div>
+                  <div class="battle-dual-actions">
+                    <button id="battleSaveNoBurstBtn" class="ghost small-button" type="button" disabled="">將目前戰鬥設為無增傷基準</button>
+                    <button id="battleClearNoBurstBtn" class="ghost small-button" type="button" disabled="">清除無增傷技能基準</button>
+                  </div>
+                  <div id="battleDualStatus" class="battle-dual-status neutral">尚未建立無增傷基準；正式六轉推薦建議配對兩場。</div>
+                  <div id="battleDualSummary" class="battle-dual-summary"></div>
+                </div>
+                <details class="battle-dev-tools">
+                  <summary>
+                    <span><strong>解析與字典進階設定</strong><small>一般使用可保持收合；遇到名稱辨識問題再展開</small></span>
+                    <span class="battle-dev-tools-pill">開發診斷</span>
+                  </summary>
+                  <div class="battle-dev-tools-body">
+                    <div class="battle-name-engine-panel">
+                      <label>技能名稱辨識
+                        <select id="battleNameEngineMode">
+                          <option value="tesseract" selected>相容模式：單引擎</option>
+                        </select>
+                      </label>
+                      <label>名稱解析模式
+                        <select id="battleNameAssistMode">
+                          <option value="assisted" selected="">一般辨識（推薦）</option>
+                          <option value="ocr-only">純辨識診斷</option>
+                        </select>
+                      </label>
+                      <span id="battleNameEngineStatus" class="battle-name-engine-status neutral">名稱辨識尚未載入；開始戰鬥分析時才會下載。</span>
+                    </div>
+                    <div class="battle-dictionary-panel">
+                      <div class="battle-dictionary-heading">
+                        <div>
+                          <strong>技能名稱解析</strong>
+                          <small>字典 v0.7 · 已驗證職業資料；完整範圍與候選統計請查看字典稽核。</small>
+                        </div>
+                        <span id="battleDictionaryStatus" class="battle-dictionary-status neutral">正在載入技能字典…</span>
+                      </div>
+                      <div class="battle-dictionary-controls">
+                        <label>職業
+                          <select id="battleDictionaryJob"><option value="">由上方職業設定同步</option></select>
+                        </label>
+                        <label>候選策略
+                          <select id="battleDictionaryTier">
+                            <option value="smart" selected="">智慧：主字典 → 必要時備援</option>
+                            <option value="primary">只搜尋主字典</option>
+                            <option value="all">主字典 + 備援</option>
+                          </select>
+                        </label>
+                        <label class="battle-check"><input id="battleDictionaryFamily" type="checkbox" checked="">包含該職業前置轉職</label>
+                        <label class="battle-check"><input id="battleDictionaryAuto" type="checkbox" checked="">高信心時自動採用</label>
+                        <button id="battleDictionaryResolveBtn" class="ghost small-button" type="button" disabled="">重新執行技能字典</button>
+                        <button id="battleDictionaryClearMemoryBtn" class="ghost small-button" type="button">清除名稱記憶</button>
+                        <button class="ghost small-button" type="button" disabled="" title="正式精簡套件未附字典實驗室；仍可使用下方候選搜尋">字典實驗室（未附）</button>
+                      </div>
+                      <details class="battle-dictionary-lab">
+                        <summary>字典實驗工具／楓之谷 M 自訂名稱</summary>
+                        <div class="battle-dictionary-lab-grid">
+                          <label>自訂 M 版技能名稱（每行一個）
+                            <textarea id="battleDictionaryCustom" rows="5" placeholder="例如：
+技能名稱A
+技能名稱B
+只加入合法名稱，不需要 SkillDamage"></textarea>
+                          </label>
+                          <div>
+                            <label>直接測試一段辨識文字
+                              <input id="battleDictionaryProbe" type="text" placeholder="貼上亂碼或部分技能名稱">
+                            </label>
+                            <button id="battleDictionaryProbeBtn" class="ghost small-button" type="button">搜尋候選</button>
+                            <div id="battleDictionaryProbeResult" class="battle-dictionary-probe-result">選職業後，可直接測試字典匹配。</div>
+                          </div>
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                </details>
+                <div id="battlePreviewWrap" class="battle-preview hidden">
+                  <canvas id="battleCanvas"></canvas>
+                </div>
+                <details class="battle-debug hidden" id="battleDebugPanel"><summary>查看各張戰鬥分析辨識文字</summary><pre id="battleRawText"></pre></details>
+                <details class="battle-debug battle-name-debug hidden" id="battleNameDebugPanel"><summary>查看技能名稱辨識診斷</summary><div id="battleNameDebugGrid" class="battle-name-debug-grid"></div></details>
+              </div>
+              <div class="battle-result-column">
+                <p class="gmsm-manual-help">用途決定這場資料如何參與分析；原始數值與角色能力都可以隨時修正。</p><div class="battle-result-heading">
+                  <strong>本場技能資料</strong>
+                  <span>依累積傷害排序；系統會自動從無增傷基準挑選可安全使用的效益基準</span>
+                </div>
+                <div id="battleSessionSummary" class="battle-session-summary neutral">等待多張戰鬥分析。</div>
+                <div id="battleEfficiencyBaselineStatus" class="battle-efficiency-baseline-status neutral" role="status" aria-live="polite">
+                  <span class="battle-efficiency-baseline-icon" aria-hidden="true">○</span>
+                  <span><small>戰鬥效益基準</small><strong>尚未建立</strong><em>完成無增傷基準後，系統會自動挑選可安全使用的技能。</em></span>
+                </div>
+                <details id="battleEfficiencyBaselineAudit" class="battle-efficiency-baseline-audit" hidden>
+                  <summary><span>查看安全基準判定依據</span><small id="battleEfficiencyBaselineAuditSummary"></small></summary>
+                  <div id="battleEfficiencyBaselineAuditBody" class="battle-efficiency-baseline-audit-body"></div>
+                </details>
+                <div id="battleRows" class="battle-rows"><div class="battle-empty">辨識完成後會合併全部圖片中的技能。</div></div>
+                <section id="hexaEfficiencyPanel" class="hexa-efficiency-panel" aria-label="HEXA 升級效益">
+                  <div class="hexa-efficiency-heading">
+                    <span><strong>六轉效益配點</strong><small>依目前資料、六轉等級與成本比較升級效益</small></span>
+                    <b>六轉試算</b>
+                  </div>
+                  <section id="hexaBeforeCapPreview" class="hexa-before-cap-preview" hidden aria-labelledby="hexaBeforeCapTitle">
+                    <h3 id="hexaBeforeCapTitle">施亞 · 兩分鐘配點試算</h3>
+                    <p>用一場完整爆發的戰鬥分析，找出下一筆材料可以先升哪顆。結果採傷害上限前估算。</p>
+                    <fieldset class="hexa-before-cap-levels">
+                      <legend>這場戰鬥的核心等級</legend>
+                      <div id="hexaBeforeCapLevels"></div>
+                    </fieldset>
+                    <div class="hexa-before-cap-controls">
+                      <label>可用大核 <input id="hexaBeforeCapBig" type="number" min="0" step="1" placeholder="選填"></label>
+                      <label>可用小核 <input id="hexaBeforeCapSmall" type="number" min="0" step="1" placeholder="選填"></label>
+                      <button id="hexaBeforeCapRun" type="button" disabled class="primary">比較升級選項</button>
+                    </div>
+                    <p id="hexaBeforeCapStatus" role="status"></p>
+                    <div id="hexaBeforeCapResults"></div>
+                  </section>
+                  <div id="hexaMaxDamageSimulation" class="hexa-maxdamage-simulation">
+                    <div class="hexa-maxdamage-simulation-copy">
+                      <small>六轉路線模擬</small>
+                      <strong>假設更高的最大傷害後，重新規劃配點</strong>
+                      <span>只影響下方六轉路線，不會修改角色資料或上方能力效益。</span>
+                    </div>
+                    <div class="hexa-maxdamage-simulation-controls">
+                      <label class="hexa-sim-toggle"><input id="hexaMaxDamageSimulationEnabled" type="checkbox"> 使用自訂最大傷害</label>
+                      <label>模擬最大傷害 <input id="hexaMaxDamageSimulationValue" type="number" min="0" step="1" placeholder="輸入想模擬的最大傷害" disabled=""></label>
+                    </div>
+                    <div class="hexa-maxdamage-simulation-meta">
+                      <span>目前角色：<output id="hexaMaxDamageSimulationFormal">未知</output></span>
+                      <strong id="hexaMaxDamageSimulationStatus">目前使用角色原本的最大傷害</strong>
+                    </div>
+                  </div>
+                  <div id="hexaEfficiencyBody" class="hexa-efficiency-body"><div class="hexa-empty">完成戰鬥分析後顯示。</div></div>
+                </section>
+                <div id="battleResearchSummary" class="battle-research-summary hidden"></div>
+                <button id="battleCopyNeedsBtn" class="ghost battle-copy-needs" type="button" disabled="">複製技能資料完整度／待補項目</button>
+                <div id="battleCalibrationStatus" class="battle-calibration-status neutral">等待戰鬥資料。</div>
+              </div>
+            </div>
+
+            <details class="manual-calibration" data-engineering-only hidden>
+              <summary>工程校準（診斷）</summary>
+              <div class="cap-calibration-grid">
+                <label>內部未卡頂基準值（D）
+                  <input id="uncappedMiddle" type="number" step="1" min="0" placeholder="建議由戰鬥分析自動帶入">
+                  <span class="input-help">僅供診斷。正式玩家流程會從無增傷基準自動選擇安全證據；一般使用者不需取得、判斷或輸入此值。</span>
+                </label>
+                <div id="capModelStatus" class="cap-model-status neutral">尚未提供校準：可算未卡頂效益；最大傷害的即時價值暫不排名。</div>
+              </div>
+            </details>
+        </details>
+
+      </div>
+
+      </details>
+
+      <div id="comparisonResults" class="comparison-results hidden">
+        <div class="results-heading">
+          <div><h3>比較結果</h3><p id="resultsSubtitle" class="muted compact"></p></div>
+          <div id="bestResultBadge" class="best-result-badge"></div>
+        </div>
+        <div id="resultCards" class="result-cards"></div>
+        <div class="boundary-note v10-boundary">
+          <strong>如何解讀結果與計算範圍</strong>
+          <span>正式卡頂與六轉建議使用相同角色、相同 BOSS 取得「無增傷＋完整爆發」兩場戰鬥資料。條件變更後建議重新測試。</span>
+          <span>一般 120 秒兩場戰鬥分析以「完整爆發平均傷害 ÷ 技能有效上限」做卡頂分類；Min／Max 不需要符合單一 ±5% 隨機分布。只有要建立精確單段校準時，才使用 RANDOM-001 的約 0.95～1.05 條件。</span>
+          <span><b>重要：上下界不是公式誤差。</b> 部分卡頂時，下界是摘要資料可保證的保守值，上界是同一資料可支持的最高值。施亞 15→16 級盲測曾封存固定攻擊段數區間 <b>+0.1537%～+0.2827%</b>；Lv16 實測換算為 <b>+0.2886%</b>，最終報告用預測上緣 +0.2827% 作資源效益對照，差 0.0059 個百分點。也就是說，「區間很寬」與「預測上緣很準」可以同時成立。</span>
+          <span>曾卡頂不代表下一級增傷為 0；新增攻擊段數、專屬無視防禦、提高上限或延長增益時間仍依各自機制計算。</span>
+          <span>完整路線從目前六轉等級出發，依既有成本與效益模型逐級規劃；詳細演算法與驗證資訊保留於開發文件。</span>
+        </div>
+      </div>
+    </section>
+
+      <details class="gmsm-trial-notes" data-gmsm-workspace="compare">
+        <summary>注意事項</summary>
+        <ol>
+          <li><strong>角色資料與存檔</strong>　優先用本人登入後開啟的角色能力值。本機保留一份自動存檔，想用別組數字練習可另開瀏覽器設定檔。</li>
+          <li><strong>辨識後核對</strong>　玩家資訊中的部分面板數值可能不會即時更新。辨識後請核對攻擊力與攻擊力%、最大傷害位數和無視防禦率。確實為零才填 0，缺資料請補填。</li>
+          <li><strong>輸入與技能</strong>　固定攻擊力和最大傷害填整數。百分比欄位填 1 代表 1%。多段技能填想比較的那一段倍率，無須乘上打擊次數。</li>
+          <li><strong>百分點怎麼看</strong>　面板終傷從 95.5% 提升到 100.5%，自訂增量填 5。能力卡算出的傷害增幅則是試算結果。</li>
+          <li><strong>技能加成與藥水</strong>　只補填面板未包含的技能專屬傷害、技能終傷和技能無視。同類傷害加成先相加，額外無視另填 BOSS 設定。換職業或技能後請重新核對。面板已包含魔王秘藥時，請勿重複勾選。</li>
+          <li><strong>同條件比較能力</strong>　排名會依自訂增加量、技能倍率及 BOSS 條件改變。比較兩次結果時，先核對這些設定，增加量可填實際取得的數字。</li>
+          <li><strong>裝備 A／B</strong>　面板保留穿著目前裝備 A 的能力。A 填舊裝提供的能力，B 填新裝提供的能力，計算機先扣 A 再加 B。換裝若改變套裝效果，也要核對失去及新增的能力。</li>
+          <li><strong>比較結果沒出現</strong>　先確認角色數值已儲存，再依序檢查技能倍率、BOSS 設定，以及 A／B 的能力與數值是否填齊。</li>
+          <li><strong>怎麼判斷卡頂</strong>　用同一招的最高與最低傷害對照有效單擊上限。最高未到上限是未卡頂，只有部分攻擊達到上限是部分卡頂，最低也達到上限是穩頂。</li>
+          <li><strong>換裝後的上限</strong>　比較裝備時，分開看未卡頂傷害增幅與有效單擊上限增幅。只有打得到提高後的新上限，才能拿到完整的上限增幅。</li>
+          <li><strong>無視防禦與替換</strong>　新增或替換無視時，先確認填的是獨立來源，替換的舊來源須已包含在角色面板。套裝、HEXA 屬性與群星共振可能合併，請依實際組合核對。裝備比較與無視防禦及大傷會共用 BOSS 與技能設定。</li>
+          <li><strong>破壞防具的生效時間</strong>　生效和空窗期可分開試算。如果效果只覆蓋部分戰鬥，請依當時有沒有生效選單擊上限結果。</li>
+          <li><strong>單擊上限與實戰</strong>　有效單擊上限以面板最大傷害與防禦後倍率估算。面板無視和技能無視各用 100% 減掉，再把剩餘比例相乘。破壞防具生效時也乘上它的剩餘比例。乘完再取位，例如 47.821% 只留 47.8%。依 BOSS、難度與測試設定選防禦力，等級相同也可能不同。小怪和符文也可能影響實測。</li>
+          <li><strong>數值很接近時</strong>　兩套配置的預估收益若差距很小，技能命中次數、爆發時機和卡頂狀態都可能影響結果。可用常打的 BOSS 和慣用技能再核對。若要重測，盡量固定時長與增益流程。</li>
+          <li><strong>研究範圍</strong>　能力與裝備增幅以所選技能、同一目標和對應的試算設定為準。六轉配點與兩場戰鬥分析屬延伸研究，目前尚未納入公開計算流程。</li>
+                  <li><strong>固定條件與實戰差異</strong>　試算以固定面板、技能、BOSS 防禦與增益條件做比較，可視為打樁式估算。實際打王時，走位、停手、攻擊落空、轉階段及隊友增益都可能改變整場收益。</li>
+          <li><strong>傷害增幅與實際跳字</strong>　能力比較估算同一技能、同一目標及相同條件下的傷害增幅。要預測實際每擊傷害，還需要用對應目標的實測資料校準。換 BOSS、攻擊段或測試條件後，請用對應的紀錄核對。</li>
+          <li><strong>非官方模型</strong>　傷害公式與上限模型依玩家實測整理，未取得官方完整結算規則。不同職業、技能特殊機制或版本更新後，可能需要重新驗證。</li>
+          <li><strong>數字顯示精度</strong>　面板與戰鬥分析的顯示值可能已經取整。即使代入相同畫面數字，估算結果仍可能與遊戲內的完整傷害有些差異。</li>
+          <li><strong>使用試算結果</strong>　結果供比較與規劃參考。換裝、購買或消耗強化資源前，請以遊戲內說明及自己的實戰紀錄核對。</li>
+        </ol>
+      </details>
+
+      <section id="gmsmAdvancedDirect" class="gmsm-advanced-direct" data-gmsm-workspace="ied" aria-label="無視防禦與最大傷害">
+        <section class="gmsm-boss-setting-card" aria-labelledby="gmsmBossSettingTitle">
+        <div class="gmsm-boss-setting-heading"><div class="boss-reset-row"><h3 id="gmsmBossSettingTitle">BOSS 與技能設定</h3><button type="button" class="site-action-compact" data-reset-character>全部重置</button></div><p>套用至裝備比較、無視防禦效益與單擊上限。</p></div>
+        <div class="gmsm-advanced-boss-setting">
+        <div class="gmsm-boss-select-field">
+          <span id="gmsmBossFieldLabel" class="gmsm-field-label">BOSS 防禦率</span>
+          <details id="gmsmBossPicker" class="gmsm-boss-picker">
+            <summary class="site-button" aria-labelledby="gmsmBossFieldLabel gmsmBossPickerName gmsmBossPickerValue"><span><strong id="gmsmBossPickerName">請選擇 BOSS</strong></span><b id="gmsmBossPickerValue">尚未設定</b></summary>
+            <div id="gmsmBossPickerPanel" class="gmsm-boss-picker-panel" aria-live="polite">
+              <div class="gmsm-boss-picker-loading">載入 BOSS 資料…</div>
+            </div>
+          </details>
+          <input id="targetDefense" type="hidden" value="">
+        </div>
+        </div>
+          <div class="gmsm-boss-cap-controls">
+          <label class="gmsm-boss-cap-skill"><span class="gmsm-field-label">技能額外無視防禦率</span>
+            <span class="gmsm-ied-percent-field"><input id="gmsmBossCapSkillIed" type="text" inputmode="decimal" placeholder="選填（預設 0%）" aria-description="留空以 0% 試算"><b aria-hidden="true">%</b></span>
+          </label>
+          </div>
+        </section>
+        <section class="gmsm-advanced-comparison-card" aria-labelledby="gmsmAdvancedComparisonTitle">
+          <h3 id="gmsmAdvancedComparisonTitle">裝備提升效益</h3>
+          <div class="gmsm-advanced-direct-grid">
+          <article class="gmsm-advanced-direct-card" data-advanced-kind="ied">
+            <div class="gmsm-advanced-card-title"><div class="gmsm-current-panel-title"><strong>無視防禦效益</strong><small><span>目前</span> <b id="gmsmAdvancedIedCurrent" class="site-stat-value">—</b></small></div>
+            <div id="gmsmAdvancedIedMode" class="site-radio-group gmsm-ied-mode" role="radiogroup" aria-label="試算方式">
+              <div class="site-radio-option"><input id="gmsmIedReplace" type="radio" name="gmsmIedMode" value="REPLACE" checked><label class="site-radio-text" for="gmsmIedReplace">替換</label></div>
+              <div class="site-radio-option"><input id="gmsmIedAdd" type="radio" name="gmsmIedMode" value="ADD"><label class="site-radio-text" for="gmsmIedAdd">增加</label></div>
+            </div>
+            </div>
+            <div class="gmsm-ied-source-fields">
+              <label id="gmsmAdvancedIedOldField" class="gmsm-advanced-delta"><span class="gmsm-upgrade-field-label">原本來源</span>
+                <span class="gmsm-ied-percent-field"><input id="gmsmAdvancedIedOld" type="number" min="0" max="100" step="0.01" placeholder="請輸入"><b aria-hidden="true">%</b></span>
+              </label>
+              <label class="gmsm-advanced-delta"><span id="gmsmAdvancedIedNewLabel" class="gmsm-upgrade-field-label">新的來源</span>
+                <span class="gmsm-ied-percent-field"><input id="gmsmAdvancedIedDelta" type="number" min="0" max="100" step="0.01" placeholder="請輸入"><b aria-hidden="true">%</b></span>
+              </label>
+              <div id="armorControl"><label class="site-toggle-control" title="同步套用至無視防禦效益與裝備比較，下方三張單擊上限卡維持各自條件"><input type="checkbox" id="iedArmorBreak">破壞防具</label></div>
+            </div>
+            <p class="gmsm-max-cap-hint"><strong id="iedShareHint" class="gmsm-ied-cap-hint">卡頂時，無視防禦仍能提高單擊上限。</strong></p>
+            <div class="gmsm-advanced-summary site-summary-card">
+              <div id="gmsmAdvancedIedResult" class="gmsm-advanced-output" aria-live="polite"><span>對指定 BOSS 的傷害倍率增幅</span><strong>先選擇 BOSS</strong></div>
+            </div>
+            <details class="gmsm-upgrade-formulas">
+              <summary class="site-button">計算方式</summary>
+              <div class="gmsm-upgrade-formula-content">
+                <section class="gmsm-formula-part">
+                <h4>計算公式</h4>
+                <p>新增和替換都按獨立來源估算。替換時先扣回原本來源的效果，再計入新來源。百分比以小數代入。</p><p><strong class="site-tool-notice" data-severity="critical">套裝、HEXA 屬性和群星共振可能合併計算。若破壞防具只在部分時間生效，整場增幅也可能有落差。</strong></p>
+                <p>新增後無視率 = 1 − (1 − 原面板無視率) × (1 − 新增無視率)</p>
+                <p>替換後無視率 = 1 − [(1 − 原面板無視率) ÷ (1 − 舊來源)] × (1 − 新來源)</p>
+                <p>有效無視率 = 1 − (1 − 面板無視率) × (1 − 技能額外無視率)<span id="armorFactor" hidden> × (1 − 25%)</span></p>
+                <p>剩餘比例 = 100% − 有效無視率，截斷至小數第 1 位。</p>
+                <p>傷害倍率 = 1 − BOSS 防禦率 × 截斷後的剩餘比例</p>
+<p>先把各項剩餘比例乘完，再用百分比表示，只保留小數第一位。例如 47.821% 取 47.8%。防禦後倍率最低為 0。</p>
+                <p>傷害倍率增幅 = (提升後倍率 ÷ 提升前倍率 − 1) × 100%</p>
+                </section>
+                <section class="gmsm-formula-part gmsm-formula-substitution">
+                <h4>代入數值</h4>
+                <p id="gmsmIedFormulaExample" class="gmsm-formula-example"></p>
+                </section>
+              </div>
+            </details>
+          </article>
+          <article class="gmsm-advanced-direct-card" data-advanced-kind="maxdamage">
+            <div class="gmsm-advanced-card-title"><div class="gmsm-current-panel-title"><strong>最大傷害效益</strong><small><span>目前</span> <b id="gmsmAdvancedMaxCurrent" class="site-stat-value">—</b></small></div></div>
+            <label class="gmsm-advanced-delta"><span class="gmsm-upgrade-field-label">增加最大傷害</span>
+              <span><input id="gmsmAdvancedMaxDamageDelta" type="number" min="0" step="1" value="10000000"></span>
+            </label>
+            <p class="gmsm-max-cap-hint"><strong id="maxShareWarning" class="site-tool-notice gmsm-max-cap-warning" data-severity="critical">打不到新上限，實際傷害增幅會低於試算的上限增幅。</strong></p>
+            <div class="gmsm-advanced-summary site-summary-card">
+              <div id="gmsmAdvancedMaxDamageResult" class="gmsm-advanced-output" aria-live="polite"><span>最大傷害上限增幅</span><strong>請填寫目前最大傷害</strong></div>
+            </div>
+            <details class="gmsm-upgrade-formulas">
+              <summary class="site-button">計算方式</summary>
+              <div class="gmsm-upgrade-formula-content">
+                <section class="gmsm-formula-part">
+                <h4>計算公式</h4>
+                <p>提升後面板最大傷害 = 目前面板最大傷害 ＋ 增加最大傷害</p>
+<p>對 BOSS 的有效單擊上限另看下方試算。</p>
+                <p>上限增幅 = 增加最大傷害 ÷ 目前最大傷害 × 100%</p>
+                <p id="maxShareRule" hidden>整場增幅 = 上限增幅 × 穩頂傷害占比</p>
+                <p>打得到提升後的新上限，才能獲得完整效益。</p>
+                </section>
+                <section class="gmsm-formula-part gmsm-formula-substitution">
+                <h4>代入數值</h4>
+                <p id="gmsmMaxFormulaExample" class="gmsm-formula-example"></p>
+                </section>
+              </div>
+            </details>
+          </article>
+
+        </div>
+        </section>
+        <section class="gmsm-boss-cap" aria-labelledby="gmsmBossCapTitle">
+          <div class="gmsm-boss-cap-heading">
+          <h3 id="gmsmBossCapTitle">對 BOSS 的單擊上限試算</h3>
+          <div class="gmsm-boss-cap-target" aria-live="polite">目前 BOSS <strong id="gmsmBossCapTarget">尚未選擇</strong></div>
+          </div>
+          <p class="gmsm-boss-cap-field-note"><strong class="site-tool-notice" data-severity="critical">單擊上限依角色面板估算，實際上限可能略有差異。</strong></p>
+<p class="gmsm-boss-cap-field-note">有效單擊上限 ≈ 面板最大傷害 × 防禦後倍率。下方各列分別對應不同的技能無視與破壞防具條件。</p>
+          <p id="gmsmBossCapStatus" role="status"></p>
+          <dl id="gmsmBossCapResults" class="site-stat-grid site-record-grid gmsm-info-cards" aria-live="polite" hidden>
+            <div class="site-record-cell site-summary-card"><dt>一般攻擊（無額外無視）</dt><dd class="site-stat-value" id="gmsmBossCapCurrent">—</dd></div>
+            <div class="site-record-cell site-summary-card"><dt>技能額外無視</dt><dd class="site-stat-value" id="gmsmBossCapWithSkill">—</dd></div>
+            <div class="site-record-cell site-summary-card"><dt>技能額外無視＋破壞防具</dt><dd class="site-stat-value" id="gmsmBossCapWithArmor">—</dd></div>
+          </dl>
+          <div class="gmsm-boss-cap-disclosures">
+          <details class="gmsm-upgrade-formulas gmsm-boss-cap-explanation">
+            <summary class="site-button">傷害上限說明</summary>
+            <div class="gmsm-upgrade-formula-content">
+              <section class="gmsm-cap-explanation-part">
+              <h4>為什麼打王時的上限會變低？</h4>
+              <p>打王時，BOSS 會擋掉一部分傷害。<br>你的無視防禦越高，BOSS 能擋掉的傷害就越少，所以更容易接近面板最大傷害。</p>
+              </section>
+              <figure class="gmsm-cap-diagram">
+                <figcaption id="gmsmCapDiagramCaption"></figcaption>
+                <div class="gmsm-cap-diagram-row">
+                  <span>沒有無視防禦</span>
+                  <div id="gmsmCapDiagramBaseline" class="gmsm-cap-diagram-bar" role="img">
+                    <span class="gmsm-cap-available"></span><span class="gmsm-cap-blocked"></span>
+                  </div>
+                  <strong id="gmsmCapDiagramBaselineValue"></strong>
+                </div>
+                <div class="gmsm-cap-diagram-row">
+                  <span id="gmsmCapDiagramCurrentLabel"></span>
+                  <div id="gmsmCapDiagramCurrent" class="gmsm-cap-diagram-bar" role="img">
+                    <span class="gmsm-cap-available"></span><span class="gmsm-cap-recovered"></span><span class="gmsm-cap-blocked"></span>
+                  </div>
+                  <strong id="gmsmCapDiagramCurrentValue"></strong>
+                </div>
+                <div id="gmsmCapDiagramSkillRow" class="gmsm-cap-diagram-row" hidden>
+                  <span id="gmsmCapDiagramSkillLabel"></span>
+                  <div id="gmsmCapDiagramSkill" class="gmsm-cap-diagram-bar" role="img">
+                    <span class="gmsm-cap-available"></span><span class="gmsm-cap-recovered"></span><span class="gmsm-cap-skill-recovered"></span><span class="gmsm-cap-blocked"></span>
+                  </div>
+                  <strong id="gmsmCapDiagramSkillValue"></strong>
+                </div>
+                <div id="gmsmCapDiagramArmorRow" class="gmsm-cap-diagram-row" hidden>
+                  <span>加破壞防具 25%</span>
+                  <div id="gmsmCapDiagramArmor" class="gmsm-cap-diagram-bar" role="img">
+                    <span class="gmsm-cap-available"></span><span class="gmsm-cap-recovered"></span><span class="gmsm-cap-skill-recovered"></span><span class="gmsm-cap-armor-recovered"></span><span class="gmsm-cap-blocked"></span>
+                  </div>
+                  <strong id="gmsmCapDiagramArmorValue"></strong>
+                </div>
+                <p class="gmsm-cap-legend">
+                  <span><strong class="gmsm-cap-color-deep">深藍</strong>：原本能打的傷害</span>
+                  <span><strong class="gmsm-cap-color-light">淺藍</strong>：面板無視</span>
+                  <span><strong class="gmsm-cap-color-skill">紫色</strong>：技能額外無視</span>
+                  <span><strong class="gmsm-cap-color-armor">綠色</strong>：破壞防具</span>
+                  <span><strong class="gmsm-cap-color-blocked">灰色</strong>：被 BOSS 擋掉的部分</span>
+                </p>
+              </figure>
+              <section class="gmsm-cap-explanation-part">
+                <h4>依目前條件看傷害上限</h4>
+                <p id="gmsmCapDiagramMeaning"></p>
+                <p id="gmsmCapDiagramSkillMeaning" hidden><strong class="gmsm-cap-color-skill">紫色</strong><span></span></p>
+                <p id="gmsmCapDiagramArmorMeaning" hidden><strong class="gmsm-cap-color-armor">綠色</strong><span></span></p>
+                <p>如果技能另外提供無視防禦，或隊友有破壞防具，BOSS 還會擋掉更少傷害，你的單擊上限就能再提高。技能本身能否打到這個上限，仍取決於實際傷害。</p>
+              </section>
+              <section class="gmsm-cap-explanation-part">
+              <h4>為什麼戰鬥分析的最大傷害可能更高？</h4>
+              <p>部分 BOSS 會召喚防禦力較低的小怪，例如威爾一階的眼球、真希拉的小怪及眼球小怪等。攻擊這些目標時，單擊傷害可能高於對 BOSS 本體試算的上限，因此戰鬥分析記錄的最大傷害也可能更高。</p>
+              <p>多數 BOSS 場地的實際最大傷害也會受到角色自身的符文等級影響。符文帶來的提升可能讓實戰單擊上限高於本計算機的試算結果。</p>
+              </section>
+            </div>
+          </details>
+          <details class="gmsm-upgrade-formulas gmsm-boss-cap-formulas">
+            <summary class="site-button">計算方式</summary>
+            <div class="gmsm-upgrade-formula-content">
+              <section class="gmsm-formula-part">
+              <h4>單擊上限怎麼估算？</h4>
+              <p>這裡用遊戲角色面板上的最大傷害和無視防禦率估算。目前還沒找到能完全吻合每一組實測的公式。</p>
+              <p>計算機將面板、技能和破壞防具各自剩下的防禦比例相乘，再將結果轉成百分比，只保留小數點後 1 位，不四捨五入。</p>
+              <p>預估單擊上限 = 面板最大傷害 × [1 − BOSS 防禦率 × 截斷後的剩餘比例]</p>
+              <h4>為什麼和實戰有差異？</h4>
+              <p>面板上的總無視防禦率最多顯示兩位小數，從這個數字看不出裝備、套裝和 HEXA 各占多少。</p>
+              <p>實戰中，遊戲怎麼合併 HEXA 和技能額外無視、在哪一步捨去小數，都還沒完全確認。這些差異可能讓單擊上限略高或略低於估算值。</p>
+              <p>如果戰鬥分析的最大傷害高於試算值，也可能是打到防禦較低的小怪，或受到符文等級影響。</p>
+              </section>
+              <section class="gmsm-formula-part gmsm-formula-substitution">
+              <h4>代入數值</h4>
+              <p id="gmsmBossCapFormulaExample" class="gmsm-formula-example" aria-live="polite"></p>
+              </section>
+            </div>
+          </details>
+          </div>
+        </section>
+        <details class="gmsm-trial-notes">
+          <summary>注意事項</summary>
+          <ol>
+            <li><strong>角色資料與存檔</strong>　優先用本人登入後開啟的角色能力值。本機保留一份自動存檔，想用別組數字練習可另開瀏覽器設定檔。</li>
+          <li><strong>辨識後核對</strong>　玩家資訊中的部分面板數值可能不會即時更新。辨識後請核對攻擊力與攻擊力%、最大傷害位數和無視防禦率。確實為零才填 0，缺資料請補填。</li>
+            <li><strong>輸入與技能</strong>　固定攻擊力和最大傷害填整數。百分比欄位填 1 代表 1%。多段技能填想比較的那一段倍率，無須乘上打擊次數。</li>
+          <li><strong>百分點怎麼看</strong>　面板終傷從 95.5% 提升到 100.5%，自訂增量填 5。能力卡算出的傷害增幅則是試算結果。</li>
+            <li><strong>技能加成與藥水</strong>　只補填面板未包含的技能專屬傷害、技能終傷和技能無視。同類傷害加成先相加，額外無視另填 BOSS 設定。換職業或技能後請重新核對。面板已包含魔王秘藥時，請勿重複勾選。</li>
+          <li><strong>同條件比較能力</strong>　排名會依自訂增加量、技能倍率及 BOSS 條件改變。比較兩次結果時，先核對這些設定，增加量可填實際取得的數字。</li>
+            <li><strong>裝備 A／B</strong>　面板保留穿著目前裝備 A 的能力。A 填舊裝提供的能力，B 填新裝提供的能力，計算機先扣 A 再加 B。換裝若改變套裝效果，也要核對失去及新增的能力。</li>
+          <li><strong>比較結果沒出現</strong>　先確認角色數值已儲存，再依序檢查技能倍率、BOSS 設定，以及 A／B 的能力與數值是否填齊。</li>
+            <li><strong>怎麼判斷卡頂</strong>　用同一招的最高與最低傷害對照有效單擊上限。最高未到上限是未卡頂，只有部分攻擊達到上限是部分卡頂，最低也達到上限是穩頂。</li>
+            <li><strong>換裝後的上限</strong>　比較裝備時，分開看未卡頂傷害增幅與有效單擊上限增幅。只有打得到提高後的新上限，才能拿到完整的上限增幅。</li>
+            <li><strong>無視防禦與替換</strong>　新增或替換無視時，先確認填的是獨立來源，替換的舊來源須已包含在角色面板。套裝、HEXA 屬性與群星共振可能合併，請依實際組合核對。裝備比較與無視防禦及大傷會共用 BOSS 與技能設定。</li>
+          <li><strong>破壞防具的生效時間</strong>　生效和空窗期可分開試算。如果效果只覆蓋部分戰鬥，請依當時有沒有生效選單擊上限結果。</li>
+            <li><strong>單擊上限與實戰</strong>　有效單擊上限以面板最大傷害與防禦後倍率估算。面板無視和技能無視各用 100% 減掉，再把剩餘比例相乘。破壞防具生效時也乘上它的剩餘比例。乘完再取位，例如 47.821% 只留 47.8%。依 BOSS、難度與測試設定選防禦力，等級相同也可能不同。小怪和符文也可能影響實測。</li>
+          <li><strong>數值很接近時</strong>　兩套配置的預估收益若差距很小，技能命中次數、爆發時機和卡頂狀態都可能影響結果。可用常打的 BOSS 和慣用技能再核對。若要重測，盡量固定時長與增益流程。</li>
+            <li><strong>研究範圍</strong>　能力與裝備增幅以所選技能、同一目標和對應的試算設定為準。六轉配點與兩場戰鬥分析屬延伸研究，目前尚未納入公開計算流程。</li>
+                    <li><strong>固定條件與實戰差異</strong>　試算以固定面板、技能、BOSS 防禦與增益條件做比較，可視為打樁式估算。實際打王時，走位、停手、攻擊落空、轉階段及隊友增益都可能改變整場收益。</li>
+          <li><strong>傷害增幅與實際跳字</strong>　能力比較估算同一技能、同一目標及相同條件下的傷害增幅。要預測實際每擊傷害，還需要用對應目標的實測資料校準。換 BOSS、攻擊段或測試條件後，請用對應的紀錄核對。</li>
+          <li><strong>非官方模型</strong>　傷害公式與上限模型依玩家實測整理，未取得官方完整結算規則。不同職業、技能特殊機制或版本更新後，可能需要重新驗證。</li>
+          <li><strong>數字顯示精度</strong>　面板與戰鬥分析的顯示值可能已經取整。即使代入相同畫面數字，估算結果仍可能與遊戲內的完整傷害有些差異。</li>
+          <li><strong>使用試算結果</strong>　結果供比較與規劃參考。換裝、購買或消耗強化資源前，請以遊戲內說明及自己的實戰紀錄核對。</li>
+        </ol>
+        </details>
+      </section>
+
+    <footer>
+      <span>GMSM 效益計算機 · v0.17</span>
+    </footer>
+  </main></div>
+
+  
+
+  <script src="./vendor/tesseract/runtime/tesseract.min.js?v=0.17-P2"></script>
+  <script src="data/battle-job-scope.js?v=UX5-JOB1-edit82"></script>
+  <script src="data/job-selection-profile-v0.1.js?v=UX5-JOB1"></script>
+  <script src="data/canonical-job-attack-type-v0.1.js?v=0.17-P2"></script>
+  <script src="data/current-hexa-state-v2.js?v=R621-C1"></script>
+  <script src="data/r5-state-repositories-v1.js?v=R5-P0"></script>
+  <script src="data/r5-legacy-migration-v1.js?v=R5-P1"></script>
+  <script src="data/r5-live-session-bridge-v1.js?v=R5-P2"></script>
+  <script src="data/r5-battle-pair-context-v1.js?v=R5-P8-R4"></script>
+  <script src="data/r5-consumer-ownership-v1.js?v=R5-P8"></script>
+  <script src="data/r5-pair-compatibility-v1.js?v=R5-P8"></script>
+  <script src="data/r5-player-state-v2.js?v=R5-P8"></script>
+  <script src="data/battle-hexa-metadata-backfill-v0.1.js?v=R621-C4RC2R4R3"></script>
+  <script src="data/unified-shadow-model-v0.1.js?v=0.17-P2"></script>
+  <script src="data/unified-consumer-bridge-v0.1.js?v=0.17-P3B"></script>
+  <script src="data/simulation-context-v0.1.js?v=0.17-P8A"></script>
+  <script src="data/ied-source-replacement-v0.1.js?v=UX4B-IED1"></script>
+  <script src="data/boss-ignore-defense-presets-v0.1.js?v=UX2-R61"></script>
+  <script src="data/presentation-state-v0.1.js?v=UX2-R621-edit82"></script>
+  <script src="data/battle-skill-dictionary.js?v=0.8-edit82&amp;data=d15a247861ec0db0"></script>
+  <script src="data/msm-confirmed-skill-names.js?v=0.17-P2"></script>
+  <script src="data/hexa-origin-core-map-v0.1.js?v=0.17-P2"></script>
+  <script src="data/hexa-calculator-data-v1.js?v=0.17-P2"></script>
+  <script src="data/sia-skill-effects-v0.1.js?v=UX2-R621-edit82"></script>
+  <script src="data/hexa-cost-data-v0.1.js?v=0.17-P2"></script>
+  <script src="data/hexa-effect-scope-v0.1.js?v=0.17-P2"></script>
+  <script src="data/sia-hexa-special-models-v0.1.js?v=0.17-P2"></script>
+  <script src="hexa-efficiency-engine.js?v=0.17-P2"></script>
+  <script src="data/defense-context-v0.2.js?v=R621-C3"></script>
+  <script src="data/battle-evidence-v0.3.js?v=R621-C3"></script>
+  <script src="data/battle-calibration-auto-v0.3r1.js?v=R621-C3R1"></script>
+  <script src="data/battle-baseline-audit-v0.3r7.js?v=R621-C3R7"></script>
+  <script src="data/battle-two-run-evidence-v0.3r7.js?v=R621-C3R7"></script>
+  <script src="efficiency-engine.js?v=R621-C2R1"></script>
+  <script src="data/compare-presentation-v0.1.js?v=UX2-R64"></script>
+  <script src="hexa-route-planner.js?v=R5-P8-R4-before-cap-1"></script>
+  <script src="data/hexa-route-execution-v0.4.js?v=R5-P8-R4"></script>
+  <script src="data/whole-burst-maxdamage-v0.1.js?v=0.17-WBMD1"></script>
+  <script src="skill-eligibility.js?v=0.1-edit82"></script>
+  <script src="data/skill-multiplier-presets-v1.js?v=14"></script>
+  <script src="../assets/js/site-analytics.js?v=efficiency-events-1" data-site-analytics-surface="efficiency"></script>
+  <script src="app.js?v=character-replacement-1"></script>
+  <script src="battle-job-advisory.js?v=UX5-R621-edit82"></script>
+  <script src="battle-context-presentation.js?v=R5-P8"></script>
+  <script src="battle-cap-presentation.js?v=UX5-R621-C3"></script>
+  <script src="ocr-operation-presentation.js?v=reset62"></script>
+  <script src="character-recognition-presentation.js?v=replace60"></script>
+  <script src="menu-order.js?v=UX5-R621-skill-lookup"></script>
+  <script src="menu-picker.js?v=storage27"></script>
+  <script src="battle-name-review.js?v=UX5-R621-edit82"></script>
+  <script src="ux-product-preview.js?v=reset-all1"></script>
+
+
+
+<script src="product-ui.js?v=reviewed1"></script>
+<script src="player-storage.js?v=manual-input-guard-1"></script><script src="efficiency-analytics.js?v=1"></script></body></html>

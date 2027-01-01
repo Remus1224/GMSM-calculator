@@ -143,3 +143,38 @@ jobs:
           set -euo pipefail
           grep -q 'THIRD_PARTY_NOTICES.md' README.md
           grep -q 'LICENSE' README.md
+
+  efficiency:
+    name: Damage efficiency (${{ matrix.width }} px)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390, 440, 1440]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright for the runner's Chrome
+        run: |
+          google-chrome --version
+          npm install --prefix "$RUNNER_TEMP/efficiency" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - name: Verify calculator, local OCR and single-save behavior
+        env:
+          EFFICIENCY_WIDTH: ${{ matrix.width }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/efficiency/node_modules"
+          node --check .github/scripts/verify-efficiency.test.cjs
+          find calc-efficiency -type f -name '*.js' ! -path '*/vendor/*' -print0 | xargs -0 -n1 node --check
+          python3 -c 'import http.server as h; h.ThreadingHTTPServer.request_queue_size=256; h.ThreadingHTTPServer(("127.0.0.1",53030),h.SimpleHTTPRequestHandler).serve_forever()' > "$RUNNER_TEMP/efficiency-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:53030/calc-efficiency/ -o /dev/null
+          kill -0 "$server"
+          node --test --test-reporter=spec .github/scripts/verify-efficiency.test.cjs

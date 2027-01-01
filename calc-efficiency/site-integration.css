@@ -1,0 +1,3880 @@
+
+html.gmsm-site-preview #gmsm-efficiency-calculator {
+  --gmsm-surface: var(--site-button);
+  --gmsm-border: var(--site-line);
+  --gmsm-ink: var(--site-text);
+  --ux-polish-card: var(--site-inset);
+  --ux-polish-card-strong: var(--site-input);
+  --ux-polish-line: var(--site-line);
+  font-family: var(--site-font-family, sans-serif);
+  text-rendering: auto;
+  color: var(--site-text);
+  background: transparent;
+}
+html.gmsm-site-preview body.calculator-standalone {
+  box-sizing: border-box;
+  padding: 20px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .app-shell {
+  width: 100% !important;
+  max-width: 1000px;
+  margin: 3vh auto 20px !important;
+  padding: 10px 20px;
+}
+@media (max-width: 600px) {
+  html.gmsm-site-preview body.calculator-standalone { padding: 10px; }
+  html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .app-shell { padding: 10px 6px; }
+}
+
+.app-shell > .site-header { margin-bottom: var(--site-space-section, 20px); }
+
+/* The setup uses the site's layered panels, view switch and action controls. */
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmDesktopSetupGrid[data-site-space="cards"] {
+  gap: var(--site-space-card) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-manual-character #gmsmDesktopSetupGrid > .upload-card {
+  display: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmDesktopSetupGrid
+  > :is(#gmsmDirectCompareIntro, .upload-card).site-card-input {
+  padding: var(--site-space-section) !important;
+  border: 0 !important;
+  border-radius: var(--accepted-radius) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmDesktopSetupGrid
+  :is(.gmsm-direct-title, .upload-card .section-heading) {
+  margin: 0 0 var(--site-space-field) !important;
+  padding: 0 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmDesktopSetupGrid
+  :is(#gmsmDirectTitle, .upload-card .section-heading h2) {
+  margin: 0 !important;
+  color: var(--site-text) !important;
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r5-polish
+  :is(#gmsmDirectCompareIntro, .upload-card, .player-storage-bar).site-card-input {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .gmsm-workflow.site-view-switch {
+  margin-bottom: var(--site-space-section);
+}
+/* Keep the desktop control footprints when shared text metrics change. */
+@media (min-width: 921px) {
+  #gmsm-efficiency-calculator .player-storage-management > summary.site-button { padding-inline: 12.5px; }
+  #gmsm-efficiency-calculator .ux-character-ready-actions button.site-button { min-width: 72px !important; }
+  #gmsm-efficiency-calculator :is(#gmsmAdvancedDirect,#equipmentCompareSection) .gmsm-upgrade-formulas:not(.gmsm-boss-cap-explanation) > summary { padding-inline: 5.5px !important; }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .player-storage-bar > .liquid-surface-content {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+/* Guide content uses the shared intro, summary, record and action components. */
+#gmsmGuide { gap: var(--site-space-section); min-width: 0; }
+#gmsmGuide .site-content-heading > .liquid-surface-content {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  align-items: center; gap: var(--site-space-section);
+}
+#gmsmGuide .site-tool-notice { text-align: start; color: var(--site-text); }
+#gmsmGuide .site-heading-actions { margin-top: var(--site-space-card); }
+#gmsmGuide .gmsm-guide-flow { --site-stat-columns: 1; list-style: none; margin: 0; padding: 0; }
+#gmsmGuide .site-record-cell { justify-content: flex-start; padding-block: var(--site-space-field); }
+#gmsmGuide small { display: block; }
+#gmsmGuide .site-heading-actions .site-record-cell { min-height: 0; padding-block: 3px; font: inherit; }
+#gmsmGuide .site-section-title { --site-section-title-margin: 4px 0 0; }
+#gmsmGuide .gmsm-guide-section > .liquid-surface-content {
+  display: grid; gap: var(--site-space-card); padding: var(--site-space-section);
+}
+#gmsmGuide article > .liquid-surface-content { padding: var(--site-space-card); }
+#gmsmGuide .site-record-grid article > .liquid-surface-content {
+  display: flex; gap: var(--site-space-card); align-items: flex-start;
+}
+#gmsmGuide .site-record-grid .site-record-cell { flex: none; }
+#gmsmGuide .gmsm-guide-tool-grid .site-heading-kicker { float: left; margin-inline-end: var(--site-space-field); line-height: 2; }
+@media (max-width: 820px) {
+  #gmsmGuide .site-content-heading > .liquid-surface-content { grid-template-columns: minmax(0, 1fr); }
+  #gmsmGuide .site-record-grid { --site-stat-columns: 1; }
+}
+@media (max-width: 620px) { #gmsmGuide .site-operation { width: 100%; } }
+html.gmsm-site-preview #gmsm-efficiency-calculator .player-storage-bar .liquid-surface-content > label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  width: auto !important;
+  white-space: nowrap;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .player-storage-bar .liquid-surface-content > h2 {
+  margin: 0 -4px 0 0;
+  color: var(--site-text);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r67-desktop .gmsm-desktop-setup-grid .upload-card
+  .toolbar > :is(#recognizeBtn, #gmsmManualToolbarBtn).site-operation {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--site-text) !important;
+  border-radius: var(--site-control-radius) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #dropZone > .liquid-surface-content {
+  display: grid;
+  justify-items: center;
+  gap: var(--site-space-field);
+  min-width: 0;
+  text-align: center;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #dropZone:is(:hover, :focus-within, .drag) > .liquid_glass-sharp {
+  border-color: var(--site-focus-rim);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #dropZone:focus-within {
+  box-shadow: var(--site-focus-glow);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .gmsm-screenshot-language-note {
+  background: var(--site-inset) !important;
+  color: var(--site-text);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r5-polish :is(#attackTypeSelect:not(.site-select-control), input[type="number"]:not(.site-field), input[type="search"], select:not(.site-select-control), .gmsm-menu-picker > summary, .gmsm-boss-picker > summary) {
+  background: var(--site-input) !important;
+  border-color: var(--site-line) !important;
+  border-radius: var(--site-control-radius) !important;
+  color: var(--site-text) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r5-polish :is(#attackTypeSelect:not(.site-select-control), input[type="number"]:not(.site-field), input[type="search"], select:not(.site-select-control)):focus {
+  border-color: var(--site-focus-rim) !important;
+  box-shadow: var(--site-focus-glow) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #characterBuffReminder.site-record-cell {
+  display: block;
+  margin: 0 0 var(--site-space-card);
+  padding: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .upload-card.site-card-input {
+  overflow: visible;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #imageArea {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #imageArea .preview-box {
+  min-width: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #imageArea .preview-title {
+  overflow-wrap: anywhere;
+  margin-bottom: var(--site-space-field);
+  color: var(--site-muted);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #imageArea canvas {
+  background: transparent;
+  height: auto;
+}
+@media (max-width: 620px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #imageArea {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Apply the current site's paint to the calculator's existing layout. */
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r5-polish :is(
+  #gmsmDirectCompareIntro,
+  .upload-card, #resultSection, #calcSection, .player-storage-bar
+):not(.site-card-input) {
+  background: var(--crystal-fill) !important;
+  border: 1px solid var(--crystal-border) !important;
+  border-radius: var(--accepted-radius) !important;
+  box-shadow: var(--crystal-edge) !important;
+  color: var(--site-text) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r66-desktop :is(
+  .gmsm-menu-panel
+) {
+  background: var(--site-button) !important;
+  border-color: var(--site-line) !important;
+  color: var(--site-text) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r66-desktop :is(
+  #calcSection, #quickEfficiencySection, #equipmentCompareSection, #gmsmAdvancedDirect,
+  .gmsm-equipment-card, .gmsm-advanced-direct-card, .gmsm-boss-cap
+).site-card-input {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#calcSection, #quickEfficiencySection, #gmsmAdvancedDirect).site-card-input {
+  overflow: visible;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #calcSection > .liquid-surface-content {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+#equipmentCompareSection.site-card-input,
+#equipmentCompareSection .gmsm-equipment-card.site-card-input {
+  overflow: visible;
+}
+#equipmentCompareSection .gmsm-equipment-columns {
+  gap: var(--site-space-field, 8px);
+}
+#equipmentCompareSection .gmsm-equipment-card {
+  min-width: 0;
+}
+#equipmentCompareResult.site-card-info {
+  margin-block-start: var(--site-space-field, 8px);
+  padding: 12px 14px;
+}
+#equipmentCompareOutput {
+  display: grid;
+  gap: 4px 12px;
+  color: var(--site-text);
+}
+#equipmentCompareOutput > :is(span, small) {
+  color: var(--site-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#equipmentCompareOutput > strong { font-size: 15px; }
+#equipmentCompareOutput > .site-stat-value {
+  color: var(--site-notice-operation);
+  font-size: 20px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#equipmentCompareResult[hidden],
+#equipmentCompareMetrics[hidden],
+#equipmentStableCard[hidden],
+#equipmentStableControls[hidden],
+#equipmentStableShareWarning[hidden],
+#equipmentStableOutcome[hidden],
+#equipmentBoundaryRow[hidden],
+#equipmentCompareStatus[hidden],
+#quickEfficiencyWholeFormulaRule[hidden],
+#quickEfficiencyWholeFormulaExample[hidden] {
+  display: none !important;
+}
+#equipmentCompareMetrics,
+#equipmentBoundaryRow {
+  margin-block-start: var(--site-space-card);
+}
+#equipmentStableOutcome {
+  margin-block-end: var(--site-space-card);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentStableCard.site-card-input {
+  padding: 14px 18px;
+  margin-block-end: var(--site-space-card);
+  border-radius: var(--accepted-radius);
+}
+.gmsm-equipment-metrics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--site-space-card);
+}
+@media (min-width: 761px) {
+  .gmsm-equipment-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric.site-card-info {
+  --accepted-radius: var(--site-control-radius);
+  border-radius: var(--accepted-radius) !important;
+  padding: 10px 12px;
+  min-width: 0;
+}
+:is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric > .liquid-surface-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, .65fr);
+  align-items: center;
+  gap: var(--site-space-field);
+}
+:is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric-copy {
+  display: grid;
+  gap: 2px;
+  color: var(--site-text);
+}
+:is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric-copy span {
+  font-size: 11px;
+  line-height: 1.5;
+}
+:is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric-copy small {
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric .site-stat-value {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--site-text) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric .site-stat-value[data-tone="success"] {
+  color: var(--site-notice-operation) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#equipmentCompareSection,#equipmentStableCard) .gmsm-equipment-metric .site-stat-value[data-tone="negative"] {
+  color: var(--site-notice-critical) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#equipmentCompareSection,#equipmentStableCard) :is(#equipmentComparisonChanges,#equipmentStableBoundary,.gmsm-equipment-stable-content p) {
+  color: var(--site-text) !important;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+}
+#equipmentComparisonChanges {
+  margin-block-start: var(--site-space-field) !important;
+}
+.gmsm-equipment-stable-content {
+  display: grid;
+  gap: 4px;
+}
+.gmsm-equipment-stable-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--site-space-field);
+  align-items: center;
+}
+#equipmentStableCard .site-toggle-control {
+  grid-column: -2;
+  grid-row: 1;
+  font-size: 13px;
+  color: var(--site-text);
+  white-space: nowrap;
+}
+
+#equipmentStableTitle {
+  margin: 0;
+  color: var(--site-text);
+}
+.gmsm-equipment-stable-controls {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: 100px;
+  align-items: center;
+  gap: var(--site-space-field);
+  font-size: 12px;
+  color: var(--site-text);
+}
+@media (min-width: 761px) {
+  .gmsm-equipment-stable-heading:has(#equipmentStableControls:not([hidden])) {
+    grid-template-columns: max-content 100px 1fr;
+    justify-content: space-between;
+  }
+  .gmsm-equipment-stable-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+#equipmentStableCard .gmsm-ied-percent-field {
+  position: relative;
+  min-width: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentStableShareNumber.site-field {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 18px !important;
+  border-radius: var(--site-control-radius) !important;
+  appearance: textfield;
+}
+#equipmentStableShareNumber::-webkit-inner-spin-button,
+#equipmentStableShareNumber::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#equipmentStableCard .gmsm-ied-percent-field > b {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--site-muted);
+  font-size: 12px;
+}
+#equipmentCompareSection #equipmentStableOutcome .gmsm-equipment-stable-result {
+  padding-block: 6px;
+}
+#equipmentBoundaryRow.site-summary-inset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  --summary-column-gap: 18px;
+  padding-block: 5px;
+}
+#equipmentBoundaryRow #equipmentAdviceLabel {
+  font-weight: 700;
+}
+#equipmentBoundaryRatio:not(:empty) {
+  margin-inline-start: 4px;
+}
+#equipmentStableBoundary strong {
+  color: var(--site-notice-operation);
+}
+#equipmentStableCard .gmsm-equipment-stable-warning strong {
+  color: var(--site-notice-critical) !important;
+  font-weight: 700;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentStableCard #equipmentStableShareHint.is-invalid {
+  color: var(--site-notice-critical) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentStableCard #equipmentStableShareNumber[aria-invalid="true"] {
+  border-color: var(--site-notice-critical) !important;
+}
+@media (min-width: 681px) {
+  #equipmentCompareOutput {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+  #equipmentCompareOutput > :is(span, small) { grid-column: 1 / -1; }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r66-desktop :is(
+  #characterOcrReviewNotice, #quickEfficiencyMissing
+) {
+  background: var(--site-danger-film), var(--crystal-fill) !important;
+  border-color: var(--site-danger) !important;
+  color: var(--site-danger) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r5-polish :is(
+  button.ghost, button.gmsm-secondary-action, #skillMultiplierLookup summary
+) {
+  border-color: var(--site-line) !important;
+  border-radius: var(--site-control-radius) !important;
+  background: var(--site-button) !important;
+  color: var(--site-text) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  button.ghost, button.gmsm-secondary-action, .gmsm-menu-picker summary, .gmsm-boss-picker summary
+):focus-visible {
+  outline: 2px solid var(--glass-focus-color);
+  outline-offset: 2px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #characterBuffReminder .site-tool-notice {
+  text-align: center;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #characterBuffReminder > .liquid-surface-content {
+  box-sizing: border-box;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: var(--site-space-field) var(--site-space-card);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .upload-card .toolbar > .site-operation > .liquid-surface-content {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #characterBuffReminder .site-tool-notice > :is(strong, p) {
+  color: inherit !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #characterBuffReminder strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #characterBuffReminder p {
+  margin: 0;
+  text-align: left;
+}
+
+/* The shared glass rim supplies the section edge. */
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r62-compare :is(#quickEfficiencySection,#equipmentCompareSection,#gmsmAdvancedDirect)::before {
+  content: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#quickEfficiencySection #gearSearchGuide, #battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure, #equipmentBoundaryRow).site-summary-inset {
+  border: 1px solid var(--site-line) !important;
+  border-radius: var(--site-control-radius);
+  gap: 4px var(--summary-column-gap, 4px);
+  color: var(--site-text);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #gearSearchDisclosure > p {
+  margin: 0;
+  color: var(--site-text) !important;
+  font-size: 13px;
+  line-height: 1.55 !important;
+}
+#gearSearchDisclosure > p[hidden] { display: none !important; }
+#gearSearchDisclosure > summary { display: none; }
+#gearSearchDisclosure > p + p { margin-top: 4px !important; }
+#gearSearchGuide .site-tool-notice { color: var(--site-notice-critical) !important; }
+#gearSearchGuide .gear-search-limits > strong { font-weight: 700 !important; }
+#gearSearchGuide .gear-search-gain { color: var(--site-notice-operation) !important; }
+#gearSearchGuide .gear-search-desktop-ied-key { display: none; }
+@media (min-width: 921px) {
+  #gearSearchGuide .gear-search-desktop-ied-key { display: inline; }
+  #gearSearchGuide .gear-search-desktop-ied-key strong { color: var(--site-accent); }
+}
+#gearSearchDisclosure .gear-search-cap-explanation {
+  display: grid;
+  gap: 14px var(--site-space-section);
+  margin-block: 10px 14px;
+}
+@media (min-width: 921px) {
+  #gearSearchDisclosure .gear-search-cap-explanation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#gearSearchDisclosure .gear-search-cap-explanation > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+#gearSearchDisclosure #gearSearchExample[hidden] { display: none !important; }
+html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchDisclosure .gear-search-cap-explanation h4 {
+  margin: 0;
+  color: var(--site-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchDisclosure .gear-search-cap-explanation p {
+  margin: 0 !important;
+  color: var(--site-text) !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #gearSearchDisclosure > .gear-search-priority {
+  font-size: 15px;
+}
+
+.gear-search-options:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gear-search-options .site-record-cell { flex-wrap: wrap; color: var(--site-text); }
+.gear-search-options small { color: var(--site-muted); }
+@media (min-width: 600px) {
+  .gear-search-options:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 921px) {
+  .gear-search-options:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r66-desktop :is(.gmsm-menu-picker > .gmsm-menu-panel) {
+  background: color-mix(in srgb, var(--site-background-base) 25%, #fff) !important;
+  border-color: var(--site-line) !important;
+  opacity: 1;
+}
+html.gmsm-site-preview[data-theme="dark"] #gmsm-efficiency-calculator.gmsm-r66-desktop :is(.gmsm-menu-picker > .gmsm-menu-panel) {
+  background: color-mix(in srgb, var(--site-background-base) 92%, var(--site-text)) !important;
+}
+
+
+#gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencySection :is(.gmsm-job-picker .gmsm-menu-panel,.site-search-panel) > input[type="search"] {
+  min-height: 36px !important;
+  height: 36px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator .site-select-shell {
+  --site-select-min-height: calc(1lh + 8px);
+  width: 100%;
+  min-width: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .site-select-shell select.site-select-control {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--site-text) !important;
+}
+
+
+@media (forced-colors: none) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct :is(
+    .site-select-shell select.site-select-control, input.site-field.site-glass-field
+  ):focus-visible { outline: none !important; }
+}
+
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .gmsm-menu-picker > summary {
+  min-height: 44px !important;
+  max-width: none;
+  border-radius: var(--site-control-radius);
+  border-color: var(--site-line) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .gmsm-menu-picker > summary:is(:focus-visible, :hover) {
+  border-color: var(--site-focus-rim) !important;
+  box-shadow: var(--site-focus-glow) !important;
+  outline: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .gmsm-menu-picker button[role="option"] {
+  min-height: 30px !important;
+
+  color: var(--site-text);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .gmsm-menu-picker button[role="option"]:is(:hover,[aria-selected="true"]) {
+  background: var(--site-hover-icon-fill);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-direct-grid {
+  gap: var(--site-space-card) !important;
+}
+#gmsmAdvancedDirect :is(.gmsm-advanced-direct-card, .gmsm-boss-cap).site-card-input {
+  min-width: 0;
+  padding: var(--site-space-section) !important;
+}
+.gmsm-advanced-direct-card .gmsm-advanced-summary.site-card-info {
+  margin-block-start: var(--site-space-field, 8px);
+  padding: 10px 12px;
+}
+.gmsm-advanced-direct-card .gmsm-advanced-output {
+  display: grid;
+  gap: 4px;
+  color: var(--site-text);
+}
+.gmsm-advanced-direct-card .gmsm-advanced-output > :is(span, small) {
+  color: var(--site-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.gmsm-advanced-direct-card .gmsm-advanced-output > strong {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.gmsm-advanced-direct-card .gmsm-advanced-output[data-tone="success"] > strong {
+  color: var(--site-notice-operation);
+}
+.gmsm-advanced-direct-card .gmsm-advanced-output[data-tone="warning"] > strong {
+  color: var(--site-notice-critical);
+}
+#gmsmAdvancedIedMode {
+  margin-block: var(--site-space-field, 8px);
+  gap: var(--site-space-field, 8px);
+}
+#equipmentStableCard .site-toggle-control > .liquid-surface-content,
+#gmsmAdvancedIedMode .site-radio-option > .liquid-surface-content { min-height: inherit; }
+#gmsmAdvancedIedMode .site-radio-option { flex: 0 0 auto; font-size: 13px; line-height: 1.5; min-height: 29px; }
+[data-advanced-kind="maxdamage"] .gmsm-advanced-card-title {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+#gmsmAdvancedDirect .gmsm-advanced-output[data-tone="success"] > strong {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gmsm-max-cap-hint {
+  margin: var(--site-space-field, 8px) 0 0;
+  color: var(--site-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gmsm-max-cap-hint > strong {
+  color: var(--site-notice-critical);
+}
+.gmsm-max-cap-hint > .gmsm-ied-cap-hint {
+  color: var(--site-notice-operation);
+}
+.gmsm-max-cap-hint > .gmsm-max-cap-warning {
+  display: block;
+  color: var(--site-notice-critical) !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-direct-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmBossCapResults {
+  --site-stat-columns: 3;
+  margin: 12px 0 0;
+}
+html.gmsm-site-preview #gmsmBossCapResults .site-record-cell.site-card-info {
+  --accepted-radius: var(--site-control-radius);
+  border-radius: var(--accepted-radius);
+  gap: 6px;
+  padding-block: 10px;
+}
+html.gmsm-site-preview #gmsmBossCapResults .site-record-cell > .liquid-surface-content {
+  flex-direction: column;
+  align-items: flex-start;
+}
+html.gmsm-site-preview #gmsmBossCapWithArmor {
+  color: var(--site-accent);
+}
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmBossCapResults {
+    --site-stat-columns: 1;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmBossCapResults .site-stat-value {
+  margin: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .gmsm-boss-cap-skill #gmsmBossCapSkillIed {
+  border: 1px solid var(--site-control-rest-rim, var(--site-line)) !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding-block: 2px !important;
+  font-size: 12px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r6-direct .gmsm-boss-cap-skill #gmsmBossCapSkillIed:focus {
+  border-color: var(--site-focus-rim) !important;
+  box-shadow: var(--site-focus-glow) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection.site-card-input {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection > .liquid-surface-content > .section-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--site-space-field);
+  margin-bottom: var(--site-space-card);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-ready-actions {
+  gap: var(--site-space-field);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-summary.site-record-grid {
+  gap: var(--site-stat-grid-gap) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .ux-character-stat, #quickEfficiencyGrid .gmsm-quick-efficiency-card
+).site-card-info {
+  --accepted-radius: var(--site-control-radius);
+  min-width: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .ux-character-stat, #quickEfficiencyGrid .gmsm-quick-efficiency-card
+) > .liquid-surface-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--site-space-field);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .ux-character-stat-heading, #quickEfficiencyGrid .gmsm-quick-card-title
+) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  align-items: center !important;
+  gap: var(--site-space-field);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r66-desktop #resultSection .ux-character-stat .ux-character-stat-heading small {
+  color: var(--site-text) !important;
+  font-size: 12px !important;
+  line-height: 20px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator.gmsm-r66-desktop #resultSection .ux-character-stat .site-stat-value:not(.is-empty) {
+  color: var(--site-notice-operation) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .ux-character-stat-heading, #quickEfficiencyGrid .gmsm-quick-card-title
+) .site-operation {
+  --site-card-width: max-content;
+  width: max-content !important;
+  min-width: 0 !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 5px !important;
+  white-space: nowrap;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card.site-card-info {
+  min-height: 0 !important;
+  padding: 10px 13px !important;
+  border: 0 !important;
+  border-radius: var(--accepted-radius) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name strong {
+  color: var(--site-text) !important;
+  font-size: 12px !important;
+  line-height: 20px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  text-align: left;
+  justify-items: start;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-result .site-stat-value {
+  order: 0;
+  margin: 0 !important;
+  color: var(--site-notice-operation) !important;
+  font-size: 17px !important;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name .gmsm-quick-delta-static {
+  color: var(--site-notice-critical) !important;
+  font-size: 11px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-result small {
+  order: 1;
+  margin: 0 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-result .site-tool-notice {
+  color: var(--site-notice-critical) !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  line-height: 22.95px;
+}
+@media (max-width: 680px) {
+  #gearSearchDisclosure > summary {
+    display: list-item;
+    cursor: pointer;
+    color: var(--site-text);
+    font-size: 13px;
+    padding-block: 4px;
+  }
+  #gearSearchDisclosure > .gear-search-priority { display: none; }
+  #gearSearchDisclosure[open] > summary { margin-bottom: 6px; }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection {
+    padding: 10px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection .skill-multiplier-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 6px 8px;
+    align-items: end;
+  }
+  #quickEfficiencySection .skill-multiplier-lookup-fields { display: contents; }
+  #quickEfficiencySection .skill-multiplier-controls label {
+    min-width: 0;
+    width: auto;
+  }
+  #quickEfficiencySection .skill-multiplier-controls .skill-multiplier-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  #quickEfficiencySection #gmsmSkillDamageField:only-child { grid-column: 1 / -1; }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #gearSearchGuide.site-summary-inset {
+    padding: 8px 10px;
+    margin: 8px 0;
+    gap: 3px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid {
+    gap: 6px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card.site-card-info {
+    padding: 8px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card > .liquid-surface-content {
+    gap: 3px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-title {
+    gap: 4px;
+    align-items: start !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name {
+    display: grid;
+    gap: 1px;
+    line-height: 1.35;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name strong {
+    line-height: 1.3;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-delta-static {
+    white-space: nowrap;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection :is(#skillDamage,#quickSkillShare) {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-stat-missing.site-card-info {
+  --site-summary-film: var(--site-summary-warning-film);
+  --crystal-border: var(--site-danger);
+  --crystal-side-border: var(--site-danger);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .site-stat-value[hidden] {
+  display: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-inline-input {
+  width: 100%;
+  min-height: 32px !important;
+  padding: 4px 8px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#gmsm-efficiency-calculator.gmsm-r1[data-gmsm-view="ied"] #gmsmAdvancedDirect { display: block !important; }
+
+
+@media (min-width: 761px) {
+  #gmsmAdvancedDirect .gmsm-advanced-direct-card > .liquid-surface-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-summary.site-card-info {
+    margin-block-start: auto;
+    min-height: 108px;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-output { min-width: 0; }
+}
+#gmsmAdvancedDirect .gmsm-advanced-direct-card > .liquid-surface-content > :is(.gmsm-ied-source-fields,.gmsm-max-cap-hint) { margin-bottom: var(--site-space-field, 8px); }
+#gmsmAdvancedDirect .gmsm-advanced-direct-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-field, 8px);
+  margin-bottom: 8px;
+}
+#gmsmAdvancedDirect .gmsm-advanced-direct-heading h2 { margin: 0 0 4px; }
+#gmsmAdvancedDirect .gmsm-advanced-direct-heading p { margin: 0; }
+#gmsmAdvancedDirect .gmsm-advanced-boss-setting { margin: 0; }
+#gmsmAdvancedDirect .gmsm-advanced-boss-setting .gmsm-boss-select-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-field, 8px);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmBossPicker {
+  width: min(100%, 300px) !important;
+  max-width: 100% !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmBossPicker > summary {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto 16px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 36px !important;
+  padding-block: 0 !important;
+  min-height: 36px !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmBossPicker > summary > span {
+  width: auto !important;
+  min-width: 0 !important;
+}
+@media (max-width: 600px) {
+  #gmsmAdvancedDirect .gmsm-advanced-boss-setting .gmsm-boss-select-field {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmBossPicker {
+    width: 100% !important;
+  }
+}
+#gmsmAdvancedDirect .gmsm-ied-percent-field,
+#quickEfficiencyGrid .gmsm-quick-delta-field {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+#gmsmAdvancedDirect .gmsm-ied-percent-field input {
+  width: 100%;
+  padding-inline-end: 36px !important;
+}
+#gmsmAdvancedDirect .gmsm-ied-percent-field > b,
+#quickEfficiencyGrid .gmsm-quick-delta-field > b {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--site-muted);
+  font-size: 12px;
+}
+#gmsmAdvancedDirect .gmsm-ied-percent-field input::-webkit-inner-spin-button,
+#gmsmAdvancedDirect .gmsm-ied-percent-field input::-webkit-outer-spin-button,
+#quickEfficiencyGrid .gmsm-quick-delta-field input::-webkit-inner-spin-button,
+#quickEfficiencyGrid .gmsm-quick-delta-field input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#gmsm-efficiency-calculator[data-gmsm-view="ied"] #gmsmAdvancedDirect + .player-storage-bar {
+  margin-block-start: var(--site-space-card) !important;
+}
+#gmsmAdvancedDirect .gmsm-advanced-card-title {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+#gmsmAdvancedDirect #gmsmAdvancedIedMode { margin: 0; }
+#gmsmAdvancedDirect .gmsm-advanced-delta { margin-top: 4px; }
+#gmsmAdvancedDirect .gmsm-advanced-summary.site-card-info {
+  min-height: 0;
+  padding: 8px 10px;
+}
+#gmsmAdvancedDirect .gmsm-advanced-output {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: center;
+}
+#gmsmAdvancedDirect .gmsm-advanced-output > span { grid-column: 1; }
+#gmsmAdvancedDirect .gmsm-advanced-output > small { grid-column: 1; grid-row: 2; overflow-wrap: anywhere; }
+#gmsmAdvancedDirect .gmsm-advanced-output > strong {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#gmsmAdvancedDirect .gmsm-advanced-output[data-tone="success"] > strong { font-size: 22px; }
+#gmsmAdvancedDirect .gmsm-boss-cap-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-controls > p { margin: 0; }
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect {
+  margin-top: 0 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-boss-setting-card.site-card-input {
+  margin-block-start: 0;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-card-title {
+  min-width: 0;
+  margin: 0;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-delta {
+  margin: 0;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output > :is(span,small) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+@media (min-width: 761px) {
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-card-title {
+    min-height: 48px;
+  }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output > strong {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output > small { grid-row: 3; }
+}
+@media (max-width: 380px) {
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output > strong {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+    text-align: left;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-output > small { grid-row: 3; }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect :is(.gmsm-boss-setting-card,.gmsm-advanced-comparison-card).site-card-input {
+  padding: var(--site-space-section) !important;
+  margin-block-start: var(--site-space-card);
+  min-width: 0;
+  overflow: visible;
+}
+#gmsmAdvancedDirect :is(#gmsmBossSettingTitle,#gmsmAdvancedComparisonTitle) {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--site-text);
+}
+#gmsmAdvancedDirect .gmsm-boss-setting-heading p {
+  margin: 4px 0 0;
+  color: var(--site-muted);
+  font-size: 12px;
+}
+#gmsmAdvancedDirect .gmsm-boss-setting-card > .liquid-surface-content {
+  display: grid;
+  gap: var(--site-space-field);
+  align-items: center;
+}
+#gmsmAdvancedDirect .gmsm-boss-setting-card:has(#gmsmBossPicker[open]) {
+  position: relative;
+  z-index: 120;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmBossPickerPanel {
+  border-radius: var(--site-control-radius);
+  padding: 0 !important;
+  overflow: auto;
+  background: var(--site-picker-background);
+  border: 1px solid var(--crystal-border);
+  box-shadow: var(--site-picker-box-shadow);
+  backdrop-filter: blur(14px) saturate(105%);
+  color: var(--site-text);
+}
+#gmsm-efficiency-calculator #gmsmBossPickerPanel .site-button {
+  padding-inline: 16px !important;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--site-line);
+  border-radius: 0;
+  color: var(--site-text);
+}
+#gmsm-efficiency-calculator #gmsmBossPickerPanel .site-button:last-child { border-bottom: 0; }
+#gmsm-efficiency-calculator #gmsmBossPickerPanel .site-button:is(:hover,:focus-visible) {
+  background: var(--site-button);
+}
+#gmsm-efficiency-calculator #gmsmBossPickerPanel .site-button[aria-pressed=true] {
+  background: var(--site-hover-icon-fill);
+  font-weight: 700;
+}
+@media (min-width: 921px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmBossPickerPanel {
+    left: auto !important;
+    right: 0 !important;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-direct-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-field);
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-summary.site-card-info {
+  margin-block-start: auto;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-max-cap-hint { margin: 0; }
+:is(#gmsmAdvancedDirect,#equipmentCompareSection) .gmsm-upgrade-formulas {
+  margin: 0;
+}
+:is(#gmsmAdvancedDirect,#equipmentCompareSection) .gmsm-upgrade-formulas > summary {
+  display: list-item;
+  cursor: pointer;
+  width: max-content;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 3px 7px !important;
+  
+  color: var(--site-muted);
+  text-align: left;
+  border-radius: var(--site-control-radius) !important;
+}
+@media (max-width: 600px) {
+  :is(#gmsmAdvancedDirect,#equipmentCompareSection) .gmsm-upgrade-formulas > summary {
+    min-height: 30px;
+    padding-block: 4px !important;
+  }
+}
+#gmsmAdvancedDirect .gmsm-upgrade-formula-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding-block-start: var(--site-space-field);
+  color: var(--site-text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#gmsmAdvancedDirect .gmsm-upgrade-formula-content h4 { margin: 0 0 4px; }
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-upgrade-formula-content p {
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere;
+}
+:is(#gmsmAdvancedDirect,#quickEfficiencyFormula) .gmsm-formula-example {
+  white-space: pre-line;
+  color: var(--site-text);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#gmsmAdvancedDirect,#quickEfficiencyFormula) :is(.gmsm-formula-result, #gmsmBossCapTarget) {
+  color: var(--site-notice-operation);
+  font-weight: 700;
+}
+:is(#gmsmAdvancedDirect,#quickEfficiencyFormula) .gmsm-formula-part {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+:is(#gmsmAdvancedDirect,#quickEfficiencyFormula) .gmsm-formula-substitution {
+  margin-block-start: var(--site-space-field);
+  padding-block-start: var(--site-space-field);
+  border-top: 1px solid var(--site-line);
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-explanation .gmsm-upgrade-formula-content {
+  gap: var(--site-space-card);
+}
+#gmsmAdvancedDirect .gmsm-cap-explanation-part {
+  display: grid;
+  gap: var(--site-space-field);
+  min-width: 0;
+}
+#gmsmAdvancedDirect .gmsm-cap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#gmsmAdvancedDirect :is(#gmsmCapDiagramMeaning, #gmsmCapDiagramSkillMeaning, #gmsmCapDiagramArmorMeaning) {
+  white-space: pre-line;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-formulas {
+  margin: 0;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-disclosures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin-block-start: var(--site-space-field);
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-disclosures > details[open] { flex: 1 0 100%; min-width: 0; }
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-boss-cap-explanation > summary {
+  color: var(--site-notice-operation) !important;
+  min-height: 30px;
+  padding: 4px 10px !important;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-disclosures { align-items: center; }
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#gmsmAdvancedDirect,#equipmentCompareSection) .gmsm-upgrade-formulas > summary {
+  height: 30px !important;
+  min-height: 30px !important;
+  box-sizing: border-box;
+  padding-block: 4px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-boss-cap.site-card-input {
+  margin-block-start: var(--site-space-card) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="ied"] :is(
+  #gmsmAdvancedDirect .gmsm-boss-setting-card,
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card,
+  #gmsmAdvancedDirect .gmsm-boss-cap,
+  #gmsmAdvancedDirect + .player-storage-bar
+).site-card-input {
+  border-radius: var(--accepted-radius) !important;
+}
+#gmsmAdvancedDirect .gmsm-cap-diagram {
+  margin: 6px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+}
+#gmsmAdvancedDirect .gmsm-cap-diagram figcaption { color: var(--site-text); font-weight: 650; }
+#gmsmAdvancedDirect .gmsm-cap-diagram-row {
+  display: grid;
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 8px;
+}
+#gmsmAdvancedDirect .gmsm-cap-diagram-bar {
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-control-radius);
+}
+#gmsmAdvancedDirect .gmsm-cap-diagram-bar > span {
+  display: grid;
+  place-items: center;
+  flex-basis: 0;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 5px 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+#gmsmAdvancedDirect .gmsm-cap-diagram-bar > span[hidden] { display: none !important; }
+#gmsmAdvancedDirect .gmsm-cap-available { background: #0066ff; color: #fff; }
+#gmsmAdvancedDirect .gmsm-cap-recovered { background: #9ccfff; color: #152940; }
+#gmsmAdvancedDirect .gmsm-cap-skill-recovered { background: var(--site-accent); color: #fff; }
+#gmsmAdvancedDirect .gmsm-cap-armor-recovered { background: #16785f; color: #fff; }
+#gmsmAdvancedDirect :is(#gmsmCapDiagramSkillRow,#gmsmCapDiagramSkillMeaning,#gmsmCapDiagramArmorRow,#gmsmCapDiagramArmorMeaning)[hidden] { display: none !important; }
+#gmsmAdvancedDirect .gmsm-cap-blocked { background: var(--site-muted); color: #fff; }
+#gmsmAdvancedDirect .gmsm-cap-color-deep { color: var(--site-notice-operation); }
+#gmsmAdvancedDirect .gmsm-cap-color-light { color: #2466a1; }
+#gmsmAdvancedDirect .gmsm-cap-color-skill { color: var(--site-accent); }
+#gmsmAdvancedDirect .gmsm-cap-color-armor { color: var(--site-success); }
+#gmsmAdvancedDirect .gmsm-cap-color-blocked { color: var(--site-muted); }
+html[data-theme="dark"] #gmsmAdvancedDirect .gmsm-cap-color-light { color: #9ccfff; }
+#gmsmAdvancedDirect .gmsm-cap-diagram-row > strong { color: var(--site-notice-operation); }
+@media (max-width: 600px) {
+  #gmsmAdvancedDirect .gmsm-cap-diagram-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  #gmsmAdvancedDirect .gmsm-cap-diagram-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-delta:not([hidden]) {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  margin: 0;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-delta[hidden] { display: none !important; }
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-delta > span {
+  margin: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-upgrade-field-label {
+  display: block;
+  font-size: 12px;
+  line-height: 18px;
+}
+#gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-max-cap-hint > strong {
+  display: block;
+  text-align: left;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-direct-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: var(--site-space-field);
+    align-items: start;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-card-title {
+    align-items: start;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-summary.site-card-info {
+    align-self: stretch;
+    margin: 0;
+  }
+}
+@media (min-width: 761px) {
+  #gmsmAdvancedDirect .gmsm-boss-setting-card > .liquid-surface-content {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px) max-content;
+    column-gap: var(--site-space-card);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-direct-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--site-space-card);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-direct-card + .gmsm-advanced-direct-card {
+    padding-inline-start: var(--site-space-card) !important;
+    border-inline-start: 1px solid var(--site-line) !important;
+  }
+}
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect :is(.gmsm-boss-setting-card,.gmsm-advanced-comparison-card).site-card-input {
+    padding: 10px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-direct-card + .gmsm-advanced-direct-card {
+    padding-block-start: var(--site-space-card) !important;
+    border-block-start: 1px solid var(--site-line) !important;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-direct-grid {
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: var(--site-space-card);
+}
+#gmsmAdvancedDirect .gmsm-advanced-direct-card > .liquid-surface-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--site-space-field);
+  height: auto;
+}
+#gmsmAdvancedDirect .gmsm-advanced-card-title strong { font-size: 17px !important; }
+#gmsmAdvancedDirect .gmsm-advanced-card-title small { font-size: 12px; }
+#gmsmAdvancedDirect .gmsm-advanced-summary.site-card-info {
+  margin: 0;
+  min-height: 0;
+}
+@media (min-width: 921px) {
+  #gmsmAdvancedDirect [data-advanced-kind="ied"] > .liquid-surface-content {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: end;
+  }
+  #gmsmAdvancedDirect [data-advanced-kind="maxdamage"] > .liquid-surface-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: end;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-card-title,
+  #gmsmAdvancedDirect .gmsm-max-cap-hint { grid-column: 1 / -1; }
+  #gmsmAdvancedDirect .gmsm-ied-source-fields { gap: var(--site-space-field); }
+  #gmsmAdvancedDirect .gmsm-ied-source-fields > label { flex-basis: 96px; }
+  #gmsmAdvancedDirect .gmsm-advanced-summary.site-card-info { align-self: stretch; }
+}
+@media (min-width: 921px) {
+  #gmsmAdvancedDirect .gmsm-advanced-direct-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+    gap: var(--site-space-card, 12px);
+    align-items: center;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-boss-setting .gmsm-boss-select-field {
+    display: grid;
+    gap: 4px;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-card-title { margin-bottom: 0; }
+  #gmsmAdvancedDirect .gmsm-advanced-direct-card .gmsm-advanced-delta { margin-top: 0; }
+  #gmsmAdvancedDirect .gmsm-advanced-direct-card > .liquid-surface-content {
+    gap: var(--site-space-field, 8px);
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-direct-card > .liquid-surface-content > :is(.gmsm-ied-source-fields,.gmsm-max-cap-hint) {
+    margin-block: 0;
+  }
+  #gmsmAdvancedDirect .gmsm-boss-cap-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--site-space-card, 12px);
+  }
+  #gmsmAdvancedDirect .gmsm-boss-cap-skill {
+    display: grid;
+    grid-template-columns: minmax(0, 160px);
+    align-items: center;
+    max-width: none;
+    gap: 8px;
+  }
+}
+#gmsmAdvancedDirect :is(.gmsm-ied-section-title,#gmsmBossCapTitle) {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--site-text);
+  margin: 0;
+}
+#gmsmAdvancedDirect .gmsm-ied-section-title {
+  margin-block: var(--site-space-card, 12px) 0;
+}
+#gmsmAdvancedDirect .gmsm-advanced-direct-grid {
+  margin-block-start: var(--site-space-field, 8px);
+}
+#gmsmAdvancedDirect .gmsm-advanced-card-title strong { color: var(--site-text); }
+#gmsmAdvancedDirect .gmsm-current-panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+#gmsmAdvancedDirect .gmsm-current-panel-title small {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
+}
+#gmsmAdvancedDirect .gmsm-current-panel-title .site-stat-value {
+  color: var(--site-notice-operation) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 761px) {
+  #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-card-title {
+    min-height: 30px;
+    align-items: center;
+  }
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-heading p {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+/* Main reading text follows the site's theme; metadata and units retain the muted token. */
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #gmsmDirectCompareIntro .calculator-setup-hint,
+  .gmsm-screenshot-language-more p,
+  #dropZone .gmsm-drop-hint,
+  #resultSection .ux-character-stat-heading small,
+  #quickEfficiencySection .gmsm-quick-efficiency-heading p,
+  #skillMultiplierHint, #quickSkillShareHint,
+  #gearSearchDisclosure > p,
+  #quickEfficiencyDetails .gear-search-equivalence > p,
+  #equipmentCompareSection .gmsm-equipment-compare-heading p,
+  #equipmentCompareOutput > :is(span, small),
+  #gmsmAdvancedDirect .gmsm-boss-setting-heading p,
+  #gmsmAdvancedDirect .gmsm-advanced-output > :is(span, small),
+  #gmsmAdvancedDirect .gmsm-boss-cap-heading p,
+  #gmsmAdvancedDirect .gmsm-boss-cap > .liquid-surface-content > p,
+  #gmsmAdvancedDirect .gmsm-upgrade-formula-content p,
+  #gmsmAdvancedDirect .gmsm-upgrade-formula-content h4,
+  #gmsmAdvancedDirect .gmsm-cap-diagram-row > span,
+  #gmsmBossCapResults dt
+) {
+  color: var(--site-text) !important;
+}
+/* Secondary captions and result states use the same reading scale as the original tools. */
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card header small {
+  color: var(--site-muted) !important;
+  font-size: 11px !important;
+  font-weight: 400;
+  line-height: 1.5;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #equipmentCompareOutput > :is(span, small),
+  #gmsmAdvancedDirect .gmsm-advanced-output > :is(span, small)
+) {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #equipmentCompareSection .gmsm-equipment-compare-heading p,
+  #gmsmAdvancedDirect .gmsm-boss-setting-heading p
+) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #equipmentCompareOutput > strong,
+  #gmsmAdvancedDirect .gmsm-advanced-output:not([data-tone="success"]) > strong
+) {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+#gmsmAdvancedDirect .gmsm-boss-setting-card .gmsm-boss-cap-controls {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin: 0;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-controls .gmsm-boss-cap-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 160px);
+  align-items: center;
+  gap: var(--site-space-field);
+  max-width: 100%;
+}
+#gmsmAdvancedDirect .gmsm-boss-setting-card :is(.gmsm-boss-select-field, .gmsm-boss-cap-skill) {
+  display: grid;
+  grid-template-rows: 20px 36px;
+  row-gap: 8px;
+  align-items: center;
+}
+#gmsmAdvancedDirect .gmsm-boss-setting-card .gmsm-field-label {
+  margin: 0;
+  line-height: 20px;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-controls .gmsm-boss-cap-skill input { min-width: 0; width: 100%; }
+#gmsmAdvancedDirect #gmsmBossCapSkillIed:placeholder-shown + b { visibility: hidden; }
+#gmsmAdvancedDirect .gmsm-boss-cap-skill #gmsmBossCapSkillIed {
+  padding-inline-end: 24px !important;
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--site-space-card);
+}
+#gmsmAdvancedDirect .gmsm-boss-cap-target {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--site-text);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 920px) {
+  #gmsmAdvancedDirect .gmsm-boss-cap-controls { margin-top: 8px; }
+}
+@media (max-width: 920px) {
+  #gmsmAdvancedDirect .gmsm-advanced-boss-setting { flex-basis: 100%; }
+}
+@media (max-width: 760px) {
+  #gmsmAdvancedDirect :is(.gmsm-advanced-direct-card, .gmsm-boss-cap).site-card-input {
+    padding: 10px !important;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-output {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-output > strong { max-width: 110px; }
+  #gmsmAdvancedDirect .gmsm-advanced-output[data-tone="success"] > strong { font-size: 19px; }
+}
+
+/* Typography follows the Genesis Liberation tool's heading, caption and stat scale. */
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #gmsmDirectTitle, .upload-card .section-heading h2, #resultSection .section-heading h2,
+  #calcSection .section-heading h2, #equipmentStableTitle, #quickEfficiencyTitle, #equipmentCompareTitle,
+  #gmsmBossSettingTitle, #gmsmAdvancedComparisonTitle, #gmsmBossCapTitle,
+  #gmsmAdvancedDirect .gmsm-advanced-card-title strong
+) {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #gmsmDirectCompareIntro .calculator-setup-hint, .gmsm-screenshot-language-more p,
+  #dropZone .gmsm-drop-hint, #characterBuffReminder p, #skillMultiplierHint, #quickSkillShareHint,
+  #quickEfficiencySection .gmsm-quick-efficiency-heading p,
+  #gearSearchDisclosure > p:not(.gear-search-priority),
+  #quickEfficiencyDetails .gear-search-equivalence > p,
+  #equipmentCompareSection .gmsm-equipment-compare-heading p,
+  #gmsmAdvancedDirect .gmsm-boss-setting-heading p,
+  #gmsmAdvancedDirect .gmsm-boss-cap-heading p,
+  #gmsmAdvancedDirect .gmsm-boss-cap > .liquid-surface-content > p,
+  #gmsmAdvancedDirect .gmsm-upgrade-formula-content p
+) {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .ux-character-stat-heading small,
+  #quickEfficiencyGrid .gmsm-quick-card-name strong,
+  #equipmentCompareOutput > span,
+  #gmsmAdvancedDirect .gmsm-advanced-output > span,
+  #gmsmBossCapResults dt
+) {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .site-stat-value,
+  #quickEfficiencyGrid .gmsm-quick-result .site-stat-value,
+  #gmsmBossCapResults .site-stat-value,
+  #gmsmAdvancedDirect .gmsm-current-panel-title .site-stat-value
+) {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #equipmentCompareOutput > .site-stat-value,
+  #gmsmAdvancedDirect .gmsm-advanced-output[data-tone="success"] > strong
+) {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #gearSearchDisclosure .gear-search-priority,
+  #gmsmAdvancedDirect .gmsm-upgrade-formula-content h4
+) {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-max-cap-hint > strong {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.65 !important;
+}
+/* Keep the editors sized to their numerical content instead of filling the card. */
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-ied-source-fields > label {
+  flex: 0 0 92px;
+  max-width: 100%;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-ied-source-fields .gmsm-ied-percent-field > input {
+  padding-inline-end: 24px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect [data-advanced-kind="maxdamage"] > .gmsm-advanced-delta {
+  width: min(100%, 192px);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect #gmsmAdvancedMaxDamageDelta {
+  min-width: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect :is(
+  #gmsmAdvancedIedOld, #gmsmAdvancedIedDelta, #gmsmAdvancedMaxDamageDelta
+) {
+  min-height: 36px !important;
+  height: 36px !important;
+  padding-block: 4px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-output > strong {
+  justify-self: stretch;
+  text-align: center;
+}
+@media (min-width: 921px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-output {
+    grid-template-columns: minmax(0, 1fr) minmax(115px, .65fr);
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmBossCapResults .site-stat-value {
+  width: 100%;
+  text-align: center;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmBossCapResults dt {
+  width: 100%;
+  text-align: center;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect :is(
+  #gmsmAdvancedIedOld, #gmsmAdvancedIedDelta, #gmsmAdvancedMaxDamageDelta, #gmsmBossCapSkillIed
+) {
+  text-align: center !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-ied-percent-field input {
+  padding-inline: 18px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-ied-percent-field > b { right: 7px; }
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-ied-percent-field {
+  display: block !important;
+  width: 100%;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-current-panel-title small > span {
+  color: var(--site-text);
+  font-size: 11px;
+  font-weight: 400;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect [data-advanced-kind="maxdamage"] > .gmsm-advanced-delta {
+  width: min(100%, 164px);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect [data-advanced-kind="maxdamage"] > .gmsm-advanced-delta > span:not(.gmsm-upgrade-field-label) {
+  display: block;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(
+  #resultSection .ux-character-inline-input,
+  #quickEfficiencySection input[type="number"],
+  #equipmentCompareSection input[type="number"],
+  #equipmentSkillIed,
+  #equipmentStableCard input[type="number"]
+) {
+  height: 36px !important;
+  min-height: 36px !important;
+  text-align: center !important;
+  padding-block: 4px !important;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 921px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentStableCard #equipmentStableShareNumber.site-field {
+    height: 36px !important; min-height: 36px !important;
+    padding-block: 2px !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-inline-input {
+  width: min(100%, 144px);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-inline-input[step="0.01"] {
+  width: min(100%, 92px);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #skillDamage {
+  width: min(100%, 100px);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #gmsmSkillDamageField {
+  flex-basis: 100px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-delta-editor {
+  grid-template-columns: max-content minmax(0, 92px);
+  justify-content: center;
+  gap: 4px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-delta-input {
+  width: 100%;
+  min-width: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  padding-inline: 6px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-delta-field:has(> b) input {
+  padding-inline: 18px !important;
+}
+#quickEfficiencyGrid .gmsm-quick-delta-field > b {
+  right: 7px;
+  font-weight: 400;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row {
+  grid-template-columns: minmax(0, 1fr) min(92px, 35%) 30px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row:has(select option[value="maxDamage"]:checked) {
+  grid-template-columns: minmax(0, 1fr) min(142px, 44%) 30px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row label input {
+  padding-inline: 18px !important;
+  min-width: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row label:has(span:empty) input {
+  padding-inline: 6px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-summary > .liquid-surface-content {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect :is(.gmsm-advanced-summary,#gmsmBossCapResults .site-summary-card).site-card-info {
+  --accepted-radius: var(--site-control-radius);
+  border-radius: var(--accepted-radius) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect input.site-field.site-glass-field {
+  border-radius: var(--site-control-radius) !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-output {
+  width: 100%;
+  align-content: center;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-output:not(:has(small)) {
+  grid-template-rows: auto;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-output:not(:has(small)) > strong {
+  grid-row: 1;
+}
+@media (max-width: 920px) {
+  /* Keep the legacy calculation grid in its own tab. */
+  html.gmsm-site-preview #gmsm-efficiency-calculator:not([data-gmsm-view="compare"]) #calcSection {
+    display: none !important;
+  }
+}
+@media (min-width: 381px) and (max-width: 920px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row {
+    grid-template-columns: minmax(0, 1fr) min(92px, 35%) max-content !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row:has(select option[value="maxDamage"]:checked) {
+    grid-template-columns: minmax(0, 1fr) min(142px, 44%) max-content !important;
+  }
+}
+@media (max-width: 380px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row,
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row:has(select option[value="maxDamage"]:checked) {
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+  }
+  #equipmentCompareSection .gmsm-equipment-row > .site-select-shell {
+    grid-column: 1 / -1;
+  }
+  #equipmentCompareSection .gmsm-equipment-metric > .liquid-surface-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-metric .site-stat-value {
+    text-align: right;
+  }
+}
+@media (max-width: 380px), (min-width: 761px) and (max-width: 900px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-output:not(:has(small)) > strong {
+    grid-row: 2;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect .gmsm-advanced-comparison-card .gmsm-advanced-direct-grid {
+  margin-block-start: var(--site-space-field);
+}
+
+/* Desktop comparison follows the independent panels and compact controls of the IED tab. */
+.gmsm-quick-formula-toggle,
+.gear-search-desktop-limit,
+.gmsm-quick-whole-result,
+.gmsm-quick-uncapped-label,
+#quickWholeEstimateHint,
+#quickEfficiencyFormula {
+  display: none !important;
+}
+@media (min-width: 921px) {
+  #quickEfficiencyGrid {
+    --gmsm-quick-action-width: 60px;
+    --gmsm-quick-action-height: 22px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle).site-operation {
+    --site-card-width: var(--gmsm-quick-action-width);
+    display: inline-flex !important;
+    justify-self: end;
+    align-self: center;
+    width: var(--gmsm-quick-action-width) !important;
+    min-width: var(--gmsm-quick-action-width) !important;
+    height: var(--gmsm-quick-action-height) !important;
+    min-height: var(--gmsm-quick-action-height) !important;
+    padding: 0 4px !important;
+    white-space: nowrap;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-formula-toggle[aria-expanded="true"] {
+    color: var(--site-notice-operation) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #gearSearchGuide.site-summary-inset:not([hidden]) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: var(--site-space-field);
+    padding: 0 12px;
+    margin-block: var(--site-space-card);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchGuide:has(#gearSearchDisclosure[open]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator :is(#gearSearchDisclosure, #battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure, #gearSearchPriority) > summary.site-button-text {
+    display: list-item;
+    list-style-position: inside;
+    box-sizing: border-box;
+    min-height: 28px !important;
+    height: auto !important;
+    padding: 4px 0 !important;
+    cursor: pointer;
+    color: var(--site-text);
+  }
+  :is(#gearSearchDisclosure, #battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure)[open] > summary {
+    margin-block-end: var(--site-space-field);
+  }
+  #gearSearchDisclosure > :is(.gear-search-priority,.gear-search-limits) {
+    display: none !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchGuide .gear-search-desktop-limit {
+    display: block !important;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--site-notice-critical);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchGuide .gear-search-desktop-limit strong {
+    font-weight: 700;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: var(--site-space-card);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid > .gmsm-quick-efficiency-card {
+    grid-column: span 2 !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card > .liquid-surface-content {
+    grid-template-columns: minmax(0, 1fr) var(--gmsm-quick-action-width);
+    align-items: center;
+    gap: 4px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card:not(.is-editing) > .liquid-surface-content {
+    grid-template-rows: minmax(22px, auto) minmax(22px, auto);
+  }
+
+  #quickEfficiencyGrid .gmsm-quick-card-title,
+  #quickEfficiencyGrid .gmsm-quick-delta-editor {
+    grid-column: 1 / -1;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-delta-editor {
+    margin: 0 !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-delta-editor > span:first-child {
+    color: var(--site-text);
+    font-weight: 400;
+    font-size: 12px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid input.gmsm-quick-delta-input.site-field {
+    padding-block: 2px !important;
+    font-size: 12px !important;
+    font-weight: 400;
+    border-radius: var(--site-control-radius) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card.is-editing > .liquid-surface-content {
+    row-gap: 4px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-title {
+    grid-template-columns: minmax(0, 1fr) var(--gmsm-quick-action-width);
+    min-height: var(--gmsm-quick-action-height);
+    gap: 4px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px 5px;
+    min-width: 0;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name strong {
+    white-space: normal;
+    text-align: center;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-result {
+    justify-items: center;
+    text-align: center;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #calcSection.site-card-input {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  #calcSection > :is(.liquid_glass-cover, .liquid_glass-sharp, .liquid_glass-reflect),
+  #calcSection > .liquid-surface-content > .section-heading,
+  #equipmentCompareSection .gmsm-equipment-card > :is(.liquid_glass-cover, .liquid_glass-sharp, .liquid_glass-reflect) {
+    display: none !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection .gmsm-quick-efficiency-heading > div {
+    display: block !important;
+    margin-bottom: var(--site-space-field);
+  }
+  #quickEfficiencySection .gmsm-quick-efficiency-heading > div > p {
+    display: none;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator :is(#quickEfficiencySection, #equipmentCompareSection).site-card-input {
+    border-radius: var(--accepted-radius) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection {
+    margin-block-start: var(--site-space-card) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card.site-card-input {
+    min-height: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border-radius: 0 !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card + .gmsm-equipment-card {
+    padding-inline-start: var(--site-space-card) !important;
+    border-inline-start: 1px solid var(--site-line) !important;
+  }
+  #equipmentCompareSection .gmsm-equipment-columns {
+    gap: var(--site-space-card);
+  }
+  #equipmentCompareSection .gmsm-equipment-compare-heading .gmsm-eyebrow {
+    display: none;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card > .liquid-surface-content {
+    display: grid;
+    gap: var(--site-space-field);
+    align-content: start;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card header {
+    margin: 0;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card header strong {
+    font-size: 15px;
+    color: var(--site-text);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] :is(#gmsmDirectCompareIntro,.player-storage-bar) :is(.site-select-shell,select.site-select-control,input[type="text"]),
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card :is(.small-button, .gmsm-equipment-remove),
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row .site-select-shell,
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-row select.site-select-control,
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection .skill-multiplier-controls :is(select, .site-select-shell, .gmsm-job-picker > summary) {
+    min-height: 36px !important;
+    height: 36px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] :is(#gmsmDirectCompareIntro,.player-storage-bar) .site-select-shell {
+    --site-select-min-height: 36px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmDirectCompareIntro #attackTypeSelect { margin-block: 0 !important; }
+  html.gmsm-site-preview #gmsm-efficiency-calculator :is(#quickEfficiencySection,#equipmentCompareSection) .site-select-shell {
+    --site-select-min-height: 36px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator :is(#quickEfficiencySection,#equipmentCompareSection) :is(input.site-field.site-glass-field,.site-select-shell) {
+    border-radius: var(--site-control-radius) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #skillDamage::-webkit-inner-spin-button,
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencySection #skillDamage::-webkit-outer-spin-button {
+    appearance: none;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareSection .gmsm-equipment-card .small-button {
+    width: max-content !important;
+    min-width: 0 !important;
+    margin: 0;
+    padding-inline: 12px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareResult.site-card-info {
+    --accepted-radius: var(--site-control-radius);
+    border-radius: var(--accepted-radius) !important;
+    margin-block-start: var(--site-space-card);
+    padding: 10px 12px;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareOutput > .site-stat-value {
+    font-size: 19px !important;
+    color: var(--site-notice-operation) !important;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    text-align: center;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareOutput:has(> .site-stat-value) {
+    grid-template-columns: minmax(0, 1fr) minmax(115px, .65fr);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #equipmentCompareOutput:has(> .site-stat-value) > :is(span, small) {
+    grid-column: 1;
+  }
+}
+
+@media (min-width: 921px) and (max-width: 1050px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card.site-card-info {
+    padding-inline: 8px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card:not(.is-editing) > .liquid-surface-content {
+    grid-template-rows: minmax(36px, auto) minmax(22px, auto);
+  }
+
+}
+
+
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure)[hidden] { display: none !important; }
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure, #equipmentBoundaryRow) {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  scroll-margin-top: 16px;
+  color: var(--site-text);
+  font-size: 13px;
+  line-height: 1.65;
+}
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure) :is(p,ul,li) { margin: 6px 0; }
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure) ul { padding-left: 20px; }
+.battle-guide-layout {
+  padding-bottom: var(--site-space-card);
+  display: grid;
+  gap: var(--site-space-card);
+  align-items: start;
+  margin-block-start: var(--site-space-field);
+}
+.battle-guide-copy { min-width: 0; display: grid; row-gap: 8px; }
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure) .battle-guide-copy > :is(p, .battle-share-total) { margin-block: 0; }
+.battle-guide-copy > strong { display: block; }
+#battleShareGuide .battle-guide-copy > p + strong,
+#skillBattleShareGuide .battle-guide-copy > p.battle-guide-case { margin-block-start: 6px; }
+#battleShareGuide .battle-guide-copy > strong,
+#skillBattleShareGuide .battle-guide-case > strong:first-child { font-weight: 700 !important; }
+@media (min-width: 921px) {
+  .battle-guide-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(310px, 2fr);
+    column-gap: var(--site-space-section);
+  }
+}
+.battle-example {
+  position: relative;
+  overflow: hidden;
+  max-width: 745px;
+  aspect-ratio: 745 / 398;
+  border-radius: var(--site-control-radius);
+}
+.battle-example img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  width: 193.56%;
+  height: auto;
+  left: -16.24%;
+  top: -48.99%;
+}
+.battle-example span {
+  position: absolute;
+  left: 16.4%;
+  width: 10.8%;
+  height: 6.3%;
+  border: 2px solid #ff754c;
+  border-radius: 5px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.battle-example span:nth-of-type(1) { top: 19.4%; }
+.battle-example span:nth-of-type(2) { top: 41.5%; }
+.battle-example span:nth-of-type(3) { top: 85.6%; }
+.battle-example-stable span { height: 7.9%; }
+.battle-example-stable span:nth-of-type(1) { top: 27%; }
+.battle-example-stable span:nth-of-type(2) { top: 54.7%; }
+.battle-example-stable span:nth-of-type(3) { top: 82.4%; }
+.battle-example-stable { aspect-ratio: 745 / 318; }
+.battle-example-stable img { top: -61.32%; }
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure) .battle-share-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-block: var(--site-space-field);
+  font-size: 15px;
+}
+:is(#battleShareGuide, #skillBattleShareGuide, .skill-bonus-disclosure) .battle-share-total .site-stat-value {
+  color: var(--site-notice-operation);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
+
+@media (min-width: 921px) {
+  .battle-example { max-width: 560px; }
+  .gmsm-equipment-stable-content {
+    grid-template-columns: max-content max-content 100px minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--site-space-card);
+  }
+  .gmsm-equipment-stable-heading { display: contents; }
+  #equipmentStableCard .site-toggle-control { grid-column: 2; min-height: 36px; box-sizing: border-box; }
+  #equipmentStableControls { grid-column: 3; justify-self: start; }
+  #equipmentStableShareHint, #equipmentStableShareWarning { grid-column: 1 / -1; }
+  #equipmentStableShareHint { grid-row: 2; }
+  #equipmentStableShareWarning { grid-row: 3; }
+}
+
+/* Reuse the site's primary action rim and glow without making results buttons. */
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid > .gmsm-quick-efficiency-card.is-best {
+  --crystal-border: var(--site-primary-rim);
+  --crystal-side-border: var(--site-primary-rim);
+  box-shadow: var(--site-focus-glow), 0 0 12px color-mix(in srgb, var(--site-accent) 40%, transparent) !important;
+  outline: 1px solid var(--site-accent);
+  outline-offset: -1px;
+}
+#gearSearchPriority:not([hidden]) {
+  padding: 0 12px;
+  margin-top: var(--site-space-card);
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-control-radius);
+  color: var(--site-text);
+  font-size: 12px;
+}
+#gearSearchPriority > summary { cursor: pointer; }
+#gainRankList { padding-block: 4px 10px; }
+#gearSearchPriority ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,195px),1fr));
+  gap: 6px var(--site-space-card);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#gearSearchPriority strong {
+  margin-inline-start: 4px;
+  white-space: nowrap;
+  color: var(--site-notice-operation);
+}
+
+@media (min-width:921px) and (max-width:1050px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-efficiency-card { --gmsm-quick-action-width: 50px; }
+
+}
+
+#quickComparisonTools {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--site-space-field);
+}
+#armorControl { align-self: end; display: flex; }
+#quickComparisonTools { grid-column: 1 / -1; align-self: end; }
+html.gmsm-site-preview #gmsm-efficiency-calculator :is(#quickEfficiencySection #quickComparisonTools, #armorControl) :is(.site-toggle-control, #resetQuickDeltas) {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  box-sizing: border-box;
+  padding: 0;
+}
+:is(#equipmentStableCard, #quickComparisonTools, #armorControl) .site-toggle-control > .liquid-surface-content {
+  height: 100%;
+  justify-content: center;
+  padding-inline: 8px;
+}
+#quickComparisonTools #resetQuickDeltas.site-button {
+  padding: 4px 10px;
+}
+
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickWholeEstimateHint:not([hidden]) {
+  display: block !important;
+  margin: 0 0 var(--site-space-field) !important;
+  color: var(--site-text) !important;
+  font-size: 12px;
+  line-height: 1.65;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid[data-whole-estimate="true"] [data-quick-key]:not(.is-pending) .gmsm-quick-result,
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid[data-whole-estimate-pending] [data-quick-key] .gmsm-quick-result {
+  display: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid[data-whole-estimate="true"] [data-quick-key]:not(.is-pending) .gmsm-quick-whole-result,
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid[data-whole-estimate-pending] [data-quick-key] .gmsm-quick-whole-result {
+  display: grid !important;
+  place-items: center;
+  min-width: 0;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-whole-result .site-stat-value {
+  color: var(--site-notice-operation) !important;
+  font-size: 17px !important;
+  line-height: 1.25 !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-whole-result .site-stat-value.is-pending {
+  color: var(--site-text) !important;
+  font-size: 12px !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-whole-result .site-stat-value[data-tone="negative"] {
+  color: var(--site-notice-critical) !important;
+}
+#quickEfficiencySection #quickSkillShareField {
+  flex-basis: 140px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickSkillShare[aria-invalid="true"] {
+  border-color: var(--site-notice-critical) !important;
+}
+
+#quickEfficiencyFormula:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  min-width: 0;
+  gap: var(--site-space-field) var(--site-space-card);
+  align-items: start;
+  margin-block-start: var(--site-space-card);
+  padding-block-start: var(--site-space-card);
+  border-top: 1px solid var(--site-line);
+  color: var(--site-text);
+}
+#quickEfficiencyFormula h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+#quickEfficiencyFormulaTitle {
+  grid-column: 1 / -1;
+}
+#quickEfficiencyFormula .gmsm-formula-substitution {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  padding-inline-start: var(--site-space-card);
+  border-top: 0;
+  border-inline-start: 1px solid var(--site-line);
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyFormula p {
+  margin: 0;
+  color: var(--site-text) !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 920px) {
+  #quickEfficiencySection #skillMultiplierChoices { display: contents !important; }
+  #quickEfficiencySection #quickComparisonTools,
+  #quickEfficiencySection .skill-multiplier-controls:has(#skillMultiplierLevelField:not([hidden])) #quickSkillShareField {
+    grid-column: 1 / -1;
+  }
+  #quickEfficiencySection :is(#skillDamage,#quickSkillShare) { width: 100% !important; min-width: 0; }
+  #quickEfficiencyFormula:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  #quickEfficiencyFormula .gmsm-formula-substitution {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    padding-block-start: var(--site-space-field);
+    border-top: 1px solid var(--site-line);
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid > .gmsm-quick-ied-link {
+  display: block !important;
+}
+#quickEfficiencyGrid .gmsm-quick-ied-current {
+  color: var(--site-muted);
+  font-size: 11px;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-ied-link .gmsm-quick-result .site-stat-value {
+  color: var(--site-accent) !important;
+}
+#quickEfficiencyGrid .gmsm-quick-ied-link .gmsm-quick-ied-toggle {
+  color: var(--site-notice-operation) !important;
+}
+
+#quickEfficiencyGrid .quick-delta-error:empty,
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid[data-whole-estimate] [data-quick-key].gmsm-quick-efficiency-card.has-delta-error :is(.gmsm-quick-result,.gmsm-quick-whole-result) {
+  display: none !important;
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .has-delta-error .quick-delta-error {
+  color: var(--site-notice-critical) !important;
+  text-align: center;
+  line-height: 1.35;
+}
+#quickEfficiencyGrid .has-delta-error input[aria-invalid="true"] {
+  border-color: var(--site-notice-critical) !important;
+}
+
+/* Phone sizing only. Keep the shared surfaces, typography and focus states. */
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    --phone-control: 44px;
+    --phone-compact: 32px;
+    --phone-copy: 13px;
+    --phone-gap: var(--site-space-field);
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #gmsmGuide p.site-tool-notice, #gmsmDirectCompareIntro p, #characterBuffReminder p,
+    #calcSection p, #gmsmAdvancedDirect p, #gmsmAdvancedDirect .gmsm-upgrade-formula-content p,
+    #quickEfficiencySection .skill-multiplier-hint, #quickSkillShareHint, #skillMultiplierHint
+  ) {
+    font-size: var(--phone-copy) !important;
+    line-height: 1.55 !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #resultSection .ux-character-stat-heading small, #quickEfficiencyGrid .gmsm-quick-card-name strong,
+    #gmsmBossCapResults dt, #gmsmAdvancedDirect .gmsm-advanced-output > span
+  ) {
+    font-size: 12px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #gmsmDirectCompareIntro, #calcSection, #resultSection, #gmsmAdvancedDirect, .player-storage-bar
+  ) :is(.site-select-shell, select.site-select-control, .gmsm-job-picker > summary, input.site-field, .gmsm-ied-percent-field) {
+    --site-select-min-height: var(--phone-control);
+    box-sizing: border-box;
+    min-height: var(--phone-control) !important;
+    height: var(--phone-control) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #gmsmAdvancedDirect input.site-field, #calcSection input.site-field, #resultSection input.site-field,
+    #gmsmDirectCompareIntro select.site-select-control, #calcSection select.site-select-control
+  ) {
+    font-size: 16px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #equipmentStableCard .site-toggle-control,
+    :is(#quickEfficiencySection #quickComparisonTools, #armorControl) :is(.site-toggle-control, #resetQuickDeltas),
+
+    #gmsmAdvancedDirect summary, #calcSection summary, #resultSection .ghost,
+    #resultSection .gmsm-job-picker > summary, #gmsmDirectCompareIntro .gmsm-job-picker > summary,
+    .player-storage-bar summary, .site-view-tab
+  ) {
+    box-sizing: border-box;
+    min-height: var(--phone-control) !important;
+    height: auto !important;
+    font-size: var(--phone-copy) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #resultSection .ux-character-stat-heading, #quickEfficiencyGrid .gmsm-quick-card-title
+  ) .site-action-compact {
+    min-width: 40px !important;
+    min-height: var(--phone-compact) !important;
+    font-size: 13px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #gmsmAdvancedDirect .site-radio-option {
+    min-height: var(--phone-control) !important;
+    box-sizing: border-box;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] :is(
+    #quickComparisonTools, #gmsmAdvancedDirect .gmsm-ied-source-fields, #quickEfficiencySection .skill-multiplier-controls,
+    #equipmentStableCard .gmsm-equipment-stable-controls, #equipmentCompareSection .gmsm-equipment-row,
+    #quickEfficiencyGrid, #resultSection .ux-character-stats
+  ) { gap: var(--phone-gap) !important; }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #gmsmAdvancedDirect :is(
+    #gmsmAdvancedIedOld, #gmsmAdvancedIedDelta, #gmsmAdvancedMaxDamageDelta
+  ) {
+    min-height: var(--phone-control) !important;
+    height: var(--phone-control) !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator .player-storage-bar .site-select-shell {
+    min-width: 104px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator .player-storage-management[open] > div > button {
+    width: 100% !important;
+    min-height: var(--phone-control) !important;
+    padding-inline: 4px !important;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator .player-storage-bar .player-storage-management[open] {
+    width: 100% !important;
+    grid-column: 1 / -1;
+  }
+  #gmsm-efficiency-calculator .player-storage-management[open] > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--site-space-field);
+    margin-top: var(--site-space-field);
+  }
+}
+@media (max-width: 400px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #quickEfficiencyGrid .gmsm-quick-card-name strong {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    line-height: 1.35 !important;
+  }
+}
+@media (max-width: 350px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #resultSection .ux-character-stat .site-stat-value {
+    font-size: 16px !important;
+  }
+}
+
+/* Mobile character setup, review and local saves */
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    #gmsmDirectJobMount #jobSetup:not(.hidden) { margin-block-start: 12px !important; }
+    #dropZone.drop-zone {
+      min-height: 104px !important;
+      height: auto !important;
+      padding: 12px var(--phone-gap) !important;
+    }
+    #dropZone .gmsm-drop-hint, #panelStatus:empty { display: none !important; }
+    .upload-card .toolbar {
+      grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+      margin-top: var(--phone-gap) !important;
+      gap: var(--phone-gap) !important;
+    }
+    .upload-card .toolbar #clearBtn { grid-column: 1 / -1; width: 100% !important; }
+    #resultSection.site-card-input, #resultSection.card { padding: 14px !important; }
+    #resultSection .section-heading {
+      align-items: stretch !important;
+      gap: var(--phone-gap) !important;
+      margin-bottom: 12px !important;
+    }
+    #resultSection #gmsmCharacterJobMount, #resultSection #jobSetup,
+    #resultSection .ux-job-setup-controls, #resultSection .gmsm-job-picker {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      margin: 0 !important;
+    }
+    #resultSection .ux-job-setup-controls { grid-template-columns: minmax(0, 1fr) !important; }
+    #resultSection .ux-character-ready-actions {
+      margin: 0 !important;
+      gap: var(--phone-gap) !important;
+    }
+    #resultSection .ux-character-summary {
+      margin: 0 !important;
+      gap: var(--phone-gap) !important;
+    }
+    #resultSection .ux-character-stat.site-summary-card {
+      min-width: 0;
+      padding: var(--phone-gap) !important;
+    }
+    #resultSection .ux-character-stat > .liquid-surface-content {
+      grid-template-rows: 1fr auto;
+      gap: 4px !important;
+      height: 100%;
+    }
+    #resultSection .ux-character-stat-heading {
+      gap: 4px !important;
+      align-items: center;
+    }
+    #resultSection .ux-character-stat-heading small { text-wrap: balance; }
+    #resultSection .ux-character-inline-input {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding-inline: 4px !important;
+    }
+    .player-storage-bar > .liquid-surface-content {
+      display: grid !important;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--phone-gap) !important;
+    }
+    .player-storage-bar .player-storage-status {
+      grid-area: 1 / 2;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .player-storage-bar label.site-operation-text, .player-storage-bar .player-storage-management {
+      grid-column: 1 / -1;
+      width: 100% !important;
+      min-width: 0;
+    }
+    .player-storage-bar label.site-operation-text {
+      display: grid !important;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--phone-gap);
+    }
+    .player-storage-bar .site-select-shell, .player-storage-bar select.site-select-control {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .player-storage-bar select.site-select-control {
+      padding-inline-end: 42px !important;
+      text-overflow: ellipsis;
+    }
+    .player-storage-bar .player-storage-management > summary { width: 100% !important; }
+  }
+}
+@media (max-width: 360px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] .player-storage-bar label.site-operation-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Mobile skill settings and efficiency results */
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] {
+    #calcSection.site-card-input { padding: var(--phone-gap) !important; }
+    #calcSection > .liquid-surface-content > .section-heading {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between;
+      margin: 0 4px var(--phone-gap) !important;
+    }
+    #equipmentStableCard.site-card-input, #quickEfficiencySection.site-card-input {
+      padding: 12px !important;
+    }
+    #equipmentStableControls { grid-template-columns: minmax(0, 1fr); }
+    #equipmentStableCard .gmsm-equipment-stable-content {
+      display: grid;
+      gap: var(--phone-gap);
+    }
+    #equipmentStableCard :is(#equipmentStableShareHint, #equipmentStableShareWarning, #battleShareGuide) { margin: 0 !important; }
+    #quickEfficiencySection .gmsm-quick-efficiency-heading { margin-bottom: var(--phone-gap) !important; }
+    #quickEfficiencySection .skill-multiplier-controls {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+      align-items: end;
+      margin-block: 0 !important;
+    }
+    #quickEfficiencySection #quickSkillShareField { grid-column: 1 / -1; }
+    #quickEfficiencySection #quickComparisonTools {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+    }
+    #quickComparisonTools :is(.site-toggle-control, #resetQuickDeltas) {
+      width: 100% !important;
+      justify-content: center;
+    }
+    #quickComparisonTools .site-toggle-control > .liquid-surface-content {
+      display: flex !important;
+      align-items: center !important;
+      align-self: stretch;
+      min-height: calc(var(--phone-control) - 2px);
+    }
+    #quickEfficiencyGrid .gmsm-quick-card-title { align-items: center !important; }
+    #quickEfficiencyGrid .gmsm-quick-card-name strong { text-wrap: balance; }
+    #quickEfficiencyGrid .gmsm-quick-delta-editor {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    #quickEfficiencyGrid .gmsm-quick-delta-input { padding-inline: 5px 18px !important; }
+    #quickEfficiencyGrid .gmsm-quick-delta-field:not(:has(b)) input { padding-inline-end: 5px !important; }
+  }
+}
+@media (max-width: 400px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencyGrid {
+    .gmsm-quick-card-title {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 4px;
+      min-height: 52px;
+    }
+    .gmsm-quick-card-name { display: contents !important; }
+    .gmsm-quick-card-name strong { grid-column: 1 / -1; }
+    .gmsm-quick-custom-toggle { grid-area: 2 / 2; }
+    .gmsm-quick-delta-static { white-space: normal; overflow-wrap: anywhere; }
+    .is-editing .gmsm-quick-card-name strong { grid-column: 1; }
+    .is-editing .gmsm-quick-custom-toggle { grid-row: 1; }
+    .is-editing .gmsm-quick-card-title { min-height: var(--phone-compact); }
+    .gmsm-quick-ied-current { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 360px) {
+  #equipmentStableCard .gmsm-equipment-stable-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #equipmentStableCard .site-toggle-control, #equipmentStableControls { grid-row: auto; grid-column: 1; }
+}
+
+/* Mobile equipment comparison and boss estimates */
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    #equipmentCompareSection.site-card-input { padding: 12px !important; }
+    #equipmentCompareSection .gmsm-equipment-compare-heading > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px var(--phone-gap);
+    }
+    #equipmentCompareSection .gmsm-equipment-compare-heading :is(h3,p,.gmsm-eyebrow) { margin: 0 !important; }
+    #equipmentCompareSection .gmsm-equipment-compare-heading p { flex-basis: 100%; }
+    #equipmentCompareSection .gmsm-equipment-card.site-card-input {
+      padding: var(--phone-gap) !important;
+    }
+    #equipmentCompareSection .gmsm-equipment-card header { margin: 0 0 var(--phone-gap) !important; }
+    #equipmentCompareSection .gmsm-equipment-card header > div {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--phone-gap);
+    }
+    #equipmentCompareSection .gmsm-equipment-rows, #equipmentCompareSection .gmsm-equipment-columns {
+      gap: var(--phone-gap) !important;
+    }
+    #equipmentCompareSection .gmsm-equipment-row + .gmsm-equipment-row {
+      padding-top: var(--phone-gap);
+      border-top: 1px solid var(--site-line);
+    }
+    #equipmentCompareSection .gmsm-equipment-remove { min-width: 40px !important; }
+    #equipmentCompareSection #equipmentBoundaryRow:not([hidden]) {
+      display: grid;
+      gap: 4px;
+    }
+    #gmsmAdvancedDirect :is(.gmsm-boss-cap-controls,.gmsm-boss-cap-skill,.gmsm-boss-cap-skill .gmsm-ied-percent-field,
+      #gmsmBossCapSkillIed,[data-advanced-kind="maxdamage"] > .gmsm-advanced-delta,#gmsmAdvancedMaxDamageDelta) {
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0;
+    }
+    #gmsmAdvancedDirect .gmsm-boss-cap-skill { grid-template-columns: minmax(0,1fr) !important; }
+    #gmsmAdvancedDirect .gmsm-ied-source-fields {
+      display: grid !important;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      align-items: end;
+      gap: var(--phone-gap) !important;
+    }
+    #gmsmAdvancedDirect .gmsm-ied-source-fields > label {
+      margin: 0 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    #gmsmAdvancedDirect .gmsm-ied-source-fields:not(:has(#gmsmAdvancedIedOldField[hidden])) #armorControl {
+      grid-column: 1 / -1;
+    }
+    #gmsmAdvancedDirect #armorControl .site-toggle-control { width: 100% !important; }
+    #gmsmAdvancedDirect .gmsm-advanced-direct-card > .gmsm-upgrade-formulas > summary,
+    #equipmentMath.gmsm-upgrade-formulas > summary,
+    #gmsmAdvancedDirect .gmsm-boss-cap-disclosures summary { width: 100% !important; }
+    :is(#gmsmAdvancedDirect,#equipmentCompareSection) .gmsm-upgrade-formulas > summary {
+      padding-block: 11px !important;
+      line-height: 20px !important;
+    }
+    #gmsmAdvancedDirect #gmsmAdvancedIedMode .site-radio-option {
+      padding: 0 !important;
+    }
+    #gmsmAdvancedIedMode .site-radio-option > .liquid-surface-content {
+      width: 100%;
+      padding: 0 !important;
+    }
+    #gmsmAdvancedIedMode .site-radio-text {
+      display: flex;
+      width: 100%;
+      min-height: calc(var(--phone-control) - 2px);
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: center;
+      padding-inline: var(--phone-gap);
+    }
+    #gmsmAdvancedDirect .gmsm-boss-cap-disclosures {
+      display: grid !important;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: var(--phone-gap);
+    }
+    #gmsmAdvancedDirect .gmsm-boss-cap-disclosures details,
+    #gmsmAdvancedDirect .gmsm-advanced-direct-card > .gmsm-upgrade-formulas {
+      width: 100% !important;
+      min-width: 0;
+    }
+    #gmsmAdvancedDirect .gmsm-boss-cap-disclosures:has(details[open]) { grid-template-columns: minmax(0,1fr); }
+    #gmsmAdvancedDirect #gmsmBossCapResults { gap: var(--phone-gap) !important; }
+    #gmsmAdvancedDirect #gmsmBossCapResults .site-record-cell > .liquid-surface-content {
+      display: grid !important;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: center;
+      gap: var(--phone-gap);
+      text-align: left;
+    }
+    #gmsmAdvancedDirect #gmsmBossCapResults :is(dt,dd) {
+      width: auto !important;
+      text-align: start !important;
+      margin: 0;
+      text-wrap: balance;
+    }
+  }
+}
+@media (max-width: 380px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmAdvancedDirect {
+    .gmsm-advanced-card-title { gap: var(--phone-gap); }
+    #gmsmAdvancedIedMode { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #gmsmAdvancedIedMode .site-radio-option { width: 100% !important; }
+    .gmsm-advanced-output[data-tone="success"] > strong { grid-row: 3; justify-self: end; }
+    .gmsm-advanced-output[data-tone="success"] > small { grid-row: 2; }
+  }
+}
+
+/* Mobile guide and formulas */
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    #gmsmGuide .gmsm-guide-flow li > .liquid-surface-content {
+      display: grid;
+      grid-template-columns: 24px minmax(0,1fr);
+      align-items: center;
+      gap: var(--phone-gap);
+    }
+    #gmsmGuide .site-table-number { text-align: center; min-width: 24px; margin-inline-end: 4px; }
+    #gmsmGuide .gmsm-guide-flow :is(strong,small), #gmsmGuide .site-record-heading {
+      font-size: 13px !important;
+      line-height: 1.6;
+    }
+    #gmsmGuide .gmsm-guide-section > .liquid-surface-content { padding: 12px; }
+    #gmsmGuide .gmsm-guide-tool-grid .site-heading-actions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    #gmsmGuide .site-heading-actions b { flex-basis: 100%; }
+    #gmsmGuide .site-record-grid article > .liquid-surface-content {
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr);
+      align-items: start;
+    }
+    .battle-guide-layout { grid-template-columns: minmax(0,1fr); gap: var(--phone-gap); }
+    .battle-zoom-viewport { overflow-x: auto; overscroll-behavior-x: contain; cursor: zoom-in; }
+    .battle-zoom-viewport.is-zoomed { cursor: zoom-out; }
+    .battle-zoom-viewport.is-zoomed .battle-example { width: 745px; }
+    .battle-zoom-viewport + button.site-button {
+      width: 100%; min-height: var(--phone-control); font-size: var(--phone-copy);
+    }
+    .battle-guide-copy { row-gap: 6px; }
+    .battle-guide-copy > strong, .battle-guide-case > strong:first-child { font-size: 14px; }
+    .battle-share-total { flex-wrap: wrap; row-gap: 4px; }
+    :is(#quickEfficiencyFormula, #gearSearchDisclosure, #gmsmAdvancedDirect .gmsm-upgrade-formula-content, .battle-guide-copy) p {
+      font-size: var(--phone-copy) !important;
+      line-height: 1.7 !important;
+      overflow-wrap: anywhere;
+    }
+    #gearSearchDisclosure .gear-search-cap-explanation > div + div,
+    #gmsmAdvancedDirect .gmsm-cap-explanation-part + .gmsm-cap-explanation-part {
+      border-top: 1px solid var(--site-line);
+      padding-top: 12px;
+    }
+    :is(#quickEfficiencyFormula, #gmsmAdvancedDirect) .gmsm-formula-part {
+      gap: var(--phone-gap);
+      line-height: 1.65;
+    }
+    :is(#quickEfficiencyFormula, #gmsmAdvancedDirect) .gmsm-formula-substitution {
+      margin-top: 12px; padding-top: 12px;
+    }
+    :is(#quickEfficiencyFormula, #gmsmAdvancedDirect, #gearSearchDisclosure) :is(h4,h5) {
+      font-size: 14px !important; font-weight: 700 !important;
+    }
+    #gmsmAdvancedDirect .gmsm-cap-diagram { gap: 12px; }
+    #gmsmAdvancedDirect .gmsm-cap-diagram-row {
+      grid-template-columns: minmax(0,1fr) auto; gap: 4px;
+    }
+    #gmsmAdvancedDirect .gmsm-cap-diagram-bar { grid-column: 1 / -1; grid-row: 2; }
+    #gmsmAdvancedDirect .gmsm-cap-diagram-row[data-breakdown]:not([data-breakdown=""])::after {
+      content: attr(data-breakdown); white-space: pre-line; line-height: 1.6; grid-column: 1 / -1; font-size: 12px;
+    }
+    #gmsmAdvancedDirect .gmsm-cap-diagram-bar > [data-label-outside] {
+      font-size: 0; min-height: 18px;
+    }
+    #gmsmAdvancedDirect .gmsm-cap-legend { gap: 6px 12px; }
+    #gmsmAdvancedDirect .gmsm-cap-legend span { white-space: nowrap; }
+  }
+}
+
+/* Compact mobile actions and shared character entry */
+html.gmsm-site-preview #gmsm-efficiency-calculator {
+  #jobSetup[hidden], #gmsmCharacterJobMount:empty, #gmsmCharacterJobMount:has(#jobSetup[hidden]),
+  #manualAttackChoice:not([open]) { display: none !important; }
+  #manualAttackChoice[open] {
+    position: fixed; inset: 0; margin: auto; padding: 18px;
+    width: min(340px, 90vw); box-sizing: border-box;
+    background: Canvas; color: CanvasText; border: 1px solid var(--site-line);
+    border-radius: var(--site-control-radius);
+  }
+  #manualAttackChoice::backdrop { background: rgb(0 0 0 / 35%); }
+  #manualAttackChoice form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--site-space-field); }
+  #manualAttackChoice :is(strong,button:last-child) { grid-column: 1 / -1; }
+  #manualAttackChoice button { min-height: 44px; border: 1px solid var(--site-line); border-radius: var(--site-control-radius); color: var(--site-notice-operation); }
+  &.character-reviewed #gmsmDesktopSetupGrid,
+  &.character-reviewed #gmsmDirectCompareIntro,
+  &.character-reviewed .upload-card { display: none !important; }
+}
+@media (max-width: 760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    .upload-card .toolbar {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(48px, .65fr) !important;
+      gap: 6px !important;
+    }
+    .upload-card .toolbar :is(#clearBtn,#clearCharacterImageBtn,#recognizeBtn,#gmsmManualToolbarBtn) {
+      grid-column: auto !important; width: 100% !important; min-width: 0 !important;
+      padding-inline: 2px !important; font-size: 12px !important;
+    }
+    :is(#calcSection,#gmsmAdvancedDirect,.player-storage-bar) details:not(.gmsm-menu-picker):not(#gmsmBossPicker) > summary {
+      --phone-control: var(--disclosure-height, 32px);
+      min-height: var(--phone-control) !important; height: auto !important;
+      padding-block: 5px !important; line-height: 20px !important; font-size: 12px !important;
+      align-content: center;
+    }
+    :is(#quickEfficiencySection #quickComparisonTools,#equipmentStableCard,#gmsmAdvancedDirect #armorControl)
+      :is(.site-toggle-control,#resetQuickDeltas) {
+      min-height: 36px !important; height: 36px !important;
+    }
+    :is(#quickComparisonTools,#equipmentStableCard,#armorControl) .site-toggle-control > .liquid-surface-content {
+      min-height: 0 !important; height: 100% !important; align-items: center;
+    }
+  }
+}
+/* Compact comparison layout */
+#quickEfficiencySection .short-label { display:none }
+#quickEfficiencyDetails { margin-top:var(--site-space-field, 10px) !important }
+@media(max-width:760px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] {
+  #resultSection > .liquid-surface-content > .section-heading, #resultSection .ux-character-ready-actions {
+   display:flex!important; flex-flow:row nowrap!important; align-items:center!important; gap:5px!important;
+  }
+  #resultSection .ux-character-ready-actions { width:auto!important; margin:0 0 0 auto!important;flex:none!important }
+  #resultSection .section-heading .ux-character-ready-actions button.site-operation.site-button { width:auto!important; min-width:0!important; min-height:32px!important;height:32px!important;padding:0 7px!important; white-space:nowrap }
+  #calcSection.site-card-input {padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+  #calcSection > :is(.liquid_glass-cover,.liquid_glass-sharp,.liquid_glass-reflect), #calcSection > .liquid-surface-content > .section-heading, #quickEfficiencySection .wide-label {display:none!important}
+  #quickEfficiencySection .short-label {display:inline!important}
+  #quickEfficiencySection .skill-multiplier-controls {
+   grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) minmax(0,.92fr)!important; gap:6px!important;
+   &:has(#quickSkillShareField:not([hidden])) {grid-template-columns:minmax(0,1fr) minmax(0,1.38fr) minmax(0,.88fr) minmax(0,.8fr)!important}
+   & :is(#skillMultiplierLookup,#skillMultiplierChoices){display:contents!important}
+   & label:not([hidden]), & details.gmsm-menu-picker {min-width:0!important;width:100%!important}
+   & :is(#quickSkillShareField,#gmsmSkillDamageField,#skillMultiplierLookup label){grid-column:auto!important;grid-row:1!important}
+   & #skillMultiplierLevelField:not([hidden]){grid-column:1!important;grid-row:2!important}
+   &:has(#skillMultiplierLevelField:not([hidden])) #quickComparisonTools {grid-column:2/-1!important;grid-row:2!important}
+   & :is(#quickSkillShare,#skillDamage,.gmsm-menu-picker > summary){padding-inline:4px!important;min-width:0!important;width:100%!important;font-size:13px!important}
+   & .gmsm-menu-picker > summary span:first-child {min-width:0;overflow:hidden}
+   & .gmsm-menu-picker > summary strong {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+   & #quickComparisonTools {align-self:end;gap:4px!important}
+   & #quickComparisonTools :is(.site-toggle-control,button){padding-inline:2px!important;min-width:0!important;gap:2px!important}
+  }
+  #calcSection #gearSearchGuide:has(#gearSearchDisclosure:not([open])) {padding:0!important;min-height:0!important}
+  #quickEfficiencySection #quickComparisonTools label.site-toggle-control > .liquid-surface-content {padding:0!important;gap:3px!important;white-space:nowrap}
+  #calcSection :is(#gearSearchDisclosure,#quickEfficiencyDetails,#gearSearchPriority){padding:0!important;min-height:0!important}
+  #calcSection :is(#gearSearchDisclosure,#quickEfficiencyDetails,#gearSearchPriority)>summary{min-height:32px!important;height:auto!important;padding:5px 10px!important}
+  #calcSection #quickEfficiencyDetails {margin-top:10px!important}
+  #quickEfficiencyGrid {
+   & #quickEfficiencyFormula {grid-column:1/-1;margin:0 0 6px!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) > .liquid-surface-content {display:grid!important;grid-template-columns:minmax(0,1fr) 56px!important;grid-template-rows:auto auto!important;gap:4px 2px!important;align-items:center}
+   & .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-card-title {display:contents!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-card-name {display:flex!important;flex-direction:column;align-items:start;gap:0;grid-area:1/1!important}
+   & :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle).site-operation {display:inline-flex!important;width:56px!important;min-width:0!important;min-height:26px!important;height:26px!important;padding:0 2px!important;font-size:11px!important;margin:0!important;justify-self:end}
+   & .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-custom-toggle {grid-area:1/2!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) :is(.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle){grid-area:2/2!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) :is(.gmsm-quick-result,.gmsm-quick-whole-result){grid-area:2/1!important;min-width:0;overflow-wrap:anywhere}
+  }
+ }
+}
+@media(max-width:389px) {
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencyGrid {
+  & .gmsm-quick-efficiency-card:not(.is-editing) > .liquid-surface-content {grid-template-columns:minmax(0,1fr) 40px!important}
+  & .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-card-name strong {font-size:11px!important;white-space:nowrap}
+  & :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle).site-operation {width:40px!important}
+  & .gmsm-quick-efficiency-card.site-card-info {padding-inline:4px!important}
+  & .quick-action-extra {display:none!important}
+  & .gmsm-quick-efficiency-card .site-stat-value {font-size:clamp(11px,3.5vw,14px)!important;white-space:normal!important;font-variant-numeric:tabular-nums}
+ }
+}
+
+/* Stable share feedback */
+@media(prefers-reduced-motion:no-preference) {
+  #equipmentStableCard #equipmentStableShareNumber[aria-invalid="true"]:enabled {
+    --site-notice-glow-rgb:255,0,0;
+    animation:siteNoticeGlowBreath 2.4s ease-in-out infinite;
+  }
+}
+html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchDisclosure .gear-search-desktop-ied-key {display:block}
+#gearSearchDisclosure .gear-search-desktop-ied-key strong {color:var(--site-accent)}
+@media(max-width:920px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator #gearSearchGuide {
+  & .gear-search-priority {display:none!important}
+  & .gear-search-desktop-limit:has(#quickGainNotice:not(:empty)) {display:block!important;margin:4px 10px 8px;font-size:12px;line-height:1.65}
+ }
+}
+@media(max-width:760px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencyGrid .gmsm-quick-efficiency-card:not(.is-editing) {
+  container-type:inline-size;
+  & .gmsm-quick-card-name {flex-direction:row!important;flex-wrap:wrap!important;gap:0 3px!important;align-items:center!important;justify-content:center!important;text-align:center}
+  & .gmsm-quick-card-name :is(strong,span){font-size:11px!important;white-space:nowrap!important;line-height:1.35!important}
+  & :is(.gmsm-quick-result,.gmsm-quick-whole-result){place-items:center!important;text-align:center!important;justify-content:center!important;justify-self:stretch!important;width:100%!important}
+  & :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle).site-operation {width:40px!important}
+  & > .liquid-surface-content {grid-template-columns:minmax(0,1fr) 40px!important}
+  & .quick-action-extra {display:none!important}
+ }
+}
+@media(max-width:760px){
+ #quickEfficiencyGrid .gmsm-quick-result .site-stat-value {text-align:center!important;justify-self:center!important;margin-inline:auto!important}
+ @container (max-width: 163px){
+  #quickEfficiencyGrid .delta-prefix {display:none!important}
+  #quickEfficiencyGrid .gmsm-quick-delta-static::before {content:"+"}
+ }
+ @container (max-width: 140px){
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencyGrid .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-card-name :is(strong,span) {font-size:10px!important}
+ }
+}
+@media(max-width:359px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencyGrid .gmsm-quick-efficiency-card:not(.is-editing){
+  & > .liquid-surface-content {grid-template-columns:minmax(0,1fr) 32px!important;column-gap:1px!important}
+  & :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle).site-operation {width:32px!important}
+  & .gmsm-quick-card-name {column-gap:2px!important}
+ }
+}
+/* GA4 phone widths */
+@media (min-width:390px) and (max-width:760px) {
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+  --phone-copy:clamp(13px,3.35vw,14px);
+  --phone-compact:34px;
+  --phone-gap:clamp(8px,2.2vw,10px);
+  & :is(#gmsmGuide,#calcSection,#gmsmAdvancedDirect,#resultSection,.player-storage-bar) h3 {font-size:16px!important}
+  & :is(#equipmentCompareSection,#gmsmAdvancedDirect,#resultSection,.player-storage-bar) :is(label,summary,.ux-character-stat-heading small) {font-size:13px!important}
+  & #quickEfficiencySection .skill-multiplier-controls :is(.gmsm-menu-picker > summary strong,#skillDamage,#quickSkillShare) {font-size:14px!important}
+  & #quickEfficiencySection .skill-multiplier-controls {gap:var(--phone-gap)!important}
+  & #calcSection :is(#gearSearchDisclosure,#gearSearchPriority,#quickEfficiencyDetails)>summary {font-size:13px!important;min-height:36px!important}
+  & #quickEfficiencyGrid {
+   --action-size:clamp(52px,13.3vw,58px);
+   gap:var(--phone-gap)!important;
+   & .delta-prefix {display:none!important}
+   & .gmsm-quick-delta-static::before {content:"+"}
+   & .gmsm-quick-efficiency-card.site-card-info {padding:6px clamp(3px,calc(10vw - 36px),9px)!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) > .liquid-surface-content {grid-template-columns:minmax(0,1fr) var(--action-size)!important;gap:3px 2px!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) .quick-action-extra, & .quick-action-extra {display:inline!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-card-name :is(strong,span) {letter-spacing:-.25px!important;font-size:clamp(11px,2.75vw,12px)!important}
+   & .gmsm-quick-efficiency-card:not(.is-editing) .gmsm-quick-card-name {column-gap:2px!important;letter-spacing:-.2px}
+   & .gmsm-quick-efficiency-card :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle).site-operation.site-button {width:var(--action-size)!important;height:30px!important;min-height:30px!important;font-size:12px!important;white-space:nowrap;gap:0!important}
+   & .gmsm-quick-efficiency-card :is(.gmsm-quick-result,.gmsm-quick-whole-result) b.site-stat-value {font-size:clamp(16px,4.1vw,18px)!important}
+  }
+ }
+}
+/* Mobile equipment and defense */
+@media (max-width:760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    & :is(#gmsmAdvancedDirect,#equipmentMath) {--disclosure-height:36px}
+    & #equipmentCompareSection :is(#addEquipmentARow,#addEquipmentBRow) {
+      min-height:36px!important;
+      height:auto!important;
+      box-sizing:border-box;
+      padding-block:4px!important;
+    }
+    & #equipmentCompareMetrics .gmsm-equipment-metric-copy > :is(span,small),
+    & #gmsmAdvancedDirect .gmsm-advanced-output > :is(span,small),
+    & #gmsmAdvancedDirect #gmsmBossCapResults dt {
+      font-size:13px!important;
+      line-height:1.45!important;
+    }
+    & #gmsmAdvancedDirect .gmsm-advanced-card-title {align-items:center!important}
+    & #gmsmAdvancedDirect #gmsmAdvancedIedMode .site-radio-option {height:32px!important;min-height:32px!important}
+    & #gmsmAdvancedDirect #gmsmAdvancedIedMode .site-radio-text {min-height:30px!important}
+    & #gmsmAdvancedDirect .gmsm-boss-cap-heading {margin-bottom:0!important}
+    & #gmsmAdvancedDirect .gmsm-boss-cap-field-note {margin-top:6px!important}
+  }
+}
+/* Mobile character and guide */
+@media (max-width:760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+    & #gmsmGuide .site-heading-kicker {font-size:12px!important;line-height:1.4!important}
+    & .upload-card .toolbar,
+    & .player-storage-bar .player-storage-management > div,
+    & #resultSection .ux-character-ready-actions {gap:var(--phone-gap)!important}
+    & .player-storage-bar {--disclosure-height:36px}
+    & .upload-card .toolbar :is(#clearBtn,#clearCharacterImageBtn,#recognizeBtn,#gmsmManualToolbarBtn),
+    & .player-storage-bar .player-storage-management button.site-button {
+      font-size:13px!important;
+      min-height:36px!important;
+      height:auto!important;
+      padding-block:3px!important;
+      box-sizing:border-box;
+    }
+    & #resultSection .section-heading h2 {font-size:16px!important}
+    & #resultSection .ux-character-ready-actions {--phone-control:32px;--phone-copy:13px}
+    & #resultSection .ux-character-stat-heading {--phone-compact:20px}
+    & #resultSection .ux-character-stat .ux-character-stat-heading small {font-size:13px!important}
+  }
+}
+/* Mobile breakdown */
+@media(min-width:761px){
+ #gearSearchRows .gear-missing {display:none}
+}
+@media(max-width:760px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+  & #progressWrap {margin-block:8px}
+  /* Keep one source of spacing between stacked calculation steps. */
+  & :is(#quickEfficiencyFormula,#gmsmAdvancedDirect,#calcSection) :is(.gmsm-formula-part,.gmsm-cap-explanation-part,.battle-guide-copy) {
+    row-gap:4px!important;
+    & > :is(p,h4,h5) {margin-block:0!important;line-height:1.45!important}
+  }
+  & #equipmentCompareSection #equipmentMath p {margin-block:4px!important;line-height:1.45!important}
+  & #gmsmGuide .gmsm-guide-section p {line-height:1.45!important}
+  & #calcSection :is(#gearSearchDisclosure,#quickEfficiencyDetails) p {
+    line-height:1.45!important;margin-block:3px!important;
+  }
+  & #gearSearchDisclosure .gear-search-cap-explanation {gap:8px!important}
+  & #gearSearchDisclosure .gear-search-cap-explanation > div {gap:0!important;padding-block:0!important}
+  & #gearSearchDisclosure .gear-search-cap-explanation > div + div {padding-top:8px!important}
+  & #gearSearchDisclosure .gear-search-cap-explanation h4 {margin:0 0 3px!important;line-height:1.4!important}
+  & #gearSearchPriority #gainRankList {padding:4px 10px 10px;line-height:1.45;font-size:12px}
+  & #gearSearchPriority ol, & #quickEfficiencyDetails #gearSearchRows:not([hidden]) {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 8px!important;
+  }
+  & #gearSearchPriority ol {margin:0 0 4px}
+  & #gainRankList li {display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 5px;align-items:center;overflow-wrap:anywhere}
+  & #gainRankList .gain-position {grid-row:span 2;font-size:14px;font-weight:700}
+  & #gainRankList li strong {margin:0;font-size:13px;white-space:normal}
+  & #quickEfficiencyDetails .gear-search-equivalence {padding-top:5px}
+  & #quickEfficiencyDetails #gearSearchRows {margin:6px 0 0;padding:0}
+  & #quickEfficiencyDetails #gearSearchRows li {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:5px 3px;min-width:0;text-align:center;font-size:12px;line-height:1.35}
+  & #quickEfficiencyDetails #gearSearchRows strong {font-size:16px;overflow-wrap:anywhere}
+  & #quickEfficiencyDetails #gearSearchRows small {font-size:12px}
+ }
+}
+/* Inline card editing */
+html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] {
+  & #resultSection .ux-character-stat input.ux-character-inline-input.site-field {
+    min-height:0!important;height:27px!important;width:100%!important;min-width:0!important;
+    box-sizing:border-box;padding:0 4px!important;font-size:16px!important;
+  }
+  & #quickEfficiencyGrid .gmsm-quick-efficiency-card.is-editing {
+    & > .liquid-surface-content {display:grid!important;grid-template-columns:auto minmax(0,1fr) 60px!important;grid-template-rows:22px 22px!important;gap:4px 3px!important;align-items:center}
+    & .gmsm-quick-card-title {display:contents!important}
+    & .gmsm-quick-card-name {grid-area:1/1!important;display:block!important;min-width:0!important}
+    & .gmsm-quick-card-name strong {display:block!important;font-size:11px!important;white-space:nowrap}
+    & .gmsm-quick-custom-toggle {grid-area:1/3!important}
+    & .gmsm-quick-delta-editor {grid-area:1/2!important;grid-template-columns:minmax(0,1fr)!important;margin:0!important;width:100%!important;min-width:0!important}
+    & .gmsm-quick-delta-editor > span:first-child {display:none!important}
+    & :is(.gmsm-quick-delta-field,input.gmsm-quick-delta-input.site-field) {min-height:0!important;height:22px!important;width:100%!important;min-width:0!important;box-sizing:border-box}
+    & input.gmsm-quick-delta-input.site-field {font-size:13px!important;padding:0 2px!important}
+    & .gmsm-quick-delta-field:has(b) input.gmsm-quick-delta-input {padding-right:14px!important}
+    & .gmsm-quick-delta-field b {right:2px!important;font-size:10px!important}
+    & :is(.gmsm-quick-result,.gmsm-quick-whole-result) {grid-area:2/1/3/3!important;min-width:0;text-align:center}
+    & .gmsm-quick-formula-toggle {grid-area:2/3!important}
+    & .quick-delta-error:not(:empty) {grid-column:1/-1}
+  }
+}
+@media(min-width:761px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] #quickEfficiencySection .skill-multiplier-controls {
+  & :is(.gmsm-menu-picker > summary, .site-select-shell, select.site-select-control, #skillDamage,#quickSkillShare,#resetQuickDeltas,.site-toggle-control) {height:36px!important;min-height:36px!important;box-sizing:border-box;margin-block:0!important}
+  & #quickComparisonTools {align-self:end!important;margin:0!important}
+ }
+}
+@media(max-width:760px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view="compare"] {
+  & .upload-card .gmsm-screenshot-language-note {display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:6px 8px;margin-bottom:8px;font-size:12px;border-radius:var(--site-control-radius)}
+  & .upload-card .gmsm-screenshot-language-note:has(details[open]) > div {flex-basis:100%}
+  & .upload-card .gmsm-screenshot-language-more {min-width:0}
+  & .upload-card .gmsm-screenshot-language-more summary {font-size:12px!important;padding:5px 6px!important;min-height:32px!important}
+  & .upload-card .gmsm-screenshot-language-more p {margin:6px 0;overflow-wrap:anywhere;line-height:1.45}
+  & .upload-card .gmsm-screenshot-language-more b {display:block}
+  & #quickEfficiencySection .skill-multiplier-controls {
+   gap:5px!important;
+   &:has(#skillMultiplierLevelField:not([hidden])) {grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.9fr) minmax(0,1fr)!important}
+   &:has(#skillMultiplierLevelField:not([hidden])):has(#quickSkillShareField:not([hidden])) {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.94fr) minmax(0,.88fr) minmax(0,.88fr)!important}
+   & #skillMultiplierLevelField:not([hidden]) {grid-row:1!important;grid-column:auto!important}
+   &:has(#skillMultiplierLevelField:not([hidden])) #quickComparisonTools {grid-column:1/-1!important;grid-row:2!important}
+   & #skillMultiplierLevelField summary:has(~ select:has(option:first-child:checked)) strong {font-size:0!important}
+   & #skillMultiplierLevelField summary:has(~ select:has(option:first-child:checked)) strong::after {content:"選擇";font-size:12px}
+   & .gmsm-menu-picker > summary {gap:1px!important}
+   & .gmsm-menu-picker > summary strong {font-size:12px!important}
+   & :is(#quickSkillShare,#skillDamage)::placeholder {font-size:11px}
+  }
+  & #quickEfficiencyGrid .gmsm-quick-efficiency-card.is-editing {
+   & > .liquid-surface-content {grid-template-columns:minmax(0,1fr) 50px 36px!important;grid-template-rows:30px 30px!important;gap:3px 2px!important}
+   & .gmsm-quick-card-name strong {white-space:normal;line-height:1.2!important;text-align:center}
+   & .gmsm-quick-custom-toggle.site-operation {width:36px!important;padding:0!important}
+   & :is(.gmsm-quick-delta-field,input.gmsm-quick-delta-input.site-field) {height:28px!important}
+   & .gmsm-quick-formula-toggle {grid-area:2/2/3/4!important;justify-self:end}
+   & :is(.gmsm-quick-result,.gmsm-quick-whole-result) {grid-area:2/1/3/4!important;margin-right:var(--action-size,40px)!important;width:auto!important}
+  }
+ }
+}
+/* Shared equipment conditions */
+html.gmsm-site-preview #gmsm-efficiency-calculator {
+ & #equipmentStableShareHint .site-tool-notice {font-size:inherit!important;line-height:inherit!important}
+ & #equipmentConditions {display:grid;grid-template-columns:minmax(0,1fr) 155px auto auto;align-items:end;gap:var(--phone-gap,var(--site-space-field));margin-block:var(--site-space-field)}
+ & #equipmentConditions label:not(.site-toggle-control) {display:grid;gap:4px;min-width:0;font-size:13px}
+ & #equipmentConditions :is(.site-select-shell,select,#equipmentSkillIed,.site-toggle-control) {min-width:0!important;width:100%!important;box-sizing:border-box;height:36px!important;min-height:36px!important}
+ & #equipmentConditions .site-toggle-control {padding:0!important}
+ & #equipmentConditions .site-toggle-control > .liquid-surface-content {justify-content:center;min-height:0;height:100%;padding-block:0}
+ & #equipmentMath {margin-top:var(--site-space-field)}
+ & #equipmentMath p {white-space:pre-line;overflow-wrap:anywhere;margin:5px 0 9px;font-size:13px;line-height:1.5}
+}
+@media(max-width:760px){
+ html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] {
+  & #equipmentConditions {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  & #equipmentConditions > :is(.equipment-boss-field,label:not(.site-toggle-control)) {grid-column:1/-1}
+  & #equipmentCompareSection {
+    & #equipmentConditions .site-toggle-control > .liquid-surface-content {font-size:13px}
+    & #equipmentConditions input[type=checkbox] {margin:0}
+  }
+  & #quickEfficiencySection .skill-multiplier-controls {
+    --job:clamp(56px,16vw,80px);
+    &:has(#skillMultiplierJob option[value=""]:checked) {--job:104px}
+    --level:54px;
+    --number:clamp(52px,14vw,78px);
+    grid-template-columns:var(--job) minmax(0,1fr) var(--number)!important;
+    &:has(#skillMultiplierLevelField:not([hidden])) {grid-template-columns:var(--job) minmax(0,1fr) var(--level) var(--number)!important}
+    &:has(#quickSkillShareField:not([hidden])) {grid-template-columns:var(--job) minmax(0,1fr) repeat(2,var(--number))!important}
+    &:has(#skillMultiplierLevelField:not([hidden])):has(#quickSkillShareField:not([hidden])) {grid-template-columns:var(--job) minmax(0,1fr) var(--level) repeat(2,var(--number))!important}
+    & .gmsm-menu-picker > summary {position:relative;display:flex!important;align-items:center!important;justify-content:center!important;padding-inline:3px 12px!important}
+    & .gmsm-menu-picker > summary > span:first-child {width:100%;text-align:center!important}
+    & .gmsm-menu-picker > summary strong {text-align:center!important}
+    & .gmsm-menu-picker > summary > span:last-child {position:absolute;right:3px;top:50%;transform:translateY(-50%)}
+  }
+  & #gmsmAdvancedDirect .gmsm-advanced-comparison-card.site-card-input {padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  & #gmsmAdvancedDirect .gmsm-advanced-comparison-card > :not(.liquid-surface-content), & #gmsmAdvancedComparisonTitle {display:none!important}
+  & #gmsmAdvancedDirect .gmsm-advanced-direct-grid {display:grid!important;gap:var(--site-space-card)!important;margin:0!important}
+  & #gmsmAdvancedDirect .mobile-upgrade-card {padding:12px!important;min-width:0;border-radius:var(--accepted-radius)!important}
+  & #gmsmAdvancedDirect .mobile-upgrade-card .gmsm-advanced-direct-card {margin:0!important;padding:0!important;border:0!important;min-width:0}
+ }
+}
+
+@layer efficiencyControls {
+/* Match site-select-compact across the calculator. Preserve inline editors,
+   navigation, disclosure controls and multi-line menu items. */
+html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] main {
+  & :is(.site-select-shell, select.site-select-control, .gmsm-menu-picker > summary,
+        #gmsmBossPicker > summary, .gmsm-menu-panel input[type=search],
+        input.site-field:not([data-quick-delta]):not(#fieldsGrid input),
+        .gmsm-ied-percent-field, .site-toggle-control, .site-radio-option,
+        #resetQuickDeltas, #equipmentCompareSection button:not(.gmsm-boss-tier,[role=option]), .player-storage-bar button:not([role=option]),
+        .upload-card .toolbar button, .ux-character-ready-actions button, .boss-reset-row button,
+        button.site-important-action, #manualAttackChoice button, #skillDamage, #quickSkillShare) {
+    --site-select-min-height:calc(1lh + 8px);
+    box-sizing:border-box;
+    font-size:14px!important;
+    line-height:1.4!important;
+    height:calc(1lh + 8px)!important;
+    min-height:calc(1lh + 8px)!important;
+    padding-block:0!important;
+  }
+  & :is(.site-select-shell,.site-toggle-control,.site-radio-option,.upload-card .toolbar button,
+         .player-storage-bar button,#resetQuickDeltas,#equipmentCompareSection button,
+         .ux-character-ready-actions button,.boss-reset-row button,button.site-important-action) > .liquid-surface-content {
+    height:100%!important;min-height:0!important;padding-block:0!important;
+    box-sizing:border-box;align-items:center;
+  }
+  & select.site-select-control, & .gmsm-menu-picker > summary {margin-block:0!important}
+  & .site-toggle-control input[type=checkbox] {margin-block:0}
+}
+}
+
+@layer efficiencyControls {
+  #gmsm-efficiency-calculator :is(#resetQuickDeltas,.ux-character-ready-actions button,.boss-reset-row button,.upload-card .toolbar button,.player-storage-bar button,button.site-important-action,#addEquipmentARow,#addEquipmentBRow,.gmsm-equipment-remove) > .liquid-surface-content {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  #gmsmAdvancedDirect .gmsm-boss-select-field {
+    grid-template-rows:auto auto!important;height:auto!important;align-content:start!important;
+  }
+  #gmsmAdvancedDirect .gmsm-advanced-boss-setting:has(#gmsmBossPicker[open]) {align-items:start!important}
+  .equipment-boss-field {display:grid;gap:4px;min-width:0;font-size:13px}
+  :is(#equipmentBoss,#gmsmBossPicker) {
+    position:relative!important;min-width:0!important;height:auto!important;width:100%!important;
+    & > summary {display:flex!important;align-items:center!important;gap:6px!important;height:28px!important;min-height:28px!important;padding:0 10px!important;box-sizing:border-box!important;border-radius:var(--site-control-radius)!important;background:var(--site-button)!important;border:1px solid var(--site-line)!important;cursor:pointer;list-style:none!important}
+    & > summary > span {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+    & > summary > b {font-size:12px!important;white-space:nowrap;color:var(--site-notice-operation)}
+    & > summary::after {content:'⌄'!important;position:static!important;transform:none!important}
+    &[open] > summary::after {content:'⌃'!important}
+    & > summary > b {display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;box-sizing:border-box!important;height:20px!important;min-height:0!important;line-height:1!important;margin-block:0!important;padding:0 8px!important;border-radius:99px;background:rgba(132,100,245,.12);color:var(--site-accent,#7957eb)!important}
+    &[open] > .gmsm-boss-picker-panel {
+      min-width:0!important;max-width:calc(100vw - 24px)!important;margin:0!important;
+      &:popover-open {position:fixed!important;display:block!important;right:auto!important;bottom:auto!important;transform:none!important}
+      &:not([popover]) {position:static!important;width:100%!important}
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    border: 1px solid rgba(101,91,158,.18) !important;
+    border-radius: 11px !important;
+    background: rgba(253,252,255,.96) !important;
+    box-shadow: 0 18px 42px rgba(43,35,79,.16), inset 0 1px 0 rgba(255,255,255,.92) !important;
+    backdrop-filter: blur(18px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(120%) !important;
+      background:var(--site-button)!important;
+      border-color:var(--site-line)!important;
+    }
+  }
+  /* Original R6.7 check, R6.9 rows and R6.10 selected fill (2026-12-14). */
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-check {
+    display: grid !important;
+    width: 18px !important;
+    height: 18px !important;
+    place-items: center !important;
+    border-radius: 50% !important;
+    background: #35ae78 !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    opacity: 0 !important;
+    transform: scale(.72) !important;
+    transition: opacity .18s ease, transform .18s ease !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-line[aria-pressed="true"] .gmsm-boss-tier-check {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-line {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: grid !important;
+    grid-template-columns: 64px minmax(0,1fr) 22px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    padding: 7px 16px !important;
+    text-align: left !important;
+    color: var(--ux4-text) !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(96,86,151,.10) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: background .16s ease, color .16s ease, box-shadow .16s ease !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-line:last-child {
+    border-bottom: 0 !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-line:hover {
+    border-color: rgba(96,86,151,.10) !important;
+    border-radius: 0 !important;
+    background: linear-gradient(90deg, rgba(112,82,207,.065), rgba(156,234,254,.075)) !important;
+    transform: none !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-percent {
+    color: var(--ux4-accent) !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-names-text {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 2px 7px !important;
+    min-width: 0 !important;
+    color: var(--ux4-text) !important;
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-names-text span {
+    white-space: nowrap !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-names-text i {
+    color: rgba(75,68,112,.34) !important;
+    font-style: normal !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-check {
+    justify-self: end !important;
+  }
+  :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-line[aria-pressed="true"] {
+    border-radius: 0 !important;
+    background: linear-gradient(90deg, rgba(112,82,207,.10), rgba(156,234,254,.10)) !important;
+    box-shadow: none !important;
+  }
+
+  @media(max-width:760px) {
+    :is(#equipmentBoss,#gmsmBossPicker) .gmsm-boss-tier-line {
+      grid-template-columns:42px minmax(0,1fr) 18px!important;gap:6px!important;
+    }
+  }
+}
+
+:is(#equipmentCompareSection .gmsm-equipment-row,#gmsmDirectJobMount,.player-storage-bar) .gmsm-menu-picker,
+:is(#equipmentCompareSection .gmsm-equipment-row,#gmsmDirectJobMount,.player-storage-bar) .gmsm-menu-picker > summary {
+  min-width:0; width:100%; max-width:100%;
+}
+:is(#equipmentCompareSection .gmsm-equipment-row,#gmsmDirectJobMount,.player-storage-bar) .gmsm-menu-picker > summary strong {
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* Keep the focused character row inside the scrollable list. */
+@layer efficiencyControls {
+  .player-storage-bar .gmsm-menu-options button[role=option] {
+    transform:none!important;
+    overflow-wrap:anywhere;
+  }
+  .player-storage-bar .gmsm-menu-options button[role=option]:focus-visible {
+    outline:2px solid var(--ux4-accent)!important;
+    outline-offset:-2px!important;
+  }
+  .player-storage-bar .gmsm-menu-picker > summary > span:last-child {
+    display:block;flex:none;width:7px;height:7px;margin-inline:3px;
+    font-size:0!important;box-sizing:border-box;border:solid currentColor;
+    border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)!important;
+  }
+  .player-storage-bar .gmsm-menu-picker[open] > summary > span:last-child {
+    transform:translateY(1px) rotate(225deg)!important;
+  }
+}
+
+/* Match the BOSS selection indicator without changing the option height. */
+@layer efficiencyControls {
+  #gmsm-efficiency-calculator :is(.gmsm-menu-options,.site-search-list) [role=option][aria-selected=true]::after {
+    content:'✓'!important;
+  }
+  #gmsm-efficiency-calculator :is(.gmsm-menu-options,.site-search-list) [role=option][aria-selected=true]::after {
+      display:inline-grid!important;place-items:center!important;flex:none!important;
+      width:18px!important;height:18px!important;border-radius:50%!important;
+      background:#35ae78!important;color:white!important;font:900 10px/1 system-ui!important;
+      margin-inline-start:auto!important;
+  }
+  @supports selector(option::checkmark) {
+    #gmsm-efficiency-calculator .site-select-control option:checked::checkmark {
+      display:inline-grid!important;place-items:center!important;flex:none!important;
+      width:18px!important;height:18px!important;border-radius:50%!important;
+      background:#35ae78!important;color:white!important;font:900 10px/1 system-ui!important;
+      margin-inline-start:auto!important;
+  }
+  }
+}
+
+#equipmentCompareMetrics[hidden] ~ #equipmentMath .equipment-math-values,
+#equipmentCompareMetrics:not([hidden]) ~ #equipmentMath .equipment-math-guide {display:none}
+
+@layer efficiencyControls {
+  @media(max-width:760px) {
+    #resultSection .ux-character-stat.site-summary-card {
+      min-height:0!important;padding:6px 9px!important;
+      & > .liquid-surface-content {
+        grid-template-rows:auto 24px!important;align-items:center!important;
+        gap:3px!important;height:auto!important;min-height:0!important;
+      }
+      & .ux-character-stat-heading {min-height:20px!important}
+      & .ux-character-stat-heading button,
+      & .ux-character-stat-heading button > .liquid-surface-content {
+        display:flex!important;align-items:center!important;justify-content:center!important;
+        height:20px!important;min-height:0!important;padding-block:0!important;line-height:18px!important;
+      }
+      & .site-stat-value {margin-block:0!important}
+    }
+    html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #resultSection .ux-character-stat.site-summary-card input.ux-character-inline-input.site-field {
+      height:24px!important;min-height:0!important;margin-block:0!important;font-size:16px!important;
+    }
+  }
+}
+
+@layer efficiencyControls {
+  @media(max-width:760px) {
+    #quickEfficiencyGrid .gmsm-quick-efficiency-card {
+      padding-block:5px!important; min-height:0!important;
+      & > .liquid-surface-content {
+        grid-template-rows:22px 22px!important;row-gap:3px!important;
+        align-items:center!important;min-height:0!important;
+      }
+      & :is(.gmsm-quick-custom-toggle,.gmsm-quick-formula-toggle,.gmsm-quick-ied-toggle),
+      & button > .liquid-surface-content {
+        display:flex!important;align-items:center!important;justify-content:center!important;
+        height:20px!important;min-height:0!important;padding-block:0!important;line-height:18px!important;
+      }
+      & .gmsm-quick-delta-field {height:22px!important;min-height:0!important}
+    }
+    html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #quickEfficiencyGrid .gmsm-quick-efficiency-card.is-editing input.gmsm-quick-delta-input.site-field {
+      height:22px!important;min-height:0!important;line-height:18px!important;padding-block:0!important;
+    }
+  }
+}
+@media (max-width:760px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #equipmentCompareSection #equipmentCompareMetrics strong.site-stat-value.is-tiny-gain {
+    font-size:14px!important;
+    white-space:normal!important;
+  }
+}
+
+#gmsm-efficiency-calculator .character-replacement {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0;
+  font-size:13px; line-height:1.45;
+}
+#gmsm-efficiency-calculator .character-replacement > span {flex:1 1 190px}
+#gmsm-efficiency-calculator .character-replacement button {white-space:nowrap}
+#gmsm-efficiency-calculator .character-replacement button[hidden] {display:none!important}
+#gmsm-efficiency-calculator #replacementError {color:var(--danger,#d64055)}
+
+#gmsmAdvancedDirect .boss-reset-row {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+#gmsmAdvancedDirect .boss-reset-row button {flex:none;white-space:nowrap}
+
+#equipmentConditions .equipment-toggles {display:contents}
+@media (min-width:390px) and (max-width:760px) {
+  #gmsmAdvancedDirect .gmsm-boss-setting-card > .liquid-surface-content,
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #equipmentConditions {
+    grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+    align-items:end;
+  }
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] #equipmentConditions > :is(.equipment-boss-field,label:not(.site-toggle-control)) {grid-column:auto}
+  #equipmentConditions .equipment-ied-unit {display:none}
+  #equipmentConditions .equipment-toggles {
+    display:grid;
+    grid-column:1/-1;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:inherit;
+  }
+  #gmsmAdvancedDirect .gmsm-boss-setting-heading {grid-column:1/-1}
+  #gmsmAdvancedDirect .gmsm-advanced-boss-setting {min-width:0}
+  #gmsmAdvancedDirect .gmsm-boss-setting-card .gmsm-boss-cap-skill {
+    grid-template-rows:auto auto;
+  }
+}
+
+#gmsm-efficiency-calculator .site-search-select > summary.site-select-shell > .liquid-surface-content {
+  display:flex !important;
+  align-items:center !important;
+}
+#gmsm-efficiency-calculator .site-search-select > summary.site-select-shell > .liquid-surface-content > span {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+@layer efficiencyControls {
+  #gmsm-efficiency-calculator #resultSection .ux-character-ready-actions button {
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+  }
+}
+
+#manualSkillBonus .manual-bonus-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-block:10px 6px; }
+#manualSkillBonus label { display:grid; min-width:0; gap:4px; align-content:end; }
+#manualSkillBonus input { width:100%; min-width:0; text-align:center; }
+#manualSkillBonus { margin-block:var(--site-space-field); }
+#manualBonusGuide { margin-bottom:var(--site-space-field); }
+#manualBonusGuide img { width:100%; height:auto; border-radius:var(--site-control-radius); }
+#manualSkillBonus :is(p,.battle-guide-copy) { text-align:start; }
+
+/* Collapsed trial notes shared by the three calculator workspaces. */
+.gmsm-trial-notes {
+  grid-column: 1 / -1;
+  margin: .7rem .85rem 0;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--site-muted, #69717d) 24%, transparent);
+  color: var(--site-muted, #69717d);
+  font-size: .75rem;
+  line-height: 1.55;
+  text-align: start;
+}
+.gmsm-trial-notes > summary { cursor: pointer; width: fit-content; color: inherit; }
+.gmsm-trial-notes > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.gmsm-trial-notes > ol { margin: .35rem 0 0; padding-inline-start: 1.15rem; color: inherit; font: inherit; }
+.gmsm-trial-notes li + li { margin-block-start: .22rem; }
+
+#gmsmGuide .eff-manual {min-width:0; width:100%; color:var(--site-text)}
+#gmsmGuide .eff-manual details+details {border-top:1px solid rgba(110,124,155,.23)}
+#gmsmGuide .eff-manual summary {display:flex;align-items:center;gap:12px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.55;padding:15px 2px;list-style:none}
+#gmsmGuide .eff-manual summary::-webkit-details-marker {display:none}
+#gmsmGuide .eff-manual summary span {font-size:13px;font-variant-numeric:tabular-nums;opacity:.78}
+#gmsmGuide .eff-manual summary:after {content:'＋';margin-left:auto;flex:none}
+#gmsmGuide .eff-manual details[open] summary:after {content:'－'}
+#gmsmGuide .eff-manual details>div {padding:0 10px 16px 30px;max-width:76ch}
+#gmsmGuide .eff-manual details p {font-size:14px;line-height:1.8!important;margin:0}
+#gmsmGuide .eff-manual p+p {margin-top:10px}
+@media(max-width:620px){#gmsmGuide .eff-manual details>div{padding-inline:2px}#gmsmGuide .eff-manual summary{gap:7px}}
+
+#gmsmGuide .eff-manual figure { margin: 14px 0; }
+#gmsmGuide .eff-manual img { display: block; width: 100%; height: auto; border-radius: 8px; }
+#gmsmGuide .eff-manual figcaption { margin-top: 6px; font-size: 13px; }
+
+#gmsmGuide .manual-tasks fieldset {width:100%;min-width:0;padding:0;margin:0;border:0}
+#gmsmGuide .manual-tasks legend {font-weight:600;margin-block:12px 8px}
+.manual-task-list {display:flex;flex-wrap:wrap;gap:8px}
+.manual-panel {display:none;margin-top:18px}
+fieldset:has(#manual-task-0[aria-selected=true]) #manual-panel-0,
+fieldset:has(#manual-task-1[aria-selected=true]) #manual-panel-1,
+fieldset:has(#manual-task-2[aria-selected=true]) #manual-panel-2,
+fieldset:has(#manual-task-3[aria-selected=true]) #manual-panel-3,
+fieldset:has(#manual-task-4[aria-selected=true]) #manual-panel-4,
+fieldset:has(#manual-task-5[aria-selected=true]) #manual-panel-5 {display:block}
+.manual-step {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid rgba(110,124,155,.23);align-items:start}
+.manual-step>div:only-child {grid-column:1/-1;max-width:76ch}
+.manual-step h4 {margin:0 0 10px;font-size:16px}
+#gmsmGuide .manual-step p {margin:0 0 9px;font-size:14px;line-height:1.7!important}
+#gmsmGuide .manual-step figure {margin:0;min-width:0}
+.manual-crop {overflow:hidden;position:relative;border-radius:8px}
+.manual-crop.entry {aspect-ratio:470/117}
+.manual-crop.rank {aspect-ratio:228/90;max-width:342px}
+#gmsmGuide .manual-crop img {position:absolute;max-width:none;left:0}
+#gmsmGuide .manual-crop.entry img {width:204.26%;top:-49%}
+#gmsmGuide .manual-crop.rank img {width:421.0526%;left:-7.4561%;top:-352.2222%}
+@media(max-width:700px){.manual-step {grid-template-columns:minmax(0,1fr);gap:8px}}
+
+.manual-gear-example h4 {font-size:20px;margin:0 0 6px}
+.manual-gear-example h5 {font-size:16px;margin:0 0 10px}
+.manual-gear-stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--site-text) 18%,transparent)}
+.manual-gear-example .manual-gear-stage figure {margin:0;min-width:0;max-width:388px}
+.manual-gear-stage ol {padding-inline-start:24px;margin:0 0 10px}
+.manual-gear-stage li + li {margin-top:8px}
+.manual-gear-crop {position:relative;overflow:hidden;border-radius:10px}
+.manual-gear-fields {aspect-ratio:388/254}
+.manual-gear-result {aspect-ratio:388/132}
+#gmsmGuide .manual-gear-crop img {position:absolute;left:0;width:100%;max-width:none}
+#gmsmGuide .manual-gear-fields img {top:-85.04%}
+#gmsmGuide .manual-gear-result img {top:-359.85%}
+.manual-gear-marker {position:absolute;left:55%;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#304b95;color:white;font-size:12px;font-weight:700}
+.manual-gear-marker.marker-a {top:21%}
+.manual-gear-marker.marker-b {top:72%}
+@media(max-width:700px){.manual-gear-stage {grid-template-columns:minmax(0,1fr);gap:8px}}
+
+.manual-gear-stage>div:only-child {grid-column:1/-1;max-width:72ch}
+.manual-gear-stage figure .manual-crop {max-width:342px}
+.manual-ied-source {aspect-ratio:388/233}
+.manual-ied-max {aspect-ratio:388/202}
+.manual-cap-rows {aspect-ratio:388/158}
+#gmsmGuide .manual-ied-source img {top:0}
+#gmsmGuide .manual-ied-max img {top:-144.06%}
+#gmsmGuide .manual-cap-rows img {top:-110.76%}
+
+#gmsmGuide .manual-demo {margin:0;width:100%;min-width:0}
+#gmsmGuide .manual-demo > .liquid-surface-content {display:grid;gap:8px;padding:12px;min-width:0}
+#gmsmGuide .manual-demo figcaption {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:0}
+.manual-demo figcaption small {font-size:11px;font-weight:400;color:var(--site-muted)}
+.manual-demo-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.manual-demo-tile > .liquid-surface-content {display:grid;gap:8px;padding:10px}
+.manual-demo-input {display:grid;gap:4px;min-width:0}
+.manual-demo-value {display:flex;align-items:center;gap:4px;min-width:0}
+#gmsmGuide .manual-demo input {width:100%;min-width:0;text-align:center}
+.manual-demo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.manual-demo-increase {color:var(--site-critical,#c43a3a)}
+.manual-demo-gain {display:block;text-align:center;color:var(--site-blue,#096bd5)}
+.manual-demo-metric > .liquid-surface-content {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:8px}
+.manual-demo-metric .site-stat-value {white-space:nowrap}
+
+.manual-demo-equipment-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(58px,28%);gap:8px;align-items:center}
+.manual-demo-select {display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:start}
+#gmsmGuide .manual-demo input:is([type=checkbox],[type=radio]) {width:auto}
+.manual-demo .gmsm-advanced-output {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:8px}
+.manual-demo .gmsm-advanced-output strong {color:var(--site-blue,#096bd5)}
+.manual-cap-results {--site-stat-columns:1;display:grid;margin:0;gap:8px}
+.manual-cap-results .site-record-cell > .liquid-surface-content {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:8px}
+.manual-cap-results dd {margin:0}
+
+#gmsmGuide .manual-task-list {display:block;--site-view-columns:6}
+#gmsmGuide .manual-task-list .site-view-tab {line-height:1.4}
+#gmsmGuide .manual-gear-example {font-size:13px;line-height:1.6}
+#gmsmGuide .manual-gear-example h4 {font-size:16px}
+#gmsmGuide .manual-gear-example h5 {font-size:14px}
+#gmsmGuide .manual-gear-example p {font-size:inherit}
+#gmsmGuide .manual-demo :is(.manual-demo-heading,.ux-character-stat-heading) {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gmsmGuide .manual-demo :is(.manual-demo-heading,.ux-character-stat-heading) .manual-demo-button {flex:none;width:auto;min-width:0;min-height:20px;height:20px;padding:0 8px;font-size:12px;white-space:nowrap}
+#gmsmGuide .manual-demo-button > .liquid-surface-content {min-height:0;height:auto;padding:0;line-height:18px}
+@media(max-width:620px){#gmsmGuide .manual-task-list {--site-view-columns:3}}
+#gmsmGuide .manual-demo .manual-demo-button,
+#gmsmGuide .manual-demo .manual-demo-button > .liquid-surface-content {
+  min-height:0!important;
+  height:20px!important;
+  padding-block:0!important;
+  line-height:18px!important;
+}
+
+#gmsmGuide .manual-demo-equipment-row :is(.manual-demo-select,.gmsm-equipment-value) {
+  box-sizing:border-box;height:28px!important;min-height:28px!important;
+}
+#gmsmGuide .manual-demo-select {
+  border:1px solid var(--site-choice-rim,transparent);
+  border-radius:9px;
+  background:color-mix(in srgb,var(--site-text) 6%,transparent);
+  color:var(--site-text);font:inherit;font-size:13px;padding:0 9px;
+}
+#gmsmGuide .manual-demo-equipment-row .gmsm-ied-percent-field {position:relative;display:block;min-width:0}
+#gmsmGuide .manual-demo-equipment-row .gmsm-equipment-value {padding-inline:8px 24px;appearance:textfield}
+#gmsmGuide .manual-demo-equipment-row input::-webkit-inner-spin-button {appearance:none}
+#gmsmGuide .manual-demo-equipment-row .gmsm-ied-percent-field > b {
+  position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none;
+}
+#gmsmGuide .manual-cap-results.site-record-grid {--site-stat-columns:1;grid-template-columns:minmax(0,1fr)}
+#gmsmGuide .manual-cap-results .site-record-cell > .liquid-surface-content {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px;
+}
+#gmsmGuide .manual-cap-results :is(dt,dd) {font-size:13px;line-height:1.4}
+#gmsmGuide .manual-cap-results dd {font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmGuide .manual-demo .manual-demo-select {font-size:14px!important}
+#gmsmGuide .manual-demo-equipment-row {grid-template-columns:minmax(0,1fr) 92px}
+#gmsmGuide .manual-demo .ux-character-inline-input {width:min(100%,197px)}
+#gmsmGuide .manual-demo-gain {font-size:17px}
+#gmsmGuide .manual-demo-pair .manual-demo-value {width:min(100%,92px)}
+#gmsmGuide .manual-demo-input:only-of-type .manual-demo-value {width:min(100%,164px)}
+#gmsmGuide .manual-cap-results.site-record-grid {
+  --site-stat-columns:3;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#gmsmGuide .manual-cap-results .site-record-cell > .liquid-surface-content {
+  grid-template-columns:minmax(0,1fr);gap:3px;min-height:66px;box-sizing:border-box;
+}
+#gmsmGuide .manual-cap-results dt {font-size:11px}
+#gmsmGuide .manual-cap-results dd {font-size:17px;line-height:1.25}
+@media(max-width:760px) {
+  #gmsmGuide .manual-demo-equipment-row {grid-template-columns:minmax(0,94fr) minmax(0,199fr)}
+  #gmsmGuide .manual-demo input.ux-character-inline-input.site-field {width:min(100%,135px);height:24px!important;min-height:24px!important;font-size:16px!important}
+  #gmsmGuide .manual-demo-gain {font-size:13.125px}
+  #gmsmGuide .manual-demo-pair .manual-demo-value,
+  #gmsmGuide .manual-demo-input:only-of-type .manual-demo-value {width:100%}
+  #gmsmGuide .manual-cap-results.site-record-grid {--site-stat-columns:1;grid-template-columns:minmax(0,1fr)}
+  #gmsmGuide .manual-cap-results .site-record-cell > .liquid-surface-content {
+    grid-template-columns:minmax(0,1fr) auto;gap:8px;min-height:43px;
+  }
+  #gmsmGuide .manual-cap-results dt {font-size:13px}
+}
+
+#gmsmGuide .manual-gear-stage {align-items:center}
+#gmsmGuide .manual-demo .manual-demo-select {
+  background:color-mix(in srgb,#fff 24%,transparent)!important;
+  border-color:color-mix(in srgb,var(--site-choice-rim,#8260ff) 45%,transparent)!important;
+  box-shadow:none!important;
+}
+html[data-theme=dark] #gmsmGuide .manual-demo .manual-demo-select {background:color-mix(in srgb,#fff 8%,transparent)!important}
+#gmsmGuide .manual-demo-tile.ux-character-stat > .liquid-surface-content {padding:9px;gap:5px}
+#gmsmGuide .manual-demo-tile input.ux-character-inline-input {width:100%;margin:0}
+#gmsmGuide .manual-demo-ied .manual-demo-pair {grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+#gmsmGuide .manual-demo-ied .manual-demo-value {position:relative;width:100%}
+#gmsmGuide .manual-demo-ied .manual-demo-value input {padding-inline:4px 20px}
+#gmsmGuide .manual-demo-ied .manual-demo-value small {position:absolute;right:6px;pointer-events:none}
+#gmsmGuide .manual-demo-ied .manual-demo-armor {width:auto;white-space:nowrap;min-height:28px}
+#gmsmGuide .manual-demo .gmsm-current-panel-title {display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+#gmsmGuide #manual-panel-3 figure {max-width:none}
+#gmsmGuide .manual-cap-results .site-record-cell {min-width:0;padding:0}
+#gmsmGuide .manual-cap-results .site-record-cell > .liquid-surface-content {min-width:0;padding-inline:5px}
+#gmsmGuide .manual-cap-results dd {font-size:clamp(12px,1.4vw,17px);max-width:100%;overflow:visible}
+#gmsmGuide #manual-panel-4 .manual-gear-stage {padding-block:10px}
+#gmsmGuide #manual-panel-4 .manual-gear-stage > div {max-width:none}
+#gmsmGuide #manual-panel-4 .manual-gear-stage h5 {margin-bottom:4px}
+#gmsmGuide #manual-panel-4 .manual-gear-stage p {margin:0}
+@media(max-width:760px){
+  #gmsmGuide .manual-demo-ied .manual-demo-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #gmsmGuide .manual-demo-ied .manual-demo-armor {grid-column:1/-1;width:100%}
+  #gmsmGuide .manual-cap-results dd {font-size:17px}
+}
+@media(min-width:761px) and (max-width:1000px){
+  #gmsmGuide #manual-panel-3 .manual-gear-stage:has(figure) {grid-template-columns:minmax(0,1fr)}
+}
+
+html.gmsm-site-preview #gmsm-efficiency-calculator #gmsmGuide [data-gmsm-action="guide-start"] {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:auto!important;min-width:0;min-height:36px;padding-inline:14px;
+  flex:0 0 auto;justify-self:start;align-self:start;
+}
+
+@media(max-width:620px) {
+  #gmsmGuide .manual-task-list > .liquid-surface-content {grid-auto-rows:1fr}
+}
+@media(min-width:761px) and (max-width:1000px) {
+  #gmsmGuide #manual-panel-3 .manual-gear-stage:has(figure) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:16px;
+  }
+  #gmsmGuide #manual-panel-3 figure {max-width:388px}
+}
+
+@media(min-width:761px) and (max-width:1000px) {
+  #gmsmGuide .manual-cap-results dd {font-size:15px}
+}
+
+@media (max-width:700px) {
+  #gmsmGuide .manual-gear-example,
+  #gmsmGuide .manual-gear-example :is(p,ol,ul,li) {line-height:1.45}
+  #gmsmGuide .manual-gear-stage {gap:6px;padding-block:12px}
+  #gmsmGuide .manual-gear-stage :is(p,ol,ul) {margin-block:0 7px}
+  #gmsmGuide .manual-gear-stage :is(p,ol,ul):last-child {margin-bottom:0}
+  #gmsmGuide .manual-gear-stage li + li {margin-top:4px}
+}
+
+#gmsmGuide .manual-tab-short {display:none}
+@media (max-width:620px) {
+  #gmsmGuide .manual-task-list.site-view-switch {padding:3px}
+  #gmsmGuide .manual-task-list > .liquid-surface-content {
+    grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:42px;gap:3px;
+  }
+  #gmsmGuide .manual-task-list .site-view-tab {
+    grid-column:span 2;min-height:0;height:42px;padding:3px 2px;white-space:nowrap;
+  }
+  #gmsmGuide .manual-tab-full {display:none}
+  #gmsmGuide .manual-tab-short {display:inline}
+}
+
+.manual-ocr-image {position:relative;overflow:hidden;aspect-ratio:1088/580;border-radius:6px}
+#gmsmGuide .manual-ocr-image img {position:absolute;width:210.48%;max-width:none;left:-3.58%;top:-96.55%}
+.manual-ocr-mark {position:absolute;left:0;right:0;box-sizing:border-box;border:2px solid #007e74;color:white;font-weight:700;text-shadow:0 1px 2px #123;background:linear-gradient(90deg,#007e74 13px,transparent 13px);padding-left:2px;pointer-events:none}
+.manual-ocr-mark-top {top:0;height:44%}
+.manual-ocr-mark-bottom {top:55%;height:45%}
+#gmsmGuide .manual-ocr-example figcaption {margin-top:8px;font-size:12px}
+
+#gmsmGuide .manual-ocr-steps > figure {max-width:720px;margin:12px 0 18px}
+#gmsmGuide .manual-ocr-steps figure img {width:100%;height:auto}
+#gmsmGuide .manual-ocr-steps figure figcaption {line-height:1.45}
+.manual-ocr-errors {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#gmsmGuide .manual-ocr-errors figure {min-width:0;margin:0 0 12px}
+@media(max-width:700px){.manual-ocr-errors {grid-template-columns:minmax(0,1fr)}}
+
+#gmsmGuide .manual-demo {display:grid;gap:8px;align-content:start}
+#gmsmGuide .manual-demo figcaption {display:block;font-size:13px}
+
+#gmsmGuide .manual-demo-shell {min-width:0;margin:0}
+#gmsmGuide .manual-demo-shell > .liquid-surface-content {display:grid;gap:8px;padding:12px;min-width:0}
+
+#gmsmGuide .manual-extra-section {width:100%;min-width:0;padding-block:12px;border-top:1px solid color-mix(in srgb,var(--site-text) 18%,transparent)}
+#gmsmGuide .manual-extra-section .manual-ocr-errors {width:100%}
+
+#gmsmGuide .manual-ocr-errors figure img {
+  aspect-ratio:5/4;
+  object-fit:contain;
+  background:color-mix(in srgb,var(--site-text) 5%,transparent);
+}
+
+.manual-ocr-error-image {position:relative}
+.manual-ocr-error-mark {
+  position:absolute;right:8px;bottom:8px;display:grid;place-items:center;
+  width:28px;height:28px;border:1px solid #fff;border-radius:50%;
+  color:#fff;background:#bf242d;font-size:24px;font-weight:700;line-height:1;
+  box-shadow:0 1px 4px #0005;pointer-events:none;
+}
+.manual-ocr-error-mark.manual-ocr-success-mark {background:#197741}
+
+#gmsmGuide .manual-ocr-errors figure img {
+  aspect-ratio:1477/1108;
+  object-fit:cover;
+  object-position:center;
+  background:transparent;
+}
+.manual-ocr-errors .manual-ocr-error-mark {font-size:0}
+.manual-ocr-errors .manual-ocr-error-mark::before,
+.manual-ocr-errors .manual-ocr-error-mark::after {
+  content:"";position:absolute;top:50%;left:50%;
+  width:13px;height:2px;border-radius:1px;background:currentColor;
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.manual-ocr-errors .manual-ocr-error-mark::after {transform:translate(-50%,-50%) rotate(-45deg)}
+
+.character-preview-title {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#clearCharacterImageBtn {width:auto;flex:none}
+
+.upload-card:not(:has(#imageArea:not(.hidden))) #clearCharacterImageBtn {display:none!important}
+html.gmsm-site-preview #gmsm-efficiency-calculator .upload-card:has(#imageArea:not(.hidden)) .toolbar {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.gmsm-site-preview #gmsm-efficiency-calculator #clearCharacterImageBtn {width:100%;min-width:0}
+@media (max-width:620px) {
+  html.gmsm-site-preview #gmsm-efficiency-calculator[data-gmsm-view] .upload-card:has(#imageArea:not(.hidden)) .toolbar {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+#gmsmGuide .manual-skill-multiplier p {
+  line-height:1.45;
+  margin-block:0 6px;
+}
+#gmsmGuide .manual-skill-multiplier h5 {margin-bottom:6px}
+#gmsmGuide .manual-skill-multiplier p:last-child {margin-bottom:0}
+#gmsmGuide .manual-skill-multiplier p + p {margin-top:0}
+
+#gmsmGuide .manual-panel,
+#gmsmGuide .manual-panel :is(p,ol,ul,li,figcaption) {line-height:1.45}
+#gmsmGuide .manual-panel :is(.manual-gear-stage,.manual-extra-section) h5 {margin:0 0 6px}
+#gmsmGuide .manual-panel :is(.manual-gear-stage,.manual-extra-section) :is(p,ol,ul) {margin-block:0 6px}
+#gmsmGuide .manual-panel :is(.manual-gear-stage,.manual-extra-section) :is(p,ol,ul):last-child {margin-bottom:0}
+#gmsmGuide .manual-panel :is(.manual-gear-stage,.manual-extra-section) li + li {margin-top:4px}
+#gmsmGuide #manual-panel-4 .manual-gear-stage h5 {margin-bottom:4px}
+#gmsmGuide #manual-panel-4 .manual-gear-stage p {margin:0}
+#gmsmGuide .manual-panel .manual-secondary,
+#gmsmGuide .manual-panel .manual-ocr-errors figcaption {color:var(--site-muted)}
+#gmsmGuide .manual-panel .manual-ocr-errors figcaption strong {color:var(--site-text)}
+#gmsmGuide .manual-panel strong.site-tool-notice {animation:none}
+#gmsmGuide .manual-panel strong.site-tool-notice[data-severity="operation"] {color:var(--site-notice-operation)}
+#gmsmGuide .manual-panel strong.site-tool-notice[data-severity="critical"] {color:var(--site-notice-critical)}
+
+#gmsmGuide .manual-panel .manual-essential {color:var(--site-text);font-weight:700}
+#gmsmGuide .manual-panel .manual-value-highlight {color:var(--site-notice-operation)}
+#gmsmGuide .manual-panel .manual-capture-warning {font-weight:400}
+#gmsmGuide .manual-panel .manual-capture-warning > strong {color:var(--site-notice-critical);font-weight:700}
+#gmsmGuide .manual-task-list .site-view-tab {display:grid;place-items:center;text-align:center}
+
+#gmsmGuide #manual-panel-4 .manual-gear-stage:has(.manual-research-grid)>div {width:100%;min-width:0}
+.manual-research-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#gmsmGuide .manual-research-card {
+  display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:12px;border:1px solid color-mix(in srgb,var(--site-muted) 28%,transparent);
+  border-radius:12px;background:color-mix(in srgb,var(--site-text) 4%,transparent);
+  color:var(--site-text);text-decoration:none;line-height:1.45;
+}
+#gmsmGuide .manual-research-card:hover {background:color-mix(in srgb,var(--site-text) 8%,transparent)}
+#gmsmGuide .manual-research-card:focus-visible {outline:2px solid var(--site-focus-rim);outline-offset:2px}
+#gmsmGuide .manual-research-card img {width:42px;height:42px;object-fit:contain}
+.manual-research-document {display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:color-mix(in srgb,var(--site-text) 9%,transparent);font-weight:700}
+.manual-research-copy {display:grid;gap:3px;overflow-wrap:anywhere}
+.manual-research-copy small,.manual-research-copy>span {color:var(--site-muted)}
+.manual-research-arrow {color:var(--site-notice-operation);font-size:16px}
+@media(max-width:700px){.manual-research-grid {grid-template-columns:minmax(0,1fr)}}
+
+.manual-research-icon {position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:11px}
+.manual-research-bahamut {background:linear-gradient(145deg,#fff,#d9eef4);border:1px solid #0a779b38}
+#gmsmGuide .manual-research-bahamut img {width:32px;height:32px;object-fit:contain}
+.manual-research-pdf {background:linear-gradient(145deg,#fce4e7,#f7c6cc);border:1px solid #a91d3a28}
+.manual-research-paper {
+  position:absolute;top:6px;left:12px;width:21px;height:28px;border-radius:3px;
+  background:#fff;clip-path:polygon(0 0,65% 0,100% 28%,100% 100%,0 100%);
+}
+.manual-research-paper::after {content:"";position:absolute;top:0;right:0;width:8px;height:8px;background:#e9aab4}
+.manual-research-pdf b {position:absolute;bottom:6px;left:6px;padding:1px 4px;border-radius:3px;background:#a22340;color:#fff;font-size:9px;letter-spacing:.04em}
+
+.manual-research-bahamut {border:0;background:none;overflow:hidden}
+#gmsmGuide .manual-research-bahamut img {width:100%;height:100%;object-fit:contain}
+.manual-research-arrow {
+  position:relative;display:block;width:26px;height:26px;box-sizing:border-box;
+  border:1px solid color-mix(in srgb,var(--site-muted) 30%,transparent);
+  border-radius:8px;color:var(--site-text);
+  background:color-mix(in srgb,var(--site-text) 4%,transparent);
+}
+.manual-research-arrow::before {
+  content:"";position:absolute;inset:8px 7px 6px 6px;
+  border:1.5px solid currentColor;border-radius:2px;border-top-color:transparent;
+}
+.manual-research-arrow::after {
+  content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;
+  border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;
+  background:linear-gradient(135deg,transparent 44%,currentColor 45% 57%,transparent 58%);
+}
+.manual-research-card:hover .manual-research-arrow {color:var(--site-notice-operation)}
+
+#gmsmGuide .gmsm-guide-research {min-width:0;width:100%}
+#gmsmGuide .gmsm-guide-research .manual-research-grid {gap:12px}
+#gmsmGuide .gmsm-guide-research .manual-research-card {
+  min-height:100px;box-sizing:border-box;padding:16px;
+  border-radius:16px;grid-template-columns:48px minmax(0,1fr) auto;
+}
+#gmsmGuide .gmsm-guide-research .manual-research-icon {width:48px;height:48px}
+#gmsmGuide .gmsm-guide-research .manual-research-copy strong {font-size:16px}
+#gmsmGuide .gmsm-guide-research .manual-research-copy>span {font-size:13px}
