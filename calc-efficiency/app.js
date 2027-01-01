@@ -3879,7 +3879,7 @@
         quickEfficiencyEditingKeys.delete(key);
       }else quickEfficiencyEditingKeys.add(key);
       renderQuickEfficiency();
-      if(quickEfficiencyEditingKeys.has(key))requestAnimationFrame(()=>focusQuickDelta(key));
+      if(quickEfficiencyEditingKeys.has(key))focusQuickDelta(key);
     });
     $('quickSkillShare').addEventListener('input',renderQuickWholeEstimates);
     els.quickEfficiencyGrid.addEventListener('input',event=>{

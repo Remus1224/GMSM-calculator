@@ -674,7 +674,11 @@ for (const width of requested ? [Number(requested)] : widths) test('Efficiency /
     assert.deepEqual(await saved(),{});
     await p.click(edit);
     assert.deepEqual(await saved(),{physicalAttack:250});
-    await p.click(edit);
+    const focusedOnOpen=await p.locator(edit).evaluate(button=>{
+      button.click();
+      return document.activeElement?.dataset.quickDelta;
+    });
+    assert.equal(focusedOnOpen,'physicalAttack');
     await p.fill(field,'');
     await p.locator(field).pressSequentially('123.5');
     await p.click(edit);
